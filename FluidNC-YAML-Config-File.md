@@ -12,7 +12,7 @@ but you can change it to another name.
 
 ### YAML File Spec
 
-Our format is subset of the [YAML](https://en.wikipedia.org/wiki/YAML). To keep the code small, only the features we need are used. Many standard YAML features cannot be used.
+Our format is subset of [YAML](https://en.wikipedia.org/wiki/YAML). To keep the code small, only the features we need are used. Many standard YAML features cannot be used.
 
 - Comments using `#` after a key value pair are not supported.
 - Any key in a section that is not support will be ignored and will print an error on startup like `[MSG:ERR: Ignored key frodo]`
@@ -82,7 +82,9 @@ Some features cannot be changed when running. They only take effect a startup. T
 
 To view the current value of the setting send $ plus the entire YAML hierarchy for that setting.  For example send **$axes/x/steps_per_mm** to see that value. You can see any branch of the hierarchy by sending the hierarchy for that section. For example, to see everything about the x axis send **$axes/x**.
 
-To change settings you send a $ command that is the entire YAML hierarchy for that setting. For example send **$axes/x/steps_per_mm=800** to change the x axis resolution. The changes only affect the values in volatile memory. You must change the YAML file if you want the changes to be permanent. If you send the **$Config/Dump** (or **$CD**) command you can see the complete definition in memory. 
+To change settings you send a $ command that is the entire YAML hierarchy for that setting. For example send **$axes/x/steps_per_mm=800** to change the x axis resolution. The changes only affect the values in volatile memory. You must change the YAML file if you want the changes to be permanent. If you send the **$Config/Dump** (or **$CD**) command you can see the complete definition in memory.
+
+The order of the keys in the file are not important as long as the hierarchy is respected. The file will be displayed or saved in the order FluidNC stores it in memory. Therefore, the saved file may not look like the original file you created. Any keys that were ignored will not be saved. Any keys that you omitted, but have defaults will be added to the file.
 
 ### Saving Live Changes
 
@@ -90,7 +92,7 @@ The $CD command can also save changes to a file. $CD=<filename> saves the curren
 
 ### Units
 
-All units of length are in mm. All feed rates are in mm/min. All durations will be specified at the end of the keyword name. For integer numbers you should not include a decimal point. For floating point values, you must include a decimal point.
+All units of length are in mm. All feed rates are in mm/min. All durations will be specified at the end of the keyword name (example: the units for key **delay_ms:** are milliseconds) . For integer numbers you should not include a decimal point. For floating point values, you must include a decimal point.
 
 ### Default values
 
@@ -353,42 +355,10 @@ PWM:
 ```
 Global Items
 
-
-| Key                | Type   | Range       | Default | Description                          |
-| ------------------ | ------ | ----------- | ------- | ------------------------------------ |
-| name               | String |             | (empty) | A name for the configuration         |
-| board              | String |             | (empty) | The name of the controller board     |
-| arc_tolerance      | float  |             | 0.002   | How closely to follow an arc profile |
-| junction_deviation | float  |             | 0.01    |                                      |
-| laser_mode         | bool   | true, false | false   |                                      |
-| homing_init_lock   | bool   |             | false   |                                      |
-|                    |        |             |         |                                      |
-| report_inches      | bool   |             | false   |                                      |
-| verbose_errors     | bool   |             | false   |                                      |
-|                    |        |             |         |                                      |
-|                    |        |             |         |                                      |
+Global items are at the top of the hierachy. More info of them is here (coming soon)
 
 ### Axes
 
-| Key                    |      |        |                    |      | Type  | Range | Default | Description                                                  |
-| ---------------------- | ---- | ------ | ------------------ | ---- | ----- | ----- | ------- | ------------------------------------------------------------ |
-
-| shared_stepper_disable |      |        |                    |      | Pin   |       |         | A pin that disables multiple motors                          |
-|                        | x    |        |                    |      |       |       |         |                                                              |
-|                        |      | homing |                    |      |       |       |         |                                                              |
-|                        |      |        | cycle              |      | int   | 0-6   | 0       | Homing cycle he axis homes with. 0=axis not homed.           |
-|                        |      |        | positive_direction |      | bool  |       | true    | Does the axis home in the positive direction                 |
-|                        |      |        | mpos               |      | float |       | 0.0     | What is the machine position of the switch after homing in mm. |
-|                        |      |        | feed_rate          |      | float |       | 50.0    | The precise switch location phase rate                       |
-|                        |      |        | seek_rate          |      | float |       | 200.0   | The initial seek phase rate to find the switch. Typically faster than the  feed_rate |
-|                        |      |        | debounce_ms           |      | int   |       | 250     | This is a little delay in milliseconds between phases in the homing cycle to let the switch and machine settle. |
-|                        |      |        | seek_scaler        |      | float |       | 1.1     | This is multiplied by the axis max_travel to determine how far the axis will travel to find the switch. |
-|                        |      |        | feed_scaler        |      | float |       | 1.1     | This is multiplied by the axis pulloff to determine how far the axis will travel to find the switch in precise location phase. |
-|                        |      | motor0 |                    |      |       |       |         | first motor of axis                                          |
-|                        |      |        |                    | dual | Pin   |       |         | an end stop used for both ends of travel                     |
-|                        |      |        | stepstick          |      |       |       |         |                                                              |
-|                        |      |        |                    |      |       |       |         |                                                              |
-|                        |      |        |                    |      |       |       |         |                                                              |
 
 ### Configuring GPIO
 

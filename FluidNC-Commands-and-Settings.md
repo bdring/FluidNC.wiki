@@ -1,6 +1,6 @@
 # FluidNC Commands and Settings
 
-FluidNC commands and setting use a $<text> format. 
+FluidNC commands and setting use a $<text> format. They can only be used in idle mode.
 
 Commands are used for actions (like homing or disabling motors) or retrieve information (like gcode offsets). You can get a complete list of them with the $CMD command. Many commands have a full name format as well as a shorter version. Like $Gcode/Mode and $G. 
 
@@ -21,7 +21,7 @@ Settings are used to set saved values. Most settings are now in the YAML file, b
 - $Home/Y or $HY
 - **$Home/X or $HX** Home the X axis only
 - **$Motor/Disable or $MD** Disable all axes. Or you can disable them by letter, like $MD=X to disable the X axis. All axes will automatically enable when any motion command is received. 
-- $Home or $H
+- **$Home or $H** Home all axes as the cycles are setup in the YAML file
 - $GCode/Offsets or $#
 - $Settings/Stats or $V
 - $Settings/Erase or $NVX

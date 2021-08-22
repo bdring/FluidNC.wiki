@@ -1,4 +1,4 @@
-[FluidNC](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC---About) is configured (adapted to a particular machine) at
+[FluidNC](https://github.com/bdring/FluidNC/wiki) is configured (adapted to a particular machine) at
 run-time by reading a config file from the local (ESP32 flash) file system. 
 The config file is a text file that contains a hierarchical
 description of which machine features are present, the assignment
@@ -24,16 +24,16 @@ You can upload a config file over WiFi by using the file upload button in the ES
 <img src="https://github.com/bdring/Grbl_Esp32/wiki/images/webui_localfs_upload_btn.png" width="400">
 
 If you upload a file named "config.yaml" into the root folder of the local file system,
-Grbl_Esp32 will use it with no additional setup required.  If you want to use a different name, you will have to change the
+FluidNC will use it with no additional setup required.  If you want to use a different name, you will have to change the
 **$Config/Filename** setting to the new name. Example: **$Config/Filename=my_machine.yaml**.
 
-If you are using PlatformIO to develop Grbl_Esp32, another way to upload a config file is by editing the existing
+If you are using PlatformIO to develop FluidNC, another way to upload a config file is by editing the existing
 file "Grbl_Esp32/data/config.yaml" then running the command `pio run -t uploadfs` from a PlatformIO terminal.
 That will upload everything in the **Grbl_Esp32\data** folder of the firmware repo to the local file system. config.yaml is normally stored in that folder
 
 ### Error Handling
 
-If critical errors occurs when processing the config file, Grbl_Esp32 will force a restart and fall back to a rudimentary "safe" configuration so you
+If critical errors occurs when processing the config file, FluidNC will force a restart and fall back to a rudimentary "safe" configuration so you
 can interact with the system to fix problems. Note: Other bugs, etc, that cause a restart could accidentally trigger Fluid to load a safe configuration.
 Critical errors typically occur if you have a correct YAML key, but the value of that key is not valid. 
 
@@ -362,7 +362,7 @@ Global items are at the top of the hierachy. More info of them is here (coming s
 
 ### Configuring GPIO
 
-You must assign a pin number and attributes to each pin used in your configuration. Grbl_ESP32 will know the basic input vs. output requirement based the the feature it is assigned to. For example, it knows that GPIO assigned to a limit switch will always be an input. There are a few attributes for each type of pin. Each attribute has a default state, so they are all optional. Each attribute is preceded with a colon. They can be used in any order. They are not case sensitive. For consistency, ease of reading and reduction of scolding, we recommend using lowercase.
+You must assign a pin number and attributes to each pin used in your configuration. FluidNC will know the basic input vs. output requirement based the the feature it is assigned to. For example, it knows that GPIO assigned to a limit switch will always be an input. There are a few attributes for each type of pin. Each attribute has a default state, so they are all optional. Each attribute is preceded with a colon. They can be used in any order. They are not case sensitive. For consistency, ease of reading and reduction of scolding, we recommend using lowercase.
 
 #### Pin Numbers
 

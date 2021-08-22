@@ -2,7 +2,7 @@
 - [Compiling](https://github.com/bdring/FluidNC/wiki/FluidNC-Compiling)
 - Configuration
   - [YAML File Spec](https://github.com/bdring/FluidNC/wiki/FluidNC-YAML-Config-File)
-  - Global Features
+  - Global YAML Keys
   - [Axes/Motors](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
   - [Homing](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing)
   - [Spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)

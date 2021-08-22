@@ -1,0 +1,11 @@
+- [Home](https://github.com/bdring/FluidNC/wiki)
+- [Compiling](https://github.com/bdring/FluidNC/wiki/FluidNC-Compiling)
+- Configuration
+  - [YAML File Spec](https://github.com/bdring/FluidNC/wiki/FluidNC-YAML-Config-File)
+  - Global Features
+  - [Axes/Motors](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
+  - [Homing](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing)
+  - [Spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)
+  - [Wifi and Bluetooth](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
+- Features
+  - [Spindle Speed Linearization](https://github.com/bdring/FluidNC/wiki/Spindle-Speed-Linearization)

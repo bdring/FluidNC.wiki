@@ -16,4 +16,4 @@
 - Development
   - Pull Request guidelines
   - Style Guide
-  - Documentation
+  - [Help with Wiki](https://github.com/bdring/FluidNC/wiki/FluidNC-Wiki-Contribution)

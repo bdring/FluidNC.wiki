@@ -14,6 +14,6 @@
 - Support
  - [Discord Server](https://discord.gg/7uKg7RXwha)
 - Development
- - Pull Request guidelines
- - Style Guide
- - Documentation
+  - Pull Request guidelines
+  - Style Guide
+  - Documentation

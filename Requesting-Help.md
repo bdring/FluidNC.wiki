@@ -50,6 +50,10 @@ If the problem happens when you are sending gcode, please attach the gcode file 
 
 Please tell us if you are using a gcode sender, the WebUI, etc.
 
+### Read the frequently asked questions page
+
+[FluidNC FAQ](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ)
+
 ### Give a detailed description of the problem
 
 Don't say "The X axis goes backwards". Say something like X axis moves normally with jogging, but goes the wrong way when I try to home it"

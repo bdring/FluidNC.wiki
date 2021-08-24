@@ -351,7 +351,10 @@ PWM:
   speeds: 0=0.000% 1000=100.000%
 
 ```
-Global Items
+
+There is also a folder of example configs in the root folder of the repo.
+
+### Global Items
 
 Global items are at the top of the hierachy. More info of them is here (coming soon)
 

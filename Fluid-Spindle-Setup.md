@@ -40,6 +40,8 @@ Huanyang:
 
 ### NoSpindle
 
+This is automatically created if you did not specify a spindle in your config file.
+
 ### Relay
 
 This is like a PWM signal except that the pin will be full on for any speed above 0 that you select. PWM signals can quickly destroy a relay.

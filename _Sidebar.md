@@ -12,7 +12,8 @@
   - [Spindle Speed Linearization](https://github.com/bdring/FluidNC/wiki/Spindle-Speed-Linearization)
   - [Roadmap](https://github.com/bdring/FluidNC/wiki/Roadmap---What-isn't-done)
 - Support
- - [Discord Server](https://discord.gg/7uKg7RXwha)
+  - [Discord Server](https://discord.gg/7uKg7RXwha)
+  - [Requesting Help](https://github.com/bdring/FluidNC/wiki/Requesting-Help)
 - Development
   - Pull Request guidelines
   - Style Guide

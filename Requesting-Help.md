@@ -54,3 +54,6 @@ Please tell us if you are using a gcode sender, the WebUI, etc.
 
 Don't say "The X axis goes backwards". Say something like X axis moves normally with jogging, but goes the wrong way when I try to home it"
 
+The version is shown at the top of the boot messages. You can also get a more detailed version with the **$I** command.
+
+`[VER:FluidNC 3.0-main-8dd3f6a:]` This says version **3.0** from branch **main** and commit **8dd3f6a

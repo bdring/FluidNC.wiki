@@ -17,6 +17,25 @@ Each spindle is assigned a range of tool numbers. You change spindles by issuing
 
 ### Huanyang
 
+This is the standard Huanyang VFD (all power levels). Part number start with Hy, like HY02D223B-T. The control is via RS485.
+
+```yaml
+Huanyang:
+  uart:
+    txd_pin: gpio.4
+    rxd_pin: gpio.13
+    rts_pin: gpio.17
+    baud: 9600
+    mode: 8N1
+  spinup_delay_ms: 10
+  spindown_delay_ms: 10
+  modbus_id: 1
+  spinup_ms: 0
+  spindown_ms: 0
+  tool: 0
+  speeds: 0=0% 1000=0% 24000=100%
+```
+
 ### Laser
 
 ### NoSpindle

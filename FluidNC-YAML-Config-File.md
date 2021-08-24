@@ -27,9 +27,7 @@ If you upload a file named "config.yaml" into the root folder of the local file 
 FluidNC will use it with no additional setup required.  If you want to use a different name, you will have to change the
 **$Config/Filename** setting to the new name. Example: **$Config/Filename=my_machine.yaml**.
 
-If you are using PlatformIO to develop FluidNC, another way to upload a config file is by editing the existing
-file "Grbl_Esp32/data/config.yaml" then running the command `pio run -t uploadfs` from a PlatformIO terminal.
-That will upload everything in the **Grbl_Esp32\data** folder of the firmware repo to the local file system. config.yaml is normally stored in that folder
+PlatformIO can upload files to the ESP32. Run `pio run -t uploadfs` from a PlatformIO terminal. That will transfer all file from the FluidNC/data folder to the root folder of the ESP32.
 
 ### Error Handling
 

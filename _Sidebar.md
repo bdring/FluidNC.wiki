@@ -11,10 +11,10 @@
 - Features
   - [Spindle Speed Linearization](https://github.com/bdring/FluidNC/wiki/Spindle-Speed-Linearization)
   - [Roadmap](https://github.com/bdring/FluidNC/wiki/Roadmap---What-isn't-done)
-  - [FAQ](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ)
 - Support
   - [Discord Server](https://discord.gg/7uKg7RXwha)
   - [Requesting Help](https://github.com/bdring/FluidNC/wiki/Requesting-Help)
+  - [FAQ](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ)
 - Development
   - Pull Request guidelines
   - Style Guide

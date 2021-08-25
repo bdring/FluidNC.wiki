@@ -9,6 +9,22 @@ Each spindle is assigned a range of tool numbers. You change spindles by issuing
 
 0-10V control is designed for VFD type spindles that have a 0-10V control input. The signal out of FluidNC is PWM at the pin voltage (typically 3.3v). You must use an adapter to scale it to the voltage you need (typically 10V). The reason for this special case of PWM control is that the VFDs typically have a separate signal input for forward and reverse directions. 
 
+```yaml
+10V:
+  forward: gpio.13
+  reverse: gpio.17
+  pwm_freq: 5000
+  output_pin: gpio.4
+  enable_pin: NO_PIN
+  direction_pin: NO_PIN
+  disable_with_zero_speed: false
+  zero_speed_with_disable: true
+  spinup_ms: 0
+  spindown_ms: 0
+  tool: 0
+  speeds: 0=0.000% 1000=0.000% 24000=100.000%
+```
+
 ### BESC
 
 ### DAC

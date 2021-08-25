@@ -2,9 +2,7 @@
 
 FluidNC commands and setting use a $<text> format. They can only be used in idle mode.
 
-Commands are used for actions (like homing or disabling motors) or retrieve information (like gcode offsets). You can get a complete list of them with the $CMD command. Many commands have a full name format as well as a shorter version. Like $Gcode/Mode and $G. 
-
-Settings are used to set saved values. Most settings are now in the YAML file, but there a a few like $Confg/Filename that need to be outside the YAML file. You can see all of them with $S 
+Commands are used for actions (like homing or disabling motors) or retrieve information (like gcode offsets). You can get a complete list of them with the $CMD command. Many commands have a full name format as well as a shorter version. Like $Gcode/Mode and $G. All standard Grbl $ commands are supported.
 
 **Note:** Details for each command will be added soon.
 
@@ -64,7 +62,9 @@ Settings are used to set saved values. Most settings are now in the YAML file, b
 
 ### Settings
 
-- $Config/Filename=tmc2209.yml
-- $Message/Level=Info
-- $Report/Status=2
-- $Firmware/Build=
+Settings are used to set saved values. Most settings are now in the YAML file, but there a a few like $Confg/Filename that need to be outside the YAML file. You can see all of them with $S. We only support a few standard Grbl $<number> settings. We tried to support any setting that might be used during normal operation like $10. Standard Grbl settings that are used to setup a machine are not supported. This is because FluidNC has many times more settings than Grbl.  
+
+- $Config/Filename
+- $Message/Level
+- $Report/Status or $10
+- $Firmware/Build

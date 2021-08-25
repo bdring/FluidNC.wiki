@@ -78,6 +78,22 @@ Huanyang:
 
 ### Laser
 
+Laser is considered a spindle because gcode does not have laser specific codes. It uses the RPM value as a power level. Lasers also have special requirements. They must turn off when the machine is idle or doing a rapid move.
+
+```yaml
+Laser:
+  pwm_freq: 5000
+  output_pin: gpio.4
+  enable_pin: NO_PIN
+  direction_pin: NO_PIN
+  disable_with_zero_speed: false
+  zero_speed_with_disable: true
+  spinup_ms: 0
+  spindown_ms: 0
+  tool: 100
+  speeds: 0=0.000% 255=100.000%
+```
+
 ### NoSpindle
 
 This is automatically created if you did not specify a spindle in your config file.

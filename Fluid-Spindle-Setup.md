@@ -52,15 +52,16 @@ This is like a PWM signal except that the pin will be full on for any speed abov
 
 ```yaml
 PWM:
-  speeds: 0=0% 0=10% 1000=30% 10000=100%
-  invert_pwm: false
+  pwm_freq: 5000
   output_pin: gpio.2
   enable_pin: gpio.22
   direction_pin: NO_PIN
-  enable_off_with_zero_speed: false
-  spinup_delay_ms: 0
-  spindown_delay_ms: 0
+  disable_with_zero_speed: false
+  zero_speed_with_disable: true
+  spinup_ms: 0
+  spindown_ms: 0
   tool: 0
+  speeds: 0=0% to 10000=100%
 ```
 
 

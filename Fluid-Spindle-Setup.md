@@ -102,6 +102,19 @@ This is automatically created if you did not specify a spindle in your config fi
 
 This is like a PWM signal except that the pin will be full on for any speed above 0 that you select. PWM signals can quickly destroy a relay.
 
+```yaml
+relay:
+  output_pin: gpio.4
+  enable_pin: NO_PIN
+  direction_pin: NO_PIN
+  disable_with_zero_speed: false
+  zero_speed_with_disable: true
+  spinup_ms: 0
+  spindown_ms: 0
+  tool: 100
+  speeds: 0=0.000% 0=100.000%
+```
+
 ### YL620
 
 ### PWMSpindle

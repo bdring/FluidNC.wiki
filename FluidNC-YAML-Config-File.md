@@ -88,6 +88,8 @@ The order of the keys in the file are not important as long as the hierarchy is 
 
 The $CD command can also save changes to a file. $CD=<filename> saves the current config to the file name specified. If you specify a new filename you should change your $Config/Filename to that file.
 
+Be sure there is enough room for the file before saving. The ESP32 does not have a lot of space. It can only hold 2-3 YAML files at a time. Check the free space before saving with a **$localfs/list** command. 
+
 ### Units
 
 All units of length are in mm. All feed rates are in mm/min. All durations will be specified at the end of the keyword name (example: the units for key **delay_ms:** are milliseconds) . For integer numbers you should not include a decimal point. For floating point values, you must include a decimal point.

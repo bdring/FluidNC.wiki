@@ -11,6 +11,14 @@ If you have problems look for [MSG ERR...] type statements in the boot messages.
 
 Some errors may cause a crash or reboot. Look for the messages before the crash. 
 
+### Be sure you are using the correct YAML
+
+### View the config file on the ESP32
+
+Use the **$localfs/Show=<filename>** command to view the file
+
+Example: $Localfs/Show=config.yaml
+
 ### Pin is already used
 
 Each pin can only be used once. Search for the pin in the file.

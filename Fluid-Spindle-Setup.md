@@ -7,7 +7,7 @@ Each spindle is assigned a range of tool numbers. You change spindles by issuing
 
 ### 0-10V
 
-<img src="images/10V_spin_example.png" width="200">
+<img src="images/10V_spin_example.png" width="300">
 
 0-10V control is designed for VFD type spindles that have a 0-10V control input. The signal out of FluidNC is PWM at the pin voltage (typically 3.3v). You must use an adapter to scale it to the voltage you need (typically 10V). The reason for this special case of PWM control is that the VFDs typically have a separate signal input for forward and reverse directions. 
 
@@ -28,6 +28,8 @@ Each spindle is assigned a range of tool numbers. You change spindles by issuing
 ```
 
 ### BESC
+
+<img src="images/besc_example.png" width="300">
 
 The BESC spindle is designed for use with RC hobby type Brushless Electronic Speed Controllers. These use the same type of PWM signal as an RC servo. These typically only use one I/O pin, but other standard spindle pins can be used. The PWM signal ranges from a min value to a max value, so it is generally outputting at all times.
 
@@ -80,6 +82,8 @@ Huanyang:
 
 ### Laser
 
+<img src="images/laser.png" width="300">
+
 Laser is considered a spindle because gcode does not have laser specific codes. It uses the RPM value as a power level. Lasers also have special requirements. They must turn off when the machine is idle or doing a rapid move.
 
 ```yaml
@@ -102,6 +106,8 @@ This is automatically created if you did not specify a spindle in your config fi
 
 ### Relay
 
+<img src="images/iot_relay.png" width="300">
+
 This is like a PWM signal except that the pin will be full on for any speed above 0 that you select. PWM signals can quickly destroy a relay.
 
 ```yaml
@@ -120,6 +126,8 @@ relay:
 ### YL620
 
 ### PWMSpindle
+
+<img src="images/pwm_spindle.png" width="300">
 
 ```yaml
 PWM:

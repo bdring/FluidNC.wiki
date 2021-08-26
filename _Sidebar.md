@@ -2,13 +2,16 @@
 - [Compiling](https://github.com/bdring/FluidNC/wiki/FluidNC-Compiling)
 - Configuration
   - [YAML File Spec](https://github.com/bdring/FluidNC/wiki/FluidNC-YAML-Config-File)
-  - [$ Commands](https://github.com/bdring/FluidNC/wiki/FluidNC-Commands-and-Settings)
+  - Pins
+    - ESP32 Pin Reference
+    - [Yaml Settings](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins)
   - [Global YAML Keys](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-YAML-Keys)
   - [Axes/Motors](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
   - [Homing](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing)
   - [Spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)
   - [Wifi and Bluetooth](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
 - Features
+  - [$ Commands](https://github.com/bdring/FluidNC/wiki/FluidNC-Commands-and-Settings)
   - [Spindle Speed Linearization](https://github.com/bdring/FluidNC/wiki/Spindle-Speed-Linearization)
   - [Roadmap](https://github.com/bdring/FluidNC/wiki/Roadmap---What-isn't-done)
 - Support

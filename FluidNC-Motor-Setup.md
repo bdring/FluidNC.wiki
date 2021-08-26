@@ -57,6 +57,7 @@ example
 
 - **cs:** Chip select pin
 - **r_sense:** This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plug in TMC2130 modules is usually 0.110
+- **use_enable:** This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
 
 example
 

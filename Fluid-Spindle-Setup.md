@@ -29,7 +29,7 @@ Each spindle is assigned a range of tool numbers. You change spindles by issuing
 
 ### BESC
 
-<img src="images/besc_example.png" width="300">
+<img src="images/besc_example.jpg" width="300">
 
 The BESC spindle is designed for use with RC hobby type Brushless Electronic Speed Controllers. These use the same type of PWM signal as an RC servo. These typically only use one I/O pin, but other standard spindle pins can be used. The PWM signal ranges from a min value to a max value, so it is generally outputting at all times.
 

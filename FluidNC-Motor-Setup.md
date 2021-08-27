@@ -25,7 +25,11 @@ stepping:
   disable_delay_us: 0
 ```   
 
+## standard_stepper:
 
+<img src="images/external_driver.jpg" width="300">
+
+Use this one for external drivers or when only step direction and enable are needed.
 
 ## stepstick:
 

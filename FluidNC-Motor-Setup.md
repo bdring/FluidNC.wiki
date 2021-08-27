@@ -4,6 +4,16 @@
 
 This document is incomplete and evolving daily.
 
+ - [Standard Stepper](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#standard_stepper) (Includes external drivers)
+ - [StepStick](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#stepstick) (standard plug in modules)
+ - [Trinamic SPI](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#spi-controlled-tmc2130-and-tmc5160)
+ - [Trinamic UART](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#uart-controlled)
+ - [RC Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#rc-servo)
+ - [Dynamixel Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#dynamixel-servo)
+ - [Unipolar](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#unipolar-motors)
+
+# Common Settings
+
 ## stepping:
 
 This is an important section for the motors. 
@@ -191,4 +201,9 @@ example with rotation reversed
 
 RC Servo Tuning:
 
-All servos have their own speed and acceleration. If you use faster motion values for the virtual axis than the servo can handle, it will not be able to follow accurately. FluidNC will not be able to detect this. You must experiment with values until you get the performance you like. The steps_per_mm key is used for the virtual axis. Most servos will only have 200-1000 units of accuracy across the entire range of motion. Double that higher end number and divide by the max_travel for the axis. Example: For a max_travel or 10mm, set you steps_per_mm to (2 * 1000 / 10) = 200 steps_per_mm.     
+All servos have their own speed and acceleration. If you use faster motion values for the virtual axis than the servo can handle, it will not be able to follow accurately. FluidNC will not be able to detect this. You must experiment with values until you get the performance you like. The steps_per_mm key is used for the virtual axis. Most servos will only have 200-1000 units of accuracy across the entire range of motion. Double that higher end number and divide by the max_travel for the axis. Example: For a max_travel or 10mm, set you steps_per_mm to (2 * 1000 / 10) = 200 steps_per_mm.
+
+## Dynamixel Servo
+
+## Unipolar Motors
+

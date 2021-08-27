@@ -67,8 +67,6 @@ example
 
 # Trinamic Drivers
 
-## StepStick Style
-
 ## SPI Controlled (TMC2130 and TMC5160)
 
 SPI controlled drivers use [SPI](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface) (Serial Peripheral Interface) to directly control the features and modes of the driver. SPI has 2 modes, independent and daisy chain mode. This depends on how the SPI is wired on the controller.

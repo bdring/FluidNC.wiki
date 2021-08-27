@@ -4,13 +4,13 @@
 
 This document is incomplete and evolving daily.
 
- - [Standard Stepper](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#standard_stepper) (Includes external drivers)
- - [StepStick](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#stepstick) (standard plug in modules)
- - [Trinamic SPI](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#spi-controlled-tmc2130-and-tmc5160)
- - [Trinamic UART](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#uart-controlled)
- - [RC Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#rc-servo)
- - [Dynamixel Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#dynamixel-servo)
- - [Unipolar](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#unipolar-motors)
+ - [Standard Stepper](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#standard_stepper) (Includes external drivers)
+ - [StepStick](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#stepstick) (standard plug in modules)
+ - [Trinamic SPI](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#spi-controlled-tmc2130-and-tmc5160)
+ - [Trinamic UART](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#uart-controlled)
+ - [RC Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#rc-servo)
+ - [Dynamixel Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#dynamixel-servo)
+ - [Unipolar](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#unipolar-motors)
 
 # Common Settings
 

@@ -13,7 +13,7 @@
 - Features
   - [$ Commands](https://github.com/bdring/FluidNC/wiki/FluidNC-Commands-and-Settings)
   - [Spindle Speed Linearization](https://github.com/bdring/FluidNC/wiki/Spindle-Speed-Linearization)
-  - [Roadmap](https://github.com/bdring/FluidNC/wiki/Roadmap---What-isn't-done)
+  - [Roadmap](https://github.com/bdring/FluidNC/wiki/Roadmap----What-isn't-done)
 - Support
   - [Discord Server](https://discord.gg/7uKg7RXwha)
   - [Requesting Help](https://github.com/bdring/FluidNC/wiki/Requesting-Help)

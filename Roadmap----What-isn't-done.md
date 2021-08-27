@@ -1,5 +1,8 @@
 #### Soon
 
+- Trinamic UART Drivers
+- Dynamixel Servos
+- Unipolar Motors
 - CoreXY (any kinemetics)
 - OLED Display
 

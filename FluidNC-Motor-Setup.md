@@ -173,7 +173,7 @@ FluidNC creates a virtual stepper motor for the axis. You give it the same motio
 
 Like a normal axis, they operate in machine space. You can still place a work zero wherever you like. Soft limits can be used. Homing works a little differently. They do not use switches because they always know where they are. If you put them on a homing cycle, they will immediately move to the end of travel in the direction in the direction specified in the homing: section. To give them enough time to get there. A time of **max_travel: / speed:** will be given.
 
-Config file keys
+**Config file keys**
  - **output_pin:** This is the output pin for the PWM signal
  - **pwm_freq:** This is the frequency for the PWM in Hz (default 50)
  - **min_pulse_us:** This is the pulse length at the lower end of the axis travel in microseconds (default 1000). 
@@ -196,7 +196,7 @@ example with rotation reversed
       max_pulse_us: 1000
 ```
 
-RC Servo Tuning:
+**RC Servo Tuning**:
 
 All servos have their own speed and acceleration. If you use faster motion values for the virtual axis than the servo can handle, it will not be able to follow accurately. FluidNC will not be able to detect this. You must experiment with values until you get the performance you like. The steps_per_mm key is used for the virtual axis. Most servos will only have 200-1000 units of accuracy across the entire range of motion. Double that higher end number and divide by the max_travel for the axis. Example: For a max_travel or 10mm, set you steps_per_mm to (2 * 1000 / 10) = 200 steps_per_mm.
 

@@ -1,10 +1,10 @@
 # FluidNC Motor Setup
 
-### Status
+## Status
 
 This document is incomplete and evolving daily.
 
-### stepping:
+## stepping:
 
 This is an important section for the motors. 
 
@@ -27,7 +27,7 @@ stepping:
 
 
 
-### stepstick:
+## stepstick:
 
 - step 
 - direction
@@ -53,7 +53,7 @@ example
 
 
 
-### tmc_2130
+## tmc_2130
 
 - **cs:** Chip select pin
 - **r_sense:** This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plug in TMC2130 modules is usually 0.110
@@ -83,7 +83,7 @@ example
 ```
 
 
-### tmc_2209:
+## tmc_2209:
 
 Only put **uart:** under the first motor.
 
@@ -136,7 +136,9 @@ Only put **uart:** under the first motor.
         disable: NO_PIN
 ```
  
-### RC Servo
+## RC Servo
+
+<img src="images/servo-samples.jpg" width="300">
 
 RC Servos have an internal control system that allows them to move to a specific location based on a PWM signal. There are analog and digital versions of these. They both use the same PWM input, but the digital ones use a more advanced control system. They use the width of the pulse to determine where to move. One end of the travel usually uses a 1ms pulse width and the other end uses a 2ms pulse width. There is no standard on the rotation range of motion and many can use a slightly wider pulse width range. If the PWM signal is removed the servo can often be turned by hand.
 

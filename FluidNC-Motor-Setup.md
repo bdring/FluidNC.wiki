@@ -51,7 +51,19 @@ example
         reset: NO_PIN
 ```
 
+# Trinamic Drivers
 
+## StepStick Style
+
+## SPI Controlled (TMC2130 and TMC5160)
+
+SPI controlled drivers use [SPI](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface) (Serial Peripheral Interface) to directly control the features and modes of the driver. SPI has 2 modes, normal and daisy chain mode. This is dependent on how the SPI is wired on the controller.
+
+For normal mode each driver needs its own **cs:** pin. They do not use an **index:**, so each index should be set to -1.
+
+In daisy chain mode they all use the same **cs:** pin, but each requires it's own **index:**. The index is a number from 1 to how many drivers you have. The index indicates the position of the driver on the SPI daisy chain. You must set the index based on the PCB design and axis letter order.
+
+## UART Controlled
 
 ## tmc_2130
 

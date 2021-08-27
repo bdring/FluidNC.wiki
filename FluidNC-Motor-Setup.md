@@ -136,3 +136,36 @@ Only put **uart:** under the first motor.
         disable: NO_PIN
 ```
  
+### RC Servo
+
+RC Servos have an internal control system that allows them to move to a specific location based on a PWM signal. There are analog and digital versions of these. They both use the same PWM input, but the digital ones use a more advanced control system. They use the width of the pulse to determine where to move. One end of the travel usually uses a 1ms pulse width and the other end uses a 2ms pulse width. There is no standard on the rotation range of motion and many can use a slightly wider pulse width range. If the PWM signal is removed the servo can often be turned by hand.
+
+The PWM frequency for analog servos is typically 50Hz. If you increase that it changes the control loop and could overheat the servo. Digital servos can use a higher frequency, but typically never higher than 200 Hz.
+
+FluidNC creates a virtual stepper motor for the axis. You give it the same motion parameters for speed, acceleration, etc. The servo will try to try map its range to the max_travel of the axis. If your servo is not rotating the correct direction with respect to the virtual axis, you can swap the min_pulse_us/max_pulse_us key values.
+
+ - **output_pin:** This is the output pin for the PWM signal
+ - **pwm_freq:** This is the frequency for the PWM in Hz (default 50)
+ - **min_pulse_us:** This is the pulse length at the lower end of the axis travel in microseconds (default 1000). 
+ - **max_pulse_us:** This is the pulse length at the upper end of the axis travel in microseconds (default 2000). 
+
+example
+```yaml
+    rc_servo:
+      pwm_freq: 
+        output_pin: gpio.27
+        min_pulse_us: 1000
+        max_pulse_us: 2000
+```
+example with rotation reversed
+```yaml
+    rc_servo:
+      pwm_freq: 
+        output_pin: gpio.27
+        min_pulse_us: 2000
+        max_pulse_us: 1000
+```
+
+RC Servo Tuning:
+
+All servos have their own speed and acceleration. If you use faster motion values for the virtual axis than the servo can handle, it will not be able to follow accurately. FluidNC will not be able to detect this. You must experiment with values until you get the performance you like. The steps_per_mm key is used for the virtual axis. Most servos will only have 200-1000 units of accuracy across the entire range of motion. Double that higher end number and divide by the max_travel for the axis. Example: For a max_travel or 10mm, set you steps_per_mm to (2 * 1000 / 10) = 200 steps_per_mm.     

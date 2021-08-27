@@ -154,18 +154,18 @@ FluidNC creates a virtual stepper motor for the axis. You give it the same motio
 example
 ```yaml
     rc_servo:
-      pwm_freq: 
-        output_pin: gpio.27
-        min_pulse_us: 1000
-        max_pulse_us: 2000
+      pwm_freq: 50
+      output_pin: gpio.27
+      min_pulse_us: 1000
+      max_pulse_us: 2000
 ```
 example with rotation reversed
 ```yaml
     rc_servo:
-      pwm_freq: 
-        output_pin: gpio.27
-        min_pulse_us: 2000
-        max_pulse_us: 1000
+      pwm_freq: 60
+      output_pin: gpio.27
+      min_pulse_us: 2000
+      max_pulse_us: 1000
 ```
 
 RC Servo Tuning:

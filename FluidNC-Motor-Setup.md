@@ -27,7 +27,7 @@ stepping:
 
 ## standard_stepper:
 
-<img src="images/external_driver.jpg" width="300">
+<img src="images/external_driver.png" width="300">
 
 Use this one for external drivers or when only step direction and enable are needed.
 

@@ -146,6 +146,9 @@ The PWM frequency for analog servos is typically 50Hz. If you increase that it c
 
 FluidNC creates a virtual stepper motor for the axis. You give it the same motion parameters for speed, acceleration, etc. The servo will try to try map its range to the max_travel of the axis. If your servo is not rotating the correct direction with respect to the virtual axis, you can swap the min_pulse_us/max_pulse_us key values.
 
+Like a normal axis, they operate in machine space. You can still place a work zero wherever you like. Soft limits can be used. Homing works a little differently. They do not use switches because they always know where they are. If you put them on a homing cycle, they will immediately move to the end of travel in the direction in the direction specified in the homing: section. To give them enough time to get there. A time of **max_travel: / speed:** will be given.
+
+Config file keys
  - **output_pin:** This is the output pin for the PWM signal
  - **pwm_freq:** This is the frequency for the PWM in Hz (default 50)
  - **min_pulse_us:** This is the pulse length at the lower end of the axis travel in microseconds (default 1000). 

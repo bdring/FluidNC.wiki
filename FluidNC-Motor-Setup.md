@@ -71,45 +71,44 @@ example
 
 ## SPI Controlled (TMC2130 and TMC5160)
 
-SPI controlled drivers use [SPI](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface) (Serial Peripheral Interface) to directly control the features and modes of the driver. SPI has 2 modes, normal and daisy chain mode. This is dependent on how the SPI is wired on the controller.
+SPI controlled drivers use [SPI](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface) (Serial Peripheral Interface) to directly control the features and modes of the driver. SPI has 2 modes, independent and daisy chain mode. This depends on how the SPI is wired on the controller.
 
 <img src="images/SPI_normal.png" width="300"> daisy chain <img src="images/spi_daisy_chain.png" width="300">
 
-For normal mode each driver needs its own **cs:** pin. They do not use an **index:**, so each index should be set to -1.
+For independent mode each driver needs its own **cs:** pin. They do not use an **index:**, so each index should be set to -1.
 
 In daisy chain mode they all use the same **cs:** pin, but each requires it's own **index:**. The index is a number from 1 to how many drivers you have. The index indicates the position of the driver on the SPI daisy chain. You must set the index based on the PCB design and axis letter order.
 
-## UART Controlled
-
 ## tmc_2130
 
-- **cs:** Chip select pin
+- **cs:** Chip select pin. For independent mode each chip needs its own. For daisy chain mode, they must all be the same.
+- **spi_index:** For independent mode all must be -1 (default). For daisy chain mode they must be unique (see above).
 - **r_sense:** This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plug in TMC2130 modules is usually 0.110
 - **use_enable:** This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
 
 example
 
 ```yaml
-    motor0:
-      tmc_2130:
-        cs: i2so.3
-        r_sense: 0.110
-        run_current: 0.250
-        hold_current: 0.250
-        microsteps: 256
-        stallguard: 0
-        stallguardDebugMode: false
-        toff_disable: 0
-        toff_stealthchop: 5
-        toff_coolstep: 3
-        run_mode: StealthChop
-        homing_mode: StealthChop
-        use_enable: false
-        step: I2SO.2
-        direction: I2SO.1
-        disable: I2SO.0
+  tmc_2130:
+    cs: gpio.17
+    spi_index: -1
+    r_sense: 0.110
+    run_current: 0.250
+    hold_current: 0.250
+    microsteps: 32
+    stallguard: 0
+    stallguardDebugMode: false
+    toff_disable: 0
+    toff_stealthchop: 5
+    toff_coolstep: 3
+    run_mode: StealthChop
+    homing_mode: StealthChop
+    use_enable: false
+    step: gpio.12
+    direction: gpio.26
+    disable: NO_PIN
 ```
-
+## UART Controlled
 
 ## tmc_2209:
 

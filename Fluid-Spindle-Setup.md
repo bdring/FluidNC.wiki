@@ -4,6 +4,16 @@ FluidNC supports multiple spindles on one machine. Spindles can be controlled by
 
 Each spindle is assigned a range of tool numbers. You change spindles by issuing the GCode command "M6 Tn", where n is the tool number. Tool numbers within the assigned range for a given spindle will activate that spindle - and the detailed number within the range could be used to select the specific tool on the spindle. This lets you have, for example, a single machine with an ATC spindle and a laser. A single GCode file could allow you to etch and cutout a part. Most CAM programs support tool numbers. You could also have a gantry with both a low-speed high-torque pulley spindle and also a high-speed direct drive spindle.
 
+List of spindles on this page
+ - [0-10V](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#0-10v)
+ - [BESC](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#besc)
+ - [DAC](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#dac)
+ - [H2A RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#h2a)
+ - [Huanyang RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#huanyang)
+ - [YL620 RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#yl620)
+ - [Laser](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#laser)
+ - [Relay](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#relay)
+ - [PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwmspindle)
 
 ### 0-10V
 

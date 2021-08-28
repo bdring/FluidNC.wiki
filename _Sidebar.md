@@ -3,7 +3,7 @@
 - Configuration
   - [YAML File Spec](https://github.com/bdring/FluidNC/wiki/FluidNC-YAML-Config-File)
   - Pins
-    - ESP32 Pin Reference
+    - [ESP32 Pin Reference](https://github.com/bdring/FluidNC/wiki/ESP32-Pin-Reference)
     - [Yaml Settings](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins)
   - [Global YAML Keys](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-YAML-Keys)
   - [Axes/Motors](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)

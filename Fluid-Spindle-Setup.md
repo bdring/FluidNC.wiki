@@ -57,6 +57,22 @@ besc:
 
 ### DAC
 
+The DAC uses the ESP32's build in DAC hardware. This can only be used on gpio.25 and gpio.26. It outputs a 0-3.3V analog voltage (not PWM). In most cases a PWM will be better. The DAC resolution is only 8bit (0-255) and a PWM can be up to 16bit (0-65535).
+
+example
+```yaml
+DAC:
+  output_pin: gpio.25
+  enable_pin: NO_PIN
+  direction_pin: NO_PIN
+  disable_with_zero_speed: false
+  zero_speed_with_disable: true
+  spinup_ms: 0
+  spindown_ms: 0
+  tool: 100
+  speeds: 0=0.000% 255=100.000%
+```
+
 ### H2A
 
 ### Huanyang

@@ -70,7 +70,16 @@ Here are the errors
 - **badkey** is not a valid key
 - **pulloff** is a valid key under motors, but not under stepstick 
 
+Look for warning as well. These are errors that are non critical. 
 
+```
+[MSG:WARN:     min_pulse_us value 600 constrained to range (750,2200)]
+[MSG:WARN:     RC Servo disabled: No output pin]
+```
+
+The first warning says a value was out of range and temporarily moved into the range. You should correct the value in your file.
+
+The second warning lists a feature that was disabled because of a bad or missing pin assignment. You need to fix this to use the function.
 
 ### Live Changes (Tuning)
 

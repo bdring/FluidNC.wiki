@@ -44,7 +44,7 @@ Here is a pinout for an ESP32 Dev Kit. This is common module used for FluidNC co
 
 ### Don't Use (or not recommended)
 
-- GPIO_NUM_0 - This is used for the bootloader
+- GPIO_NUM_0 - This is used for the bootloader (Usable, but for experts only)
 - GPIO_NUM_1 - Used for Serial Data
 - GPIO_NUM_3 - Used for Serial Data
 - GPIO_NUM_6 - Use for External Flash 

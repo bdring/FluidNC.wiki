@@ -14,4 +14,4 @@ This works the same for output pins. If your mist pin is working backwards, flip
 
 This also works for PWM signals.
 
-See this wiki page.
+[See this wiki page](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins).

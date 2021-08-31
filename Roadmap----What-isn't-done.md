@@ -6,7 +6,6 @@
 - Unipolar Motors
 - CoreXY (any kinemetics)
 - OLED Display
-- DAC Spindle
 
 #### Future
 

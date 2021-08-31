@@ -4,6 +4,20 @@
 
 The intent of this project is to remove the need to compile for most users. We will be adding pre-compiled version to the [releases page](https://github.com/bdring/FluidNC/releases) and an easy way to upload them. Until we have that in place, you must compile yourself. 
 
+ - Go to the [FluidNC project page](https://github.com/bdring/FluidNC) on Github
+ - Click on the [releases link](https://github.com/bdring/FluidNC/releases) on the right side of the page.
+ - Click on the release that you want.
+ - Click on the fluidnc-v.X.X.X.zip file, (v.X.X.X is the version) to download it.
+ - Unzip it in a folder on your computer
+ - Open that folder. The firmware is compiled 4 different ways depending on the wireless options you want. Bluetooth and WiFi both use code space and a little extra power. Most users would choose wifi or wifibt Open one of the following folders
+    - bt for Bluetooth
+    - wifi for Wifi
+    - wifibt for both Wifi and Bluetooth
+    - noradio for neither Wifi or Bluetooth
+ - Run the install program for your computer type
+   - install.bat for Windows computers.
+   - install-linux.sh for Linux
+   - install-macos.sh for Mac OS
 ## Use VS Code & PlatformIO 
 
 VS Code is the only method we offer support for. It allows us to control a lot more things than something like the Arduino IDE. We need to control libraries and the versions. Advanced users can use other methods, but please don't expect detailed help with that.

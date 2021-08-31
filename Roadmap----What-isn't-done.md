@@ -4,7 +4,7 @@
 - Trinamic UART Drivers
 - Dynamixel Servos
 - Unipolar Motors
-- CoreXY (any kinemetics)
+- CoreXY (any kinematics)
 - OLED Display
 
 #### Future

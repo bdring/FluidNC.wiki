@@ -1,4 +1,4 @@
-# Frequently Asked Question
+# Frequently Asked Questions
 
 **Why are my keys ignored that are related to Wifi and/or Bluetooth**
 

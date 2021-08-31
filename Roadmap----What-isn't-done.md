@@ -1,7 +1,6 @@
 #### Soon
 
 - Trinamic SPI in daisy chain mode
-- Trinamic UART Drivers
 - Dynamixel Servos
 - Unipolar Motors
 - CoreXY (any kinematics)

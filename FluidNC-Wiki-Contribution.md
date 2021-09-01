@@ -12,4 +12,4 @@ If you want to add images or other files, you will need to clone the wiki. Cloni
 
 ### Other methods
 
-You can tells us of errors on a GitHub issue are Discord (preferred). If you can give us an edited markdown file, that saves us work.
+You can tells us of problems wit the wiki on a GitHub issue are Discord (preferred). If you can give us an edited markdown file, that saves us work.

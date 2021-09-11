@@ -151,7 +151,9 @@ relay:
 
 ### YL620
 
-### PWMSpindle
+### PWM
+
+The M4 (spindle reverse on) command will only be accepted if a direction pin is assigned to an I/O pin. 
 
 <img src="images/pwm_spindle.png" width="300">
 
@@ -169,5 +171,7 @@ PWM:
   speeds: 0=0% to 10000=100%
 ```
 
+### Troubleshooting
 
+- **I get Error 20 Unsupported command for M4** M4 will only work on spindles that support reversing or lasers. If there is a direction pin for the spindle type you are using it must be assigned a pin
 

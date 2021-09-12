@@ -21,7 +21,9 @@ examples
 
 ### Output Pin Attributes
 
-- Active state Each output feature has an active state. This usually means the feature is on. Depending on your circuitry, a low or high output signal will turn on the feature. You specify this in your configuration with the **high** or **low** attribute. Examples: **gpio:14:high** or **gpio.14:low** It will is the default of **high** if it is not specified
+- Active state Each output feature has an active state. This usually means the feature is on. Depending on your circuitry, a low or high output signal will turn on the feature. You specify this in your configuration with the **high** or **low** attribute. Examples: **gpio:14:high** or **gpio.14:low** It will is the default of **high** if it is not specified.
+
+If your feature is working backwards from what you want, like the direction pin for a motor, flip the hi to low, or the other way around.
 
 examples
 ```yaml

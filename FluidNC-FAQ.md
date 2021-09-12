@@ -10,8 +10,12 @@ The are no longer settings to invert pins. This is done at the pin assignment us
 
 For switches if your pin is defined as **gpio.32** or *gpio.32:high**, change it to **gpio.32:low** to invert it. If it is defined as **gpio.32:low**, change it to **gpio.32:high**.
 
-This works the same for output pins. If your mist pin is working backwards, flip the **:high** **:low** attribute.
+This works the same for output pins. If your mist pin is working backwards, flip the **:high** **:low** attribute. A motor direction pin is another example. If your motor is running the wrong flip the high/low attribute on the direction pin.
 
-This also works for PWM signals.
+This also works for PWM signals. If you want an inverted PWM signal, flip the high/low attribute.
 
 [See this wiki page](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins).
+
+**Why do I see 2 "ok" responses when I send serial port commands?**
+
+All commands sent must be terminated with a carriage return (CR) or a line feed (LF) character. Your serial port terminal will add this when you press the enter key. You should be able to set whether it sends a CR, LF or both when the enter key is pressed. Ideally it is either a single CR or LF. If it sends both, FluidNC will assume it received 2 commands. One with some command and one empty one. It will ok both of them. It is ok to operate this way.

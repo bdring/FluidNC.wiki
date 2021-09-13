@@ -34,7 +34,7 @@ comms:
     channel: 1
 
   wifi_sta:
-    ssid: FluidNC
+    ssid: yourSSID
     ip_address: 10.0.0.1
     gateway: 10.0.0.1
     netmask: 255.255.0.0

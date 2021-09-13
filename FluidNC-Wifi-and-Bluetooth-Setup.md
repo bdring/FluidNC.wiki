@@ -49,6 +49,8 @@ The passwords are stored in flash memory and not in a config file. There are no 
 
 - **Station (your home wifi) Password** $Sta/Password=<password>
 
+**Note:** Your console does not know you are sending a password, so it will be displayed as you type it.
+
 ### Troubleshooting
 
 This is an example of failing to connect in wifi_sta mode and switching to wifi_ap mode.

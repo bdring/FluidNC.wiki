@@ -54,6 +54,19 @@ Please tell us if you are using a gcode sender, the WebUI, etc.
 
 [FluidNC FAQ](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ)
 
+### Viewing Debug Text
+
+FluidNC sends a lot of debugging messages that are filtered out by default. You can see them by setting **$Message/Level=Debug** The options are...
+
+- None
+- Error
+- Warning
+- Info
+- Debug
+- Verbose
+
+Whatever level you select you will also see the lower level messages above that too. Info is the default level.
+
 ### Give a detailed description of the problem
 
 Don't say "The X axis goes backwards". Say something like X axis moves normally with jogging, but goes the wrong way when I try to home it"

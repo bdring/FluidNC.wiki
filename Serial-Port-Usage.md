@@ -32,6 +32,14 @@ If your serial terminal does the first step of this when opening a connection, i
   - Some send a Grbl reset command
   - Some do neither.
 
+### Troubleshooting
+
+If you are having issues with dropped USB connections, keep in mind the firmware and the ESP32 have very little to do with this connection. There is a USB to serial chip that maintains the connection and turns it into serial data. The firmware and ESP32 cannot cause a drop in the USB connection. If there is a problem in that area, the transfer of data may stop, but the USB connection is not affected.
+
+The typical problem is related to electrical noise, physical connection or voltage drop. Be sure you are using a high quality cord that is as short as possible. Tie it down, so it cannot wiggle at the connector. Consider using a powered USB hub to make sure it have plenty of voltage. Route it away from any wires on your machine, especially motor wires and power wires.
+
+We are sorry, but we can only provide limited help with this problem.
+
 
 
 

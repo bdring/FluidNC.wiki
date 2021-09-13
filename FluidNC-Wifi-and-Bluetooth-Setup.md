@@ -8,6 +8,14 @@ This document is incomplete and evolving daily.
 
 The availability of WiFi and/or Bluetooth is a compile time option. The default is WiFi only. [See this page](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC-Compiling) for more details.
 
+### WiFi Settings
+
+This is done via the config file. The password must be done separately. We don't want that in the config file. There are basic 2 modes for WiFi. 
+
+The first is wifi_ap (Access Point) mode. This creates a new Wifi access point. That you can join. This is the default mode. This is helpful to set up the controller before it knows anything about your personal WiFi router. The default password for this is **12345678**
+
+The second mode is wifi_sta (Station) mode. It is optional to configure this. In this mode the ESP32 will try to connect to your WiFi router. If it fails to do this, it will fall back to AP mode. This allows you to correct any errors that may be preventing STA mode.
+
 ### comms:
 
 ```yaml

@@ -18,19 +18,25 @@ spi:
   sck: gpio.18
 ```
 
-It is recommended that you use the default pins, because these have been thoroughly test, but other pins should work.
+It is recommended that you use the default pins, because these have been thoroughly tested, but other pins should work.
+
+We do not support the card detect feature at this time.
 
 
 ### Control Commands
 
-It is recommended you use the commands that start with $SD/. The numeric versions like [ESP210] are still supported and used by some senders, but they my be depricated some day and the $SD/ type are easier to remember and support. Send the **$CMD** command to list all commands to see them. It will also show the numeric versions of each command.
+It is recommended you use the commands that start with $SD/. The numeric versions like [ESP210] are still supported and used by some senders, but they may be removed some day and the $SD/ type are easier to remember and support. Send the **$CMD** command to list all commands to see them. It will also show the numeric versions of each command.
 
 Note: If you have [authentication](https://github.com/bdring/Grbl_Esp32/wiki/Settings#authentication) enabled (which is not the default), you will need to supply a password for some of the commands. Example **$SD/List pwd=admin**  (this assumes you are using the default password of "admin")
 
 ### Get SD Card Status
+
 **$SD/Status**
 
+This will return the current status of the SD card. 
+
 ### Get SD Card Content
+
 **$SD/List**
 
 Show all the files. This is recursive and will search all subdirectories. Each file will print like this...

@@ -14,6 +14,7 @@ This is done via the config file. The password must be done separately. We don't
 
 The first is wifi_ap (Access Point) mode. This creates a new Wifi access point. That you can join. This is the default mode. This is helpful to set up the controller before it knows anything about your personal WiFi router. The default password for this is **12345678**
 
+
 The second mode is wifi_sta (Station) mode. It is optional to configure this. In this mode the ESP32 will try to connect to your WiFi router. If it fails to do this, it will fall back to AP mode. This allows you to correct any errors that may be preventing STA mode.
 
 ### comms:
@@ -48,3 +49,34 @@ The passwords are stored in flash memory and not in a config file. There are no 
 
 - **Station (your home wifi) Password** $Sta/Password=<password>
 
+### Troubleshooting
+
+This is an example of failing to connect in wifi_sta mode and switching to wifi_ap mode.
+
+```
+[MSG:INFO: STA SSID Barts-WLAN DHCP]
+[MSG:INFO: Connecting.]
+[MSG:INFO: Connecting..]
+[MSG:INFO: Connecting...]
+[MSG:INFO: Connecting....]
+[MSG:INFO: Connecting.]
+[MSG:INFO: Connecting..]
+[MSG:INFO: Connecting...]
+[MSG:INFO: Connecting....]
+[MSG:INFO: Connecting.]
+[MSG:INFO: Connecting..]
+[MSG:INFO: AP SSID FluidNC IP 10.0.0.1 mask 255.255.255.0 channel 1]
+[MSG:INFO: AP started]
+[MSG:INFO: WiFi on]
+[MSG:INFO: Captive Portal Started]
+[MSG:INFO: HTTP Started]
+[MSG:INFO: Telnet Started on port 23]
+```
+
+### Signal Strength
+
+Check the signal strength of the target wifi with **$Wifi/ListAPs**
+
+```
+{"AP_LIST":[{"SSID":"Barts-WLAN","SIGNAL":"82","IS_PROTECTED":"1"},{"SSID":"4ag2hc1lj2ek7","SIGNAL":"32","IS_PROTECTED":"1"},{"SSID":"TheWIFI-2","SIGNAL":"30","IS_PROTECTED":"1"}]}
+```

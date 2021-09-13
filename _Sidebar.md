@@ -10,6 +10,7 @@
   - [Homing](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing)
   - [Spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)
   - [Wifi and Bluetooth](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
+  - [SD Card](https://github.com/bdring/FluidNC/wiki/SD-Card)
 - Features
   - [$ Commands](https://github.com/bdring/FluidNC/wiki/FluidNC-Commands-and-Settings)
   - [Spindle Speed Linearization](https://github.com/bdring/FluidNC/wiki/Spindle-Speed-Linearization)

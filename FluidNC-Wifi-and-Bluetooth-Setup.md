@@ -51,6 +51,23 @@ The passwords are stored in flash memory and not in a config file. There are no 
 
 **Note:** Your console does not know you are sending a password, so it will be displayed as you type it.
 
+### wifi_sta DHCP address
+
+In this mode your router will assign an address. You will be able to see it in the boot messages. In the case below it is 192.168.1.19. You would use this as the address in your web browser.
+
+```
+[MSG:INFO: STA SSID Barts-WLAN DHCP]
+[MSG:INFO: Connecting.]
+[MSG:INFO: Connecting..]
+[MSG:INFO: Connecting...]
+[MSG:INFO: Connected - IP is 192.168.1.19]
+[MSG:INFO: WiFi on]
+[MSG:INFO: Start mDNS with hostname:http://fluidnc.local/]
+[MSG:INFO: SSDP Started]
+[MSG:INFO: HTTP Started]
+[MSG:INFO: Telnet Started on port 23]
+```
+
 ### Troubleshooting
 
 This is an example of failing to connect in wifi_sta mode and switching to wifi_ap mode.

@@ -20,7 +20,12 @@ spi:
 
 It is recommended that you use the default pins, because these have been thoroughly tested, but other pins should work.
 
-We do not support the card detect feature at this time.
+The card detect pin is supported 
+
+```yaml
+sdcard:
+  card_detect: NO_PIN
+```
 
 
 ### Control Commands

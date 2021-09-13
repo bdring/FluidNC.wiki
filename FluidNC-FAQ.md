@@ -16,6 +16,10 @@ This also works for PWM signals. If you want an inverted PWM signal, flip the hi
 
 [See this wiki page](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins).
 
+**Whay am I loosing the USB connection**
+
+The firmware and ESP32 have virtually nothing to do with that. We can only suggest good wiring practices. [See this page for more](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage#troubleshooting)
+
 **Why do I see 2 "ok" responses when I send serial port commands?**
 
 All commands sent must be terminated with a carriage return (CR) or a line feed (LF) character. Your serial port terminal will add this when you press the enter key. You should be able to set whether it sends a CR, LF or both when the enter key is pressed. Ideally it is either a single CR or LF. If it sends both, FluidNC will assume it received 2 commands. One with some command and one empty one. It will ok both of them. It is ok to operate this way.

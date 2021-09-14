@@ -9,4 +9,6 @@
 #### Future
 
 - Backlash compensation
+- Add alternative ways to upload a config file (serial, sd transfer, etc)
 - THC Spindle - Plasma cutter torch height control
+

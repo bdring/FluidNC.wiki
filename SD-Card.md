@@ -19,7 +19,7 @@ spi:
 
 It is recommended that you use the default pin numbers, because these have been thoroughly tested. Other pins should work.
 
-The card detect pin is supported, but there are no feature associated with it other than showing it in the boot messages.
+You need an **sdcard** section with at least the **cs** pin defined. The card detect pin is supported, but there are no feature associated with it other than showing it in the boot messages.
 
 ```yaml
 sdcard:

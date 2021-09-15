@@ -13,7 +13,7 @@ List of spindles on this page
  - [YL620 RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#yl620)
  - [Laser](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#laser)
  - [Relay](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#relay)
- - [PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwmspindle)
+ - [PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwm)
 
 ### 0-10V
 
@@ -168,7 +168,7 @@ PWM:
   spinup_ms: 0
   spindown_ms: 0
   tool: 0
-  speeds: 0=0% to 10000=100%
+  speeds: 0=0% 10000=100%
 ```
 
 ### Troubleshooting

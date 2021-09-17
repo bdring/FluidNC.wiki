@@ -16,6 +16,8 @@ Our format is subset of [YAML](https://en.wikipedia.org/wiki/YAML). To keep the 
 
 - Comments using `#` after a key value pair are not supported.
 - Any key in a section that is not support will be ignored and will print an error on startup like `[MSG:ERR: Ignored key frodo]`
+- Do not have any trailing whitespace after key values like blanks.
+- The last line must have a line end, so have at least one blank line at the end of the file.
 
 ### Uploading
 

@@ -269,10 +269,12 @@ axes:
       null_motor:
 
 spi:
-  cs: gpio.5
   miso: gpio.19
   mosi: gpio.23
   sck: gpio.18
+
+sdcard:
+  card_detect: NO_PIN
 
 control:
   safety_door: NO_PIN
@@ -336,9 +338,6 @@ user_outputs:
   digital2: NO_PIN
   digital3: NO_PIN
 
-sdcard:
-  card_detect: NO_PIN
-
 software_debounce_ms: 0
 laser_mode: false
 arc_tolerance: 0.002
@@ -365,48 +364,24 @@ PWM:
   tool: 0
   speeds: 0=0.000% 1000=100.000%
 
+
 ```
 
 There is also a folder of example configs in the root folder of the repo.
 
-### Global Items
+### Documentation of each section
 
-Global items are at the top of the hierachy. More info of them is here (coming soon)
+- Top level items
+- [stepping:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
+- axes:
+  - [Motor](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
+- [spi:](https://github.com/bdring/FluidNC/wiki/SD-Card)
+- [sdcard:](https://github.com/bdring/FluidNC/wiki/SD-Card)
+- control:
+- coolant:
+- probe:
+- comms:
+- macros:
+- user_outputs:
+- [spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)
 
-### Axes
-
-
-### Configuring GPIO
-
-You must assign a pin number and attributes to each pin used in your configuration. FluidNC will know the basic input vs. output requirement based the the feature it is assigned to. For example, it knows that GPIO assigned to a limit switch will always be an input. There are a few attributes for each type of pin. Each attribute has a default state, so they are all optional. Each attribute is preceded with a colon. They can be used in any order. They are not case sensitive. For consistency, ease of reading and reduction of scolding, we recommend using lowercase.
-
-#### Pin Numbers
-
-There are currently two types of pins that can be used, **gpio** and **i2so**. You specify a pin with the type, followed by a period, followed by the pin number. For example, **gpio.14** or **i2so.24**
-
--  **gpio** These are native ESP32 pins. There are quite flexible and can be used for most features.
-- **i2so** These are on external I2S chips. They are output only and cannot be used for advanced things like PWM. They are only available on controller hardware that implements them, like the 6 Pack.
-
-### Input Pin Attributes
-
-- **Active state** Each input feature has an active state. For example, the active state of a switch would be when the switch is pushed. Depending on your switch type and wiring the switch may be connecting a low voltage (ground) or a logic high voltage to the CPU when the switch is pushed. You specify this in your configuration with the **high** or **low** attribute. Examples: **gpio:14:high** or **gpio.14:low** It will use the default of **high** if it is not specified.
--  **Pulling resistor** You can add a pull-up or pull-down resistor to input pins. This is done with the **pu** (pull-up) or **pd** (pull-down) attribute. Examples: **gpio.14:high:pd** or  **gpio.14:low:pu**. The default is no pulling resistor. The pin will be floating unless you have an external circuit that pulls it one way or the other.
-
-### Output Pin Attributes
-
-- Active state Each output feature has an active state. This usually means the feature is on. Depending on your circuitry, a low or high output signal will turn on the feature. You specify this in your configuration with the **high** or **low** attribute. Examples: **gpio:14:high** or **gpio.14:low** It will is the default of **high** if it is not specified
-
-### PWMSpindle
-
-```yaml
-PWM:
-  speeds: 0=0% 0=10% 1000=30% 10000=100%
-  invert_pwm: false
-  output_pin: gpio.2
-  enable_pin: gpio.22
-  direction_pin: NO_PIN
-  enable_off_with_zero_speed: false
-  spinup_delay_ms: 0
-  spindown_delay_ms: 0
-```
-For speeds, see [Spindle Speed Mapping](Spindle-Speed-Mapping)

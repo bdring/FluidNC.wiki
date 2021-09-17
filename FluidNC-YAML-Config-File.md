@@ -18,6 +18,7 @@ Our format is subset of [YAML](https://en.wikipedia.org/wiki/YAML). To keep the 
 - Any key in a section that is not support will be ignored and will print an error on startup like `[MSG:ERR: Ignored key frodo]`
 - Do not have any trailing whitespace after key values like blanks.
 - The last line must have a line end, so have at least one blank line at the end of the file.
+- The indentation is critical. All sub items in a section must have the exact same indent level.
 
 ### Uploading
 
@@ -371,7 +372,7 @@ There is also a folder of example configs in the root folder of the repo.
 
 ### Documentation of each section
 
-- Top level items
+- Top level items (no indent)
 - [stepping:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
 - axes:
   - [Motor](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)

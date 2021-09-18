@@ -4,9 +4,9 @@
 
 ### Overview
 
-The setup of the limit switches in FluidNC is very flexible. This allows it  to be both feature rich and allow for very low input pin count. It supports basic axes as well as ganged axes with squaring. In the yaml file you can define switches at axes level or at the ganged motor level. This allows up to 4 independent switch inputs for min and max on a ganged axes or as low as 1 input for both ends of of a standard or ganged axes.
+The setup of the limit switches in FluidNC is very flexible. This allows it  to be both feature rich and allow for very low input pin count. It supports basic axes as well as ganged axes with squaring. In the config file you can define switches at axes level or at the ganged motor level. This allows up to 4 independent switch inputs for min and max on a ganged axes or as low as 1 input for both ends of of a standard or ganged axes.
 
-### Yaml keys 
+### keys 
 
 There are 3 keys. They are placed under an **endstops:** key that is under the axis letter, gang0 or gang1 key. These specify the input pin used by the switch.
 
@@ -146,7 +146,6 @@ x:
 - **Justification:** Most machines have at least one of these axes.
 - **Squaring:** N/A
 - **Switch offset compensation:** N/A
-- **YAML Format:** 
   
 - **Proposal by BJD:** Switch and pulloff are defined under motors. The endstops level will be eliminated. The gangX key word will be changed to motorX.
   
@@ -196,7 +195,7 @@ x:
 - **Justification:** This uses the fewest input pins. The majority of known existing Grbl_ESP32 machines with dual motor axes use this style.
 - **Squaring:** This is done via the standard 3 touch method in Grbl_ESP32.
 - **Switch offset compensation:** This is needed for machines where the switches are not square. With this method, it could be done in the regular homing because each side does independent final touch and pulloff
-- **YAML Format:** 
+- **Format:** 
   - **Proposal by BJD:** Switch and pulloff are defined under motors. 
 
     - **Homing Type Detection:** If motor0 and motor1 have motors. If only motor1 has switch inputs.

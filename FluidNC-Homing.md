@@ -1,6 +1,3 @@
-# FluidNC Homing
-This is a working document to plan the [FluidNC](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC---About) YAML format and firmware.
-
 # FluidNC limit switch and homing setup
 
 ## Note: FluidNC homing is currently under redesign. Much of this page needs to be rewritten

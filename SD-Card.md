@@ -2,13 +2,18 @@
 
 ## Overview
 
-By default FluidNC will set up an SD connection via SPI on the default pins. You will see a message like this in your boot messages. This will show how the pins are used. CS (Chip Select) pins are defined by the uses of the SPI, so it is define under the **sdcard:** section
+The default is no SPI and no SD. If you want and SD card you need to set up both. If you successfully setup bot you will see messages like this.
 
 ```
 [MSG:INFO: SPI SCK:gpio.18 MOSI:gpio.23 MISO:gpio.19]
+[MSG:INFO: SD Card cs:gpio.5 dectect:I2SO.27]
 ```
 
 Here is the config file section for that.
+
+- **miso:** This must a a native pin to the microcontroller and have input capability
+- **mosi:** This must a a native pin to the microcontroller and have output capability
+- **sck:** This must a a native pin to the microcontroller and have output capability
 
 ```yaml
 spi:
@@ -20,8 +25,8 @@ spi:
 It is recommended that you use the default pin numbers, because these have been thoroughly tested. Other pins should work.
 
 You need an **sdcard** section with at least the **cs** pin defined. The card detect pin is supported, but there are no feature associated with it other than showing it in the boot messages.
-- cs: Chip select pin. Capabilities native, output
-- card_detect: Capabilities input
+- **cs:** Chip select pin. Capabilities native, output
+- **card_detect:** Capabilities input
 
 ```yaml
 sdcard:

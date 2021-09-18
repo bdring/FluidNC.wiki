@@ -1,7 +1,7 @@
 - [Home](https://github.com/bdring/FluidNC/wiki)
 - [Compiling](https://github.com/bdring/FluidNC/wiki/FluidNC-Compiling)
 - Configuration
-  - [Config File Spec](https://github.com/bdring/FluidNC/wiki/FluidNC-YAML-Config-File)
+  - [Config File Spec](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview)
   - Pins
     - [ESP32 Pin Reference](https://github.com/bdring/FluidNC/wiki/ESP32-Pin-Reference)
     - [Config file format](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins)

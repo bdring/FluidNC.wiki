@@ -5,38 +5,40 @@ description of which machine features are present, the assignment
 of controller pins to those features, and other parameters that
 affect the machine behavior.
 
-**Note:** There are still a few items in config.h file and require a recompile. These are rarely changed things and we are working incorporate as many as practical into the YAML file. 
+**Note:** There are still a few items in config.h file and require a recompile. These are rarely changed things and we are working incorporate as many as practical into the config file. 
 
 The name of the config file is given by the setting **$Config/Filename**.  Its default value is "config.yaml",
 but you can change it to another name.
 
-### YAML File Spec
+### File Spec
 
-Our format is subset of [YAML](https://en.wikipedia.org/wiki/YAML). To keep the code small, only the features we need are used. Many standard YAML features cannot be used.
+Our format is subset of [YAML](https://en.wikipedia.org/wiki/YAML). To keep the firmware simple, only the features we need are used. Many standard YAML features cannot be used.
 
 - Comments using `#` after a key value pair are not supported.
-- Any key in a section that is not support will be ignored and will print an error on startup like `[MSG:ERR: Ignored key frodo]`
+- Any key in a section that is not supported will be ignored and will print an error on startup like `[MSG:ERR: Ignored key frodo]`
 - Do not have any trailing whitespace after key values like blanks.
 - The last line must have a line end, so have at least one blank line at the end of the file.
 - The indentation is critical. All sub items in a section must have the exact same indent level.
 
+**Tip:** If you use an editor that highlights yaml syntax, it will highlight the config file keys and values. Some even allow you to collapse sections. All when posting in Github issues, Discord posts, wiki pages and anywhere Markdown is used, you can add **yaml** after the initial 3 backticks in code blocks to highlight the code.   
+
 ### Uploading
 
-You can upload a config file over WiFi by using the file upload button in the ESP3D tab.
+You can upload a config file over WiFi by using the file upload button in the ESP3D tab. It is the green folder icon.
 
 <img src="https://github.com/bdring/Grbl_Esp32/wiki/images/webui_localfs_upload_btn.png" width="400">
 
 If you upload a file named "config.yaml" into the root folder of the local file system,
-FluidNC will use it with no additional setup required.  If you want to use a different name, you will have to change the
+FluidNC will use it with no additional setup required.  If you want to use a different name, you change the
 **$Config/Filename** setting to the new name. Example: **$Config/Filename=my_machine.yaml**.
 
 PlatformIO can upload files to the ESP32. Run `pio run -t uploadfs` from a PlatformIO terminal. That will transfer all file from the FluidNC/data folder to the root folder of the ESP32. **Note:** This will erase the files on the local file system of the ESP32 and replace them with the FluidNC/data folder.
 
 ### Error Handling
 
-If critical errors occurs when processing the config file, FluidNC will force a restart and fall back to a rudimentary "safe" configuration so you
+If critical errors occur when processing the config file, FluidNC will force a restart and fall back to a rudimentary "safe" configuration so you
 can interact with the system to fix problems. Note: Other bugs, etc, that cause a restart could accidentally trigger Fluid to load a safe configuration.
-Critical errors typically occur if you have a correct YAML key, but the value of that key is not valid. 
+Critical errors typically occur if you have a correct key, but the value of that key is not valid. 
 
 Look at the data on the serial port for clues to what happened.
 
@@ -51,9 +53,9 @@ A2      : 0x3ffc1a64  A3      : 0x3f4044f0  A4      : 0x3ffb30f4  A5      : 0x00
 
 This shows that a float value was expected, but it read **1.000foo**. Look for that value in your config file and fix it. Trailing spaces can also cause errors.
 
-Be sure to look at the rest of the boot messages, well above the crash point. You may see some [MSG:ERR...] messages about other things that could be contributing to the crash. 
+Be sure to look at the rest of the boot messages, well above the crash point. You may see some [MSG:ERR...] messages about other things that could be contributing to the crash. There can also be errors in your config file that do not force a reset, but must be fixed before you can use the affected feature.
 
-There can also be errors in your config file that are ignored. 
+Additional debugging messages are displayed if you set **$Message/Level=Debug**. Return it to the default of **$Message/Level=Info** when you are done debugging.
 
 here is a snippet of the config file.
 ```yaml
@@ -90,7 +92,7 @@ The second warning lists a feature that was disabled because of a bad or missing
 
 Many config values can be set when the firmware is running. This is typically done when tuning a machine. For example: If you are trying to determine the best acceleration for an axis, you might try out a few values to see what works best.
 
-Some features cannot be changed when running. They only take effect a startup. These are features like pin definitions. You must edit the YAML file to change those.
+Some features cannot be changed when running. They only take effect after a restart. These are features like pin definitions. You must edit the config file to change those.
 
 To view the current value of the setting send $ plus the entire YAML hierarchy for that setting.  For example send **$axes/x/steps_per_mm** to see that value. You can see any branch of the hierarchy by sending the hierarchy for that section. For example, to see everything about the x axis send **$axes/x**.
 

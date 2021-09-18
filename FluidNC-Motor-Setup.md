@@ -18,11 +18,11 @@ This document is incomplete and evolving daily.
 
 This is an important section for the motors. 
 
-- engine: This is the method the steps are generated in firmware. The supports types are **RMT**, **I2SO_STATIC** and **I2SO_STREAM**. RMT only works with native ESP32 gpio pins. The I2S types only work with I2SO pins. All of your step pins must match the stepping/engine type you have.
-- idle_ms:
-- pulse_us:
-- dir_delay_us:
-- disable_delay_ms:
+- **engine:** This is the method the steps are generated in firmware. The supports types are **RMT**, **TIMED**, **I2SO_STATIC** and **I2SO_STREAM**. RMT only works with native ESP32 gpio pins. The I2S types only work with I2SO pins. TIMED is not very efficient and is typically not used.  All of your step pins must be compatible with the stepping/engine type you use.
+- **idle_ms:** If this value is 0-254, the disable pin signals will activated that many milliseconds after the the last step is completed. 255 means the motors will stay enabled. Most people would typically use 255. You can manually disable the motors with the $MD command.
+- **pulse_us:** This is the duration of the step pulse.
+- **dir_delay_us:** This is the delay needed between a direction change and a step pulse. Many drivers do not need a delay here.
+- **disable_delay_ms:** Some motors need a delay from when they are enabled to when they can take the first step.
 
 config file example
 
@@ -40,6 +40,18 @@ stepping:
 <img src="images/external_driver.png" width="300">
 
 Use this one for external drivers or when only step direction and enable are needed.
+
+example
+
+```yaml
+    motor0:
+      stepstick:
+        step: I2SO.5
+        direction: I2SO.4
+        disable: gpio.16:low
+```
+
+See this page for [important information step pulse timing](https://github.com/bdring/FluidNC/wiki/External-Stepper-Motor-Drivers)
 
 ## stepstick:
 

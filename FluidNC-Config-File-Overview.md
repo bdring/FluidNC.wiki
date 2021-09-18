@@ -385,6 +385,6 @@ There is also a folder of example configs in the root folder of the repo.
 - [probe:](https://github.com/bdring/FluidNC/wiki/Probe)
 - [comms:](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
 - [macros:](https://github.com/bdring/FluidNC/wiki/Macros)
-- user_outputs:
+- [user_outputs:](https://github.com/bdring/FluidNC/wiki/User-Outputs)
 - [spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)
 

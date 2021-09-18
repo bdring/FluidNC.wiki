@@ -1,11 +1,11 @@
 - [Home](https://github.com/bdring/FluidNC/wiki)
 - [Compiling](https://github.com/bdring/FluidNC/wiki/FluidNC-Compiling)
 - Configuration
-  - [YAML File Spec](https://github.com/bdring/FluidNC/wiki/FluidNC-YAML-Config-File)
+  - [Config File Spec](https://github.com/bdring/FluidNC/wiki/FluidNC-YAML-Config-File)
   - Pins
     - [ESP32 Pin Reference](https://github.com/bdring/FluidNC/wiki/ESP32-Pin-Reference)
-    - [Yaml Settings](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins)
-  - [Global YAML Keys](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-YAML-Keys)
+    - [Config file format](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins)
+  - [Global Keys](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-YAML-Keys)
   - [Axes/Motors](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
   - [Homing](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing)
   - [Spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)

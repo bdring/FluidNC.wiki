@@ -1,7 +1,5 @@
 # FluidNC limit switch and homing setup
 
-## Note: FluidNC homing is currently under redesign. Much of this page needs to be rewritten
-
 ### Overview
 
 The setup of the limit switches in FluidNC is very flexible. This allows it  to be both feature rich and allow for very low input pin count. It supports basic axes as well as ganged axes with squaring. In the config file you can define switches at axes level or at the ganged motor level. This allows up to 4 independent switch inputs for min and max on a ganged axes or as low as 1 input for both ends of of a standard or ganged axes.
@@ -141,20 +139,6 @@ x:
 
 
 ## Single Motor Axis
-
-- **Description:** A common single motor axis.
-- **Justification:** Most machines have at least one of these axes.
-- **Squaring:** N/A
-- **Switch offset compensation:** N/A
-  
-- **Proposal by BJD:** Switch and pulloff are defined under motors. The endstops level will be eliminated. The gangX key word will be changed to motorX.
-  
-  - **Homing Type Detection:** Only motor0 has a motor defined.
-    - **Machine requirements:**  At least one switch.
-    - **Switch Inputs:** The motor0 switch inputs. motor1 switches are ignored.
-    - **Pulloff:** The value under motor0 is used. motor1 will have a default value and that will be ignored. 
-    - **Squaring Compensation:** N/A
-    - **Examples for testing**:
   
   ```yaml
     # Single Motor Axis
@@ -191,19 +175,6 @@ x:
 
 ## Dual Motor Dual Switch Single Pin Axis
 
-- **Description:** There is a homing switch for each motor, but they are wired in series or parallel to to a single input pin.
-- **Justification:** This uses the fewest input pins. The majority of known existing Grbl_ESP32 machines with dual motor axes use this style.
-- **Squaring:** This is done via the standard 3 touch method in Grbl_ESP32.
-- **Switch offset compensation:** This is needed for machines where the switches are not square. With this method, it could be done in the regular homing because each side does independent final touch and pulloff
-- **Format:** 
-  - **Proposal by BJD:** Switch and pulloff are defined under motors. 
-
-    - **Homing Type Detection:** If motor0 and motor1 have motors. If only motor1 has switch inputs.
-    - **Machine Requirements:** Must have switches on both motors, but wired to to switch inputs on one motor.
-    - **Switch Inputs:** One switch input. 
-    - **Pulloff:** The pulloff for each motor uses it own pulloff. If you want a common pulloff define the same pulloff values. 
-    - **Squaring Compensation:** Yes, always used, but may be the same.
-    - **Examples for testing**:
 
     ```yaml
     # Dual Motor Dual Switch Single Pin Axis
@@ -237,26 +208,7 @@ x:
 
 ## Dual Motor Dual Switch Input Axis (Stress Free)
 
-- **Description:** There is a homing switch for each motor. They are wired to independent inputs.
-- **Justification:** This is required for stress free homing.
-- **Squaring:** Both motors move at the same time during all cycles. If the machine starts out square, it never gets pushed out of square.
-- **Switch offset compensation:** This is needed for machines where the switches are not square. This method cannot be done with the current code. A post home move or changes to the stepper engine are needed.
-- **YAML Format:** 
-  - **Proposal by BJD:** Switch and pulloff are defined under motors. 
-
-    - **Homing Type Detection:** If motor0 and motor1 have motors and motor0 and motor1 have switch inputs
-
-    - **Machine Requirements:** Each motor must have switches. They must be wired to switch inputs defined for that motor.
-
-    - **Switch Inputs:** Minimum of 1 per motor
-
-    - **Pulloff:** The pulloff for each motor uses it own pulloff. If you want a common pulloff define the same pulloff values. 
-
-    - **Squaring Compensation:** Yes, always used, but may be the same, resulting in no compensation
-
-    - **Examples for testing**:
-
-      ```yaml
+ ```yaml
       y:
           steps_per_mm: 800
           max_rate: 5000

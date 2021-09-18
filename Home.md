@@ -20,9 +20,9 @@ We are currently in an alpha testing state. Basic machines are fully functional.
 
 ## Machine Definition Method
 
-Grbl_ESP32 used C preprocessor machine definition files (myMachineDef.h) and config.h to define a machine. Any change required a recompile. The goal with FluidNC is that virtually everyone uses the same compiled firmware and configures it with a structured [YAML](https://github.com/bdring/FluidNC/wiki/FluidNC-YAML-Config-File) text file.  That file is dynamically loaded from the local FLASH on ESP32. It can be uploaded via the serial port or Wifi.
+Grbl_ESP32 used C preprocessor machine definition files (myMachineDef.h) and config.h to define a machine. Any change required a recompile. The goal with FluidNC is that virtually everyone uses the same compiled firmware and configures it with a structured [config file](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview) text file.  That file is dynamically loaded from the local FLASH on ESP32. It can be uploaded via the serial port or Wifi.
 
-You can have multiple YAML files stored on the ESP32. The default is config.yaml, but you can change that with $Config/Filename=<myOtherConfig.yaml>
+You can have multiple config files stored on the ESP32. The default is config.yaml, but you can change that with $Config/Filename=<myOtherConfig.yaml>
 
 ## Basic Grbl Compatibility
 
@@ -65,9 +65,9 @@ coolant:
 
 ## Tuning
 
-Many parameters like accelerations and speeds need to be tuned when setting up a new machine. These values are in the YAML file like everything else, but you can also temporarily change them by sending the YAML hierarchy for that setting as a $ command. Sending $axes/x/acceleration=50 would change the acceleration of the x axis to 50. 
+Many parameters like accelerations and speeds need to be tuned when setting up a new machine. These values are in the config file like everything else, but you can also temporarily change them by sending the config file hierarchy for that setting as a $ command. Sending $axes/x/acceleration=50 would change the acceleration of the x axis to 50. 
 
-The changes are temporary. To make them permanent you would edit the YAML file. You can also save the all of the current changes to the YAML with the $CD=<your YAML file name>
+The changes are temporary. To make them permanent you would edit the config file. You can also save the all of the current changes to the config file with the $CD=<your file name>
 
 You can show the value of an individual parameter by sending its $ name with the =, as:
 ```

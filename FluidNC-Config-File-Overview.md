@@ -380,11 +380,11 @@ There is also a folder of example configs in the root folder of the repo.
   - [Motor](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
 - [spi:](https://github.com/bdring/FluidNC/wiki/SD-Card)
 - [sdcard:](https://github.com/bdring/FluidNC/wiki/SD-Card)
-- control:
-- coolant:
-- probe:
-- comms:
-- macros:
+- [control:](https://github.com/bdring/FluidNC/wiki/Control)
+- [coolant:](https://github.com/bdring/FluidNC/wiki/Coolant)
+- [probe:](https://github.com/bdring/FluidNC/wiki/Probe)
+- [comms:](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
+- [macros:](https://github.com/bdring/FluidNC/wiki/Macros)
 - user_outputs:
 - [spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)
 

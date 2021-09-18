@@ -28,7 +28,7 @@ comms:
   hostname: fluidnc
   wifi_ap:
     ssid: FluidNC
-    ip_address: 10.0.0.1
+    ip_address: 192.168.0.1
     gateway: 10.0.0.1
     netmask: 255.255.0.0
     dhcp: true

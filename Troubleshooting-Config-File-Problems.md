@@ -1,8 +1,8 @@
-# Troubleshooting YAML Config File Problems
+# Troubleshooting Config File Problems
 
 ### Editing the file
 
-You should edit with a fixed width font, so you can see the alignment. It helps to have an editor that color codes the YAML. Some even allow you to collapse levels. Here are some editors that are good.
+You should edit with a fixed width font, so you can see the alignment. It helps to have an editor that color codes the config file. Some even allow you to collapse levels. Here are some editors that are good.
 
 - VS Code
 - Notepad++ 
@@ -11,7 +11,6 @@ If you have problems look for [MSG ERR...] type statements in the boot messages.
 
 Some errors may cause a crash or reboot. Look for the messages before the crash. 
 
-### Be sure you are using the correct YAML
 
 ### View the config file on the ESP32
 

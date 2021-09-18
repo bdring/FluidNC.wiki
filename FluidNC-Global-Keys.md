@@ -1,6 +1,9 @@
-# FluidNC Global YAML Keys
+# FluidNC Global Keys
 
-These are keys (not group names) at the top level.
+These are keys (not group names) at the top level. Is does not matter where you put them. When output from the firmware they will not be grouped together.
+
+- **board:** Put the name of your controller here like "6 Pack"
+- **name:** A description of machine like "3 Axis Router"
 
 - software_debounce_ms:
 - laser_mode:
@@ -19,8 +22,11 @@ These are keys (not group names) at the top level.
 
 Example
 ```yaml
+board: ESP32 Dev Controller V4
+name: ESP32 Dev Controller V4
+
 software_debounce_ms: 0
-laser_mode: false
+laser_mode: false (this will be eliminated soon)
 arc_tolerance: 0.002
 junction_deviation: 0.010
 verbose_errors: false

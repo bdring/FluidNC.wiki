@@ -21,6 +21,6 @@
   - [Requesting Help](https://github.com/bdring/FluidNC/wiki/Requesting-Help)
   - [FAQ](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ)
 - Development
-  - Pull Request guidelines
-  - Style Guide
+  - [Pull Request guidelines](https://github.com/bdring/FluidNC/wiki/Pull-Request-Guidelines)
+  - [Style Guide](https://github.com/bdring/FluidNC/blob/main/CodingStyle.md)
   - [Help with Wiki](https://github.com/bdring/FluidNC/wiki/FluidNC-Wiki-Contribution)

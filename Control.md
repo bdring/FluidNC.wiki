@@ -2,6 +2,8 @@
 
 This section is used for control input. These are typically uses with switches
 
+**macro0** through **macro3** These switches will activate the [macro configured in this section](https://github.com/bdring/FluidNC/wiki/Macros).
+
 ```yaml
 control:
   safety_door: NO_PIN

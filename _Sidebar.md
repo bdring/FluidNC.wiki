@@ -11,6 +11,9 @@
   - [Spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)
   - [Wifi and Bluetooth](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
   - [SD Card](https://github.com/bdring/FluidNC/wiki/SD-Card)
+  - [Probe](https://github.com/bdring/FluidNC/wiki/Probe)
+  - [Control Switches](https://github.com/bdring/FluidNC/wiki/Control)
+  - [Macros](https://github.com/bdring/FluidNC/wiki/Macros)
   - [USB/Serial Port](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage#troubleshooting)
 - Features
   - [$ Commands](https://github.com/bdring/FluidNC/wiki/FluidNC-Commands-and-Settings)

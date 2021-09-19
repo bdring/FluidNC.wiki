@@ -114,6 +114,21 @@ All units of length are in mm. All feed rates are in mm/min. All durations will 
 
 Most keys have default values. For pins this is usually NO_PIN. If you are not using a pin like an enable on a spindle, you do not have to specify it in your YAML file. If you do a $CD (config dump) you will see all the keys, even if you did not specify them in your YAML file.
 
+### Documentation of each section
+
+- Top level items (no indent)
+- [stepping:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
+- axes:
+  - [Motor](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
+- [spi:](https://github.com/bdring/FluidNC/wiki/SD-Card)
+- [sdcard:](https://github.com/bdring/FluidNC/wiki/SD-Card)
+- [control:](https://github.com/bdring/FluidNC/wiki/Control)
+- [coolant:](https://github.com/bdring/FluidNC/wiki/Coolant)
+- [probe:](https://github.com/bdring/FluidNC/wiki/Probe)
+- [comms:](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
+- [macros:](https://github.com/bdring/FluidNC/wiki/Macros)
+- [user_outputs:](https://github.com/bdring/FluidNC/wiki/User-Outputs)
+- [spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)
 
 ### Example config.yaml
 
@@ -372,19 +387,5 @@ PWM:
 
 There is also a folder of example configs in the root folder of the repo.
 
-### Documentation of each section
 
-- Top level items (no indent)
-- [stepping:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
-- axes:
-  - [Motor](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
-- [spi:](https://github.com/bdring/FluidNC/wiki/SD-Card)
-- [sdcard:](https://github.com/bdring/FluidNC/wiki/SD-Card)
-- [control:](https://github.com/bdring/FluidNC/wiki/Control)
-- [coolant:](https://github.com/bdring/FluidNC/wiki/Coolant)
-- [probe:](https://github.com/bdring/FluidNC/wiki/Probe)
-- [comms:](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
-- [macros:](https://github.com/bdring/FluidNC/wiki/Macros)
-- [user_outputs:](https://github.com/bdring/FluidNC/wiki/User-Outputs)
-- [spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)
 

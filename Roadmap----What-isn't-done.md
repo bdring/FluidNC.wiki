@@ -1,5 +1,6 @@
 #### Soon
 
+- Bluetooth
 - Trinamic SPI in daisy chain mode
 - Dynamixel Servos
 - Unipolar Motors

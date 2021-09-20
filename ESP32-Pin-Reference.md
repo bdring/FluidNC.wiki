@@ -59,3 +59,12 @@ Here is a pinout for an ESP32 Dev Kit. This is common module used for FluidNC co
 - GPIO_NUM_29 - This is not available on ESP32s
 - GPIO_NUM_30 - This is not available on ESP32s
 - GPIO_NUM_31 - This is not available on ESP32s
+
+### Other common modules.
+
+<img src="images/ESP32-Pinout.jpg">
+
+<img src="images/ESP32-wroom-32-pinout.png">
+
+<img src="images/miniesp32_pinout.png">
+

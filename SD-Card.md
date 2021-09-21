@@ -105,6 +105,10 @@ When an SD card job is running, the percent complete is appended to the status s
 
 ## Card Formatting
 
-The firmware uses the [Arduino SD library](https://www.arduino.cc/en/Reference/SD). This is limited to 4G cards. In general, the smallest, oldest and slowest cards tend to work best with this library.
+The firmware uses the [Arduino SD library](https://www.arduino.cc/en/Reference/SD). In general, the smallest, oldest and slowest cards tend to work best with this library.
 
 Some people have trouble when SD cards have been formatted by Windows, but were able to solve the problem by formatting with [SD Card Formater](https://sd-card-formatter.en.uptodown.com/windows)
+
+## File Sizes
+
+The limitation is that the card cannot be formatted with exFAT, it must be formatted as FAT-32.  FAT-32 has a limitation of a maximum individual file size of 4GB.  The total size of the file system can be much larger, but  in practice windows will not format a FAT32 partition larger than 32GB.

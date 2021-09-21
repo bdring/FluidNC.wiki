@@ -13,6 +13,7 @@
   - [SD Card](https://github.com/bdring/FluidNC/wiki/SD-Card)
   - [Probe](https://github.com/bdring/FluidNC/wiki/Probe)
   - [Control Switches](https://github.com/bdring/FluidNC/wiki/Control)
+  - [User Outputs](https://github.com/bdring/FluidNC/wiki/User-Outputs)
   - [Macros](https://github.com/bdring/FluidNC/wiki/Macros)
   - [USB/Serial Port](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage#troubleshooting)
 - Features

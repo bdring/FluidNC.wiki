@@ -18,7 +18,7 @@
 
 ### Solenoid Motor
 
-It would do a pull wait and hold when the work coordinate Z is above zero. [Discord Post](https://discord.com/channels/780079161460916227/882732763126583326/889976588316319774)
+It would do a pull wait and hold when the machine coordinate for the desired axis is above zero. [Discord Post](https://discord.com/channels/780079161460916227/882732763126583326/889976588316319774)
 
 ```yaml
   solenoid:

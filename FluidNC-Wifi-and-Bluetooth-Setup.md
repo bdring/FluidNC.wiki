@@ -99,3 +99,39 @@ Check the signal strength of the target wifi with **$Wifi/ListAPs**
 ```
 {"AP_LIST":[{"SSID":"Barts-WLAN","SIGNAL":"82","IS_PROTECTED":"1"},{"SSID":"4ag2hc1lj2ek7","SIGNAL":"32","IS_PROTECTED":"1"},{"SSID":"TheWIFI-2","SIGNAL":"30","IS_PROTECTED":"1"}]}
 ```
+
+## New proposed way
+
+This removes the **comms:** group from the config file. It is replaced by $ Settings. This is similar to Grbl_ESP32 except...
+
+- $Radio/mode is gone
+- $Wifi/Enable and $Bluetooth/Enable are new
+- $WiFi/Mode is new with options (STA, AP, STA_AP) AP=AP only STA_AP tries STA then falls back to AP
+
+```
+$Sta/SSID
+$Sta/Password
+$Sta/IPMode    
+$Sta/IP
+$Sta/Gateway
+$Sta/Netmask
+
+$AP/SSID
+$AP/Password
+$AP/IP
+$AP/Channel
+ 
+$Notification/Type
+$Notification/T1
+$Notification/T2   
+$Notification/TS      
+
+$System/Hostname
+$Http/Enable
+$Http/Port
+$Telnet/Enable
+$Telnet/Port
+$WiFi/Enable
+$WiFi/Mode
+```
+ 

@@ -30,12 +30,32 @@ There is currently no way to reverse the direction (mpos < 0 activates). That wo
 
 
 ```yaml
-    solenoid:
-      output_pin: gpio.12
-      pwm_freq: 5000
-      peak_duty: 100.000
-      peak_ms: 250
-      hold_duty: 20.000
+a:
+    steps_per_mm: 40
+    max_rate: 5000
+    acceleration: 100
+    max_travel: 1
+
+    homing:
+      cycle: 1
+      mpos: 1
+      positive_direction: false
+      feed_rate: 100.000
+      seek_rate: 200.000
+      debounce_ms: 500
+    
+    motor0:
+      limit_neg: NO_PIN
+      limit_pos: NO_PIN
+      limit_all: NO_PIN
+      hard_limits: false
+      pulloff: 0.00
+      solenoid:
+        output_pin: gpio.12
+        pwm_freq: 5000
+        peak_duty: 100.000
+        peak_ms: 250
+        hold_duty: 20.000
 ```
 
 

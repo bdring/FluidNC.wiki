@@ -1,5 +1,7 @@
 # FluidNC Wifi and Bluetooth Setup
 
+**Note:** This is likely to be changed. See the end of this doc.
+
 ### Status 
 
 This document is incomplete and evolving daily.
@@ -102,7 +104,9 @@ Check the signal strength of the target wifi with **$Wifi/ListAPs**
 
 ## New proposed way
 
-This removes the **comms:** group from the config file. It is replaced by $ Settings. This is similar to Grbl_ESP32 except...
+Having network settings in the config file is frustrating. You need a good network connection in order to edit and upload your config file. 
+
+This method removes the **comms:** group from the config file. It is replaced by $ Settings. This is similar to Grbl_ESP32 except...
 
 - $Radio/mode is gone
 - $Wifi/Enable and $Bluetooth/Enable are new

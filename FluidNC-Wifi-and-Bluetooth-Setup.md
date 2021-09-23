@@ -112,30 +112,35 @@ This method removes the **comms:** group from the config file. It is replaced by
 - $Wifi/Enable and $Bluetooth/Enable are new
 - $WiFi/Mode is new with options (STA, AP, STA_AP) AP=AP only STA_AP tries STA then falls back to AP
 
-```
-$Sta/SSID
-$Sta/Password
-$Sta/IPMode    
-$Sta/IP
-$Sta/Gateway
-$Sta/Netmask
+STA refers to "Station" which would be your local wifi. Send **$STA** to see all the current values.
 
-$AP/SSID
-$AP/Password
-$AP/IP
-$AP/Channel
- 
-$Notification/Type
-$Notification/T1
-$Notification/T2   
-$Notification/TS      
+- **$Sta/SSID** This is the SSID (service set identifier) of you local WiFi router.
+- **$Sta/Password** This is the password for you local WiFi router. 
+- **$Sta/IPMode** (DHCP or Static) Typically your router will give you an address to use at the time of connection. Use **DHCP** for that mode. If you have set up your router to use a specific address, use the **Static** mode.
+- **$Sta/IP** Set this to an IP address if you are using **Static** mode, otherwise the value is ignored.
+- **$Sta/Gateway**
+- **$Sta/Netmask**
 
-$System/Hostname
-$Http/Enable
-$Http/Port
-$Telnet/Enable
-$Telnet/Port
-$WiFi/Enable
-$WiFi/Mode
-```
+AP refers to "Access Point". This is a WiFi access point on the ESP32. Send **$AP** to see all the current values.
+
+- **$AP/SSID** This is the SSID name for the access point. The default is "FluidNC"
+- **$AP/Password** The password will not be show when you request the current value. The default password is 123456768
+- **$AP/IP**
+- **$AP/Channel**
+
+Other settings
+
+- **$System/Hostname**
+- **$Http/Enable**
+- **$Http/Port**
+- **$Telnet/Enable**
+- **$Telnet/Port**
+- **$WiFi/Enable** This is used to turn WiFi on or off
+- **$WiFi/Mode** (AP, STA or STA_AP) This is the mode the wifi will use. STA_AP means it will attept to use STA, then fall back to AP mode
+
+- $Notification/Type
+- $Notification/T1
+- $Notification/T2   
+- $Notification/TS  
+
  

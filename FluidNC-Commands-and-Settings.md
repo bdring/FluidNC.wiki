@@ -62,9 +62,10 @@ Commands are used for actions (like homing or disabling motors) or retrieve info
 
 ### Settings
 
-Settings are used to set saved values. Most settings are now in the YAML file, but there a a few like $Confg/Filename that need to be outside the YAML file. You can see all of them with $S. We only support a few standard Grbl $<number> settings. We tried to support any setting that might be used during normal operation like $10. Standard Grbl settings that are used to setup a machine are not supported. This is because FluidNC has many times more settings than Grbl.  
+Settings are used to set saved values. Most settings are now in the config file, but there a a few like **$Confg/Filename** that need to be outside the config file. You can see all of them with $S. We only support a few standard Grbl $<number> settings. We tried to support any setting that might be used during normal operation like $10. Standard Grbl settings that are used to setup a machine are not supported. This is because FluidNC has many times more settings than Grbl.
 
-- $Config/Filename
-- $Message/Level
-- $Report/Status or $10
-- $Firmware/Build
+You set the value by setting a value like this **$Config/Filename=test.yaml**. You can see the current value by just sending the setting name like **$Config/Filename**. If you send just a part of the setting name like **$STA**, all setting with STA in the name will be show with their current values.
+
+Settings have different types like integer, float, String and Enum. Enum is one of a list of values. You can see the valid type by sending something like **$Wifi/Mode=***. It will respond with **[MSG:INFO: Valid options: AP STA STA_AP]**.
+
+The list of settings depends whether your firmware was compiled for WiFi or Bluetooth. Below is a list of all settings.

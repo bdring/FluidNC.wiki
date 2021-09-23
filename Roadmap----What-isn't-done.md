@@ -1,6 +1,6 @@
 #### Soon
 
-- Bluetooth
+- Bluetooth - See **RadioSettings** branch
 - Trinamic SPI in daisy chain mode
 - Dynamixel Servos
 - Unipolar Motors
@@ -12,7 +12,7 @@
 - Backlash compensation
 - Add alternative ways to upload a config file (serial, sd transfer, etc)
 - THC Spindle - Plasma cutter torch height control
-- Solenoid motor for pen lift, etc
+- Solenoid motor for pen lift, etc - See **SolenoidMotor** branch
 
 ## Detail
 

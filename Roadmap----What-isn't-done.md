@@ -22,9 +22,10 @@ It would do a pull wait and hold when the machine coordinate for the desired axi
 
 ```yaml
   solenoid:
-    peak: 100.00
+    output_pin: gpio.14
+    peak_duty: 100.00
     peak_ms: 100
-    hold: 60.0
+    hold_duty: 60.0
     pwm_freq: 25000
 ```
 

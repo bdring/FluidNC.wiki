@@ -74,7 +74,7 @@ Here are the errors
 [MSG:ERR: Ignored key badkey]
 [MSG:ERR: Ignored key pulloff]
 ```
-- **badkey** is not a valid key
+- **badkey** is not a valid key in the section being parsed
 - **pulloff** is a valid key under motors, but not under stepstick 
 
 Look for warning as well. These are errors that are non critical. 

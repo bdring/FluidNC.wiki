@@ -85,6 +85,8 @@ DAC:
 
 ### H2A
 
+Coming soon, The documentation team does not have one of these yet :-)
+
 ### Huanyang
 
 This is the standard Huanyang VFD (all power levels). Part numbers start with Hy, like HY02D223B-T. The control is via RS485.

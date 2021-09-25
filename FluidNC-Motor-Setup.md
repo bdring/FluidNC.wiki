@@ -45,7 +45,7 @@ example
 
 ```yaml
     motor0:
-      stepstick:
+      standard_stepper:
         step: I2SO.5
         direction: I2SO.4
         disable: gpio.16:low

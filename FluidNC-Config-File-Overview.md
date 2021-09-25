@@ -125,10 +125,10 @@ Most keys have default values. For pins this is usually NO_PIN. If you are not u
 - [control:](https://github.com/bdring/FluidNC/wiki/Control)
 - [coolant:](https://github.com/bdring/FluidNC/wiki/Coolant)
 - [probe:](https://github.com/bdring/FluidNC/wiki/Probe)
-- [comms:](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
 - [macros:](https://github.com/bdring/FluidNC/wiki/Macros)
 - [user_outputs:](https://github.com/bdring/FluidNC/wiki/User-Outputs)
 - [spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)
+- [Wifi and Bluetooth Setup](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
 
 ### Example config.yaml
 
@@ -312,27 +312,6 @@ coolant:
 probe:
   pin: gpio.32:low:pu
   check_mode_start: true
-
-comms:
-  telnet_enable: true
-  telnet_port: 23
-  http_enable: true
-  http_port: 80
-  hostname: fluidnc
-  wifi_ap:
-    ssid: FluidNC
-    ip_address: 10.0.0.1
-    gateway: 10.0.0.1
-    netmask: 255.255.0.0
-    dhcp: true
-    channel: 1
-
-  wifi_sta:
-    ssid: FluidNC
-    ip_address: 10.0.0.1
-    gateway: 10.0.0.1
-    netmask: 255.255.0.0
-    dhcp: true
 
 macros:
   n0:

@@ -87,7 +87,45 @@ DAC:
 
 ### Huanyang
 
-This is the standard Huanyang VFD (all power levels). Part number start with Hy, like HY02D223B-T. The control is via RS485.
+This is the standard Huanyang VFD (all power levels). Part numbers start with Hy, like HY02D223B-T. The control is via RS485.
+
+The VFD registers need to be setup prior to use.  FluidNC will not change any of the registers.  Read your VDF documentation on how to do that. Here are some typical values that work for most spindles.
+
+| Register | Value | Description                                                 |
+| -------- | ----- | ----------------------------------------------------------- |
+| PD001    | 2     | RS485 Control of run command                                |
+| PD002    | 2     | RS485 Control of frequency                                  |
+| PD004    | 400   | Base frequency as rated on spindle                          |
+| PD005    | 400   | Maximum frequency Hz (400Hz * 60sec/min = 24000rpm)         |
+| PD011    | 100   | Minimum speed in Hz (Typ. Air cooled 120, Water cooled 100) |
+| PD014    | 6     | Acceleration time in seconds                                |
+| PD015    | 6     | Deceleration time                                           |
+| PD023    | 1     | Enable reverse                                              |
+| PD141    | 220   | Spindle Voltage                                             |
+| PD142    | 3.7   | Max current (typ. 0.8kw=3.7)                                |
+| PD143    | 2     | Poles                                                       |
+| PD144    | 3000  | Revolutions at 50Hz                                         |
+| PD163    | 1     | RS485 Modbus address                                        |
+| PD164    | 1     | Baud rate of 9600                                           |
+| PD165    | 3     | RS485 Mode RTU, *N!                                         |
+
+
+The min and max speeds set in the VFD will be displayed in the startup messages.
+```
+[MSG:INFO: VFD: Max speed:24000rpm]
+[MSG:INFO: VFD: Min speed:6000rpm]
+```
+
+A minimum speed is typical with VFD spindles because they lack power and can overheat at lower speeds. A good [speed linearization](https://github.com/bdring/FluidNC/wiki/Spindle-Speed-Linearization) setting for the values above would be...
+
+```yaml
+speeds: 0=0% 0=25% 6000=25% 24000=100%
+```
+
+The minimum speed of 6000 is 25% of the max speed of 24000. This setting would mean all values between 0-6000 would still result in 6000 RPM. 
+
+**spinup_ms:** and **spindown_ms:** The should match the values you programmed into the VFD, or longer.
+
 
 ```yaml
 Huanyang:

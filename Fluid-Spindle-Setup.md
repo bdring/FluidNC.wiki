@@ -8,9 +8,9 @@ List of spindles on this page
  - [0-10V](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#0-10v)
  - [BESC](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#besc)
  - [DAC](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#dac)
- - [H2A RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#h2a)
- - [Huanyang RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#huanyang)
- - [YL620 RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#yl620)
+ - [H2A RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#h2a-RS485)
+ - [Huanyang RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#huanyang-RS485)
+ - [YL620 RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#yl620-RS485)
  - [Laser](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#laser)
  - [Relay](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#relay)
  - [PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwm)
@@ -83,11 +83,11 @@ DAC:
   speeds: 0=0.000% 255=100.000%
 ```
 
-### H2A
+### H2A (RS485)
 
 Coming soon, The documentation team does not have one of these yet :-)
 
-### Huanyang
+### Huanyang (RS485)
 
 <img src="images/huanyang_std.png" width="300">
 
@@ -146,6 +146,10 @@ Huanyang:
   speeds: 0=0% 1000=0% 24000=100%
 ```
 
+### YL620 (RS485)
+
+Coming soon, The documentation team does not have one of these yet :-)
+
 ### Laser
 
 <img src="images/laser.png" width="300">
@@ -188,8 +192,6 @@ relay:
   tool: 100
   speeds: 0=0.000% 0=100.000%
 ```
-
-### YL620
 
 ### PWM
 

@@ -89,7 +89,7 @@ Coming soon, The documentation team does not have one of these yet :-)
 
 ### Huanyang
 
-<img src="images/huanyang_std.png" width=240">
+<img src="images/huanyang_std.png" width="300">
 
 This is the standard Huanyang VFD (all power levels). Part numbers start with Hy, like HY02D223B-T. The control is via RS485.
 

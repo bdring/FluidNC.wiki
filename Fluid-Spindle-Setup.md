@@ -89,6 +89,8 @@ Coming soon, The documentation team does not have one of these yet :-)
 
 ### Huanyang
 
+<img src="images/huanyang_std.png" width=240">
+
 This is the standard Huanyang VFD (all power levels). Part numbers start with Hy, like HY02D223B-T. The control is via RS485.
 
 The VFD registers need to be setup prior to use.  FluidNC will not change any of the registers.  Read your VDF documentation on how to do that. Here are some typical values that work for most spindles.

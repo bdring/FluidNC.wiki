@@ -114,7 +114,7 @@ The VFD registers need to be setup prior to use.  FluidNC will not change any of
 | PD165    | 3     | RS485 Mode RTU, *N!                                         |
 
 
-The min and max speeds set in the VFD will be displayed in the startup messages.
+The min and max speeds set in the VFD will be displayed in the startup messages. They might be spread out through the messages, because they are coming from a separate task.
 ```
 [MSG:INFO: VFD: Max speed:24000rpm]
 [MSG:INFO: VFD: Min speed:6000rpm]

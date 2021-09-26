@@ -143,7 +143,7 @@ Huanyang:
   spindown_ms: 10
   modbus_id: 1
   tool: 0
-  speeds: 0=0% 1000=0% 24000=100%
+  speeds: 0=0% 0=25% 6000=25% 24000=100%
 ```
 
 ### YL620 (RS485)

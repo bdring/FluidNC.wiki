@@ -128,8 +128,7 @@ speeds: 0=0% 0=25% 6000=25% 24000=100%
 
 The minimum speed of 6000 is 25% of the max speed of 24000. This setting would mean all values between 0-6000 would still result in 6000 RPM. 
 
-**spinup_ms:** and **spindown_ms:** The should match the values you programmed into the VFD, or longer.
-
+Check your RS485 adapter documentation for proper wiring methods and connections. [Here is some information on the RS485 module](https://github.com/bdring/6-Pack_CNC_Controller/wiki/RS485-Modbus-Module). 
 
 ```yaml
 Huanyang:
@@ -139,8 +138,6 @@ Huanyang:
     rts_pin: gpio.4
     baud: 9600
     mode: 8N1
-  spinup_ms: 10
-  spindown_ms: 10
   modbus_id: 1
   tool: 0
   speeds: 0=0% 0=25% 6000=25% 24000=100%

@@ -153,6 +153,8 @@ Coming soon, The documentation team does not have one of these yet :-)
 
 Laser is considered a spindle because gcode does not have laser specific codes. It uses the RPM value as a power level. Lasers also have special requirements. They must turn off when the machine is idle or doing a rapid move.
 
+- **speeds:** final xxx=100% can be whatever you want, but it is typically 255 or 1000. This would need to be used in the CAM software as the max power number.
+
 ```yaml
 Laser:
   pwm_freq: 5000

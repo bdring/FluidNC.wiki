@@ -37,21 +37,20 @@ Other settings
 - **$Http/Port**
 - **$Telnet/Enable**
 - **$Telnet/Port**
-- **$WiFi/Enable** This is used to turn WiFi on or off
-- **$WiFi/Mode** (AP, STA or STA_AP) This is the mode the wifi will use. STA_AP means it will attept to use STA, then fall back to AP mode
+- **$WiFi/Mode** (AP, Off, STA or STA>AP) This is the mode the wifi will use. STA>AP means it will attempt to use STA, then fall back to AP mode
 
 - $Notification/Type
 - $Notification/T1
 - $Notification/T2   
 - $Notification/TS  
 
-### paswords
+### passwords
 
 There are no commands to tell you the current password. This offers a little bit of security. Someone with direct access to the ESP32 can dump the flash and find the password. For better security you should use a network firewall. 
 
 **Note:** Your console does not know you are sending a password, so it will be displayed as you type it.
 
-### wifi_sta DHCP address
+### WiFi STA DHCP address
 
 In this mode your router will assign an address. You will be able to see it in the boot messages. In the case below it is 192.168.1.19. You would use this as the address in your web browser.
 
@@ -72,7 +71,7 @@ In this mode your router will assign an address. You will be able to see it in t
 
 ### Troubleshooting
 
-This is an example of failing to connect in wifi_sta mode and switching to wifi_ap mode.
+This is an example of failing to connect in STA mode and switching to AP mode.
 
 ```
 [MSG:INFO: STA SSID Barts-WLAN DHCP]

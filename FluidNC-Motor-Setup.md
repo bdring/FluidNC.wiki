@@ -87,16 +87,16 @@ SPI controlled drivers use [SPI](https://en.wikipedia.org/wiki/Serial_Peripheral
 
 For independent mode each driver needs its own **cs:** pin. They do not use an **index:**, so each index should be set to -1.
 
-In daisy chain mode they all use the same **cs:** pin, but each requires it's own **index:**. The index is a number from 1 to how many drivers you have. The index indicates the position of the driver on the SPI daisy chain. You must set the index based on the PCB design and axis letter order.
+In daisy chain mode they all use the same **cs:** pin, but each requires it's own **index:**. The index is a number from 1 to how many drivers you have. The index indicates the position of the driver on the SPI daisy chain. You must set the index based on the PCB design and axis letter order. 
 
 ## tmc_2130
 
-- **cs:** Chip select pin. For independent mode each chip needs its own. For daisy chain mode, they must all be the same.
-- **spi_index:** For independent mode all must be -1 (default). For daisy chain mode they must be unique (see above).
+- **cs:** Chip select pin. For independent mode each chip needs its own. For daisy chain mode, you should only define it on the motor with spi_index: 1
+- **spi_index:** For independent mode all must be -1 (default). For daisy chain mode they must be unique (see above). Start with index 1 and increment by 1 for the next motor. They need to be define in the order the chips are daisy chained together.
 - **r_sense:** This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plug in TMC2130 modules is usually 0.110
 - **use_enable:** This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
 
-example
+standard example
 
 ```yaml
   tmc_2130:
@@ -118,6 +118,94 @@ example
     direction: gpio.26
     disable: NO_PIN
 ```
+
+daisy chain example
+```yaml
+axes:
+  shared_stepper_disable: NO_PIN
+  x:
+    steps_per_mm: 800.000
+    max_rate: 5000.000
+    acceleration: 100.000
+    max_travel: 300.000
+    soft_limits: false
+    homing:
+      cycle: 2
+      positive_direction: false
+      mpos: 150.000
+      feed_rate: 100.000
+      seek_rate: 200.000
+      debounce_ms: 500
+      seek_scaler: 1.100
+      feed_scaler: 1.100
+
+    motor0:
+      limit_neg: NO_PIN
+      limit_pos: NO_PIN
+      limit_all: gpio.36
+      hard_limits: true
+      pulloff: 1.000
+      tmc_2130:
+        cs: gpio.17
+        spi_index: 1
+        r_sense: 0.110
+        run_current: 0.750
+        hold_current: 0.750
+        microsteps: 16
+        stallguard: 0
+        stallguardDebugMode: false
+        toff_disable: 0
+        toff_stealthchop: 5
+        toff_coolstep: 3
+        run_mode: CoolStep
+        homing_mode: CoolStep
+        use_enable: true
+        step: gpio.12
+        direction: gpio.14
+        disable: NO_PIN
+
+  y:
+    steps_per_mm: 800.000
+    max_rate: 5000.000
+    acceleration: 100.000
+    max_travel: 300.000
+    soft_limits: false
+    homing:
+      cycle: 2
+      positive_direction: false
+      mpos: 150.000
+      feed_rate: 100.000
+      seek_rate: 200.000
+      debounce_ms: 500
+      seek_scaler: 1.100
+      feed_scaler: 1.100
+
+    motor0:
+      limit_neg: NO_PIN
+      limit_pos: NO_PIN
+      limit_all: gpio.39
+      hard_limits: true
+      pulloff: 1.000
+      tmc_2130:
+        spi_index: 2
+        r_sense: 0.110
+        run_current: 0.750
+        hold_current: 0.750
+        microsteps: 16
+        stallguard: 0
+        stallguardDebugMode: false
+        toff_disable: 0
+        toff_stealthchop: 5
+        toff_coolstep: 3
+        run_mode: CoolStep
+        homing_mode: CoolStep
+        use_enable: true
+        step: gpio.27
+        direction: gpio.26
+        disable: NO_PIN
+
+```
+
 ## UART Controlled
 
 ## tmc_2209:

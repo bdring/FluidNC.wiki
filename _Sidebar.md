@@ -1,5 +1,5 @@
 - [Home](https://github.com/bdring/FluidNC/wiki)
-- [Compiling](https://github.com/bdring/FluidNC/wiki/FluidNC-Compiling)
+- [Uploading or Compiling](https://github.com/bdring/FluidNC/wiki/FluidNC-Compiling)
 - Configuration
   - [Config File Spec](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview)
   - Pins

@@ -2,29 +2,27 @@
 
 ## Using pre-compiled files.
 
-The intent of this project is to remove the need to compile for most users. We will be adding pre-compiled version to the [releases page](https://github.com/bdring/FluidNC/releases) and an easy way to upload them. Until we have that in place, you must compile yourself. 
+The intent of this project is to remove the need to compile for most users. The compiled versions are on the [releases page](https://github.com/bdring/FluidNC/releases). 
 
  - Go to the [FluidNC project page](https://github.com/bdring/FluidNC) on Github
  - Click on the [releases link](https://github.com/bdring/FluidNC/releases) on the right side of the page.
  - Click on the release that you want.
  - Click on the fluidnc-v.X.X.X.zip file, (v.X.X.X is the version) to download it.
  - Unzip it in a folder on your computer
- - Open that folder. The firmware is compiled 4 different ways depending on the wireless options you want. Bluetooth and WiFi both use code space and a little extra power. Most users would choose wifi or wifibt Open one of the following folders
+ - Open that folder. The firmware is compiled different ways depending on the wireless options you want. Bluetooth and WiFi both use code space and a little extra power. Most users would choose wifi or bt Open one of the following folders
     - bt for Bluetooth
     - wifi for Wifi
-    - wifibt for both Wifi and Bluetooth
-    - noradio for neither Wifi or Bluetooth
  - Run the install program for your computer type
    - install.bat for Windows computers.
    - install-linux.sh for Linux
    - install-macos.sh for Mac OS
-## Use VS Code & PlatformIO 
+## Use VS Code & PlatformIO to Compile
 
-VS Code is the only method we offer support for. It allows us to control a lot more things than something like the Arduino IDE. We need to control libraries and the versions. Advanced users can use other methods, but please don't expect detailed help with that.
+VS Code is the only method we offer support for compiling. It allows us to control a lot more things than something like the Arduino IDE. We need to control libraries and the versions. Advanced users can use other methods, but please don't expect detailed help with that.
 
 ## Compile time options
 
-FluidNC supports both WiFi and Bluetooth connectivity. These libraries have a big impact on firmware size. By default only WiFi is enable. You can use either one, both or none by changing the platformio.ini file.
+FluidNC supports both WiFi and Bluetooth connectivity. These libraries have a big impact on firmware size. By default only WiFi is enabled. You can use either one, both or none by changing the platformio.ini file.
 
 There is a line near the top **deafault_envs = wifi** Change it per below.
 

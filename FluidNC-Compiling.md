@@ -24,6 +24,8 @@ VS Code is the only method we offer support for compiling. It allows us to contr
 
 FluidNC supports both WiFi and Bluetooth connectivity. These libraries have a big impact on firmware size. By default only WiFi is enabled. You can use either one, both or none by changing the platformio.ini file.
 
+Please use git to acquire the firmware source files. This will insure the version displayed is accurate and there is way for us to see any changes you may have made. **If you do not use Git, we cannot support you.**
+
 There is a line near the top **deafault_envs = wifi** Change it per below.
 
 - For Bluetooth only **default_configs = bt**

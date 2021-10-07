@@ -17,9 +17,9 @@ Here is the config file section for that.
 
 ```yaml
 spi:
-  miso: gpio.19
-  mosi: gpio.23
-  sck: gpio.18
+  miso_pin: gpio.19
+  mosi_pin: gpio.23
+  sck_pin: gpio.18
 ```
 
 It is recommended that you use the default pin numbers, because these have been thoroughly tested. Other pins should work.
@@ -30,8 +30,8 @@ You need an **sdcard** section with at least the **cs** pin defined. The card de
 
 ```yaml
 sdcard:
-  cs: gpio.5
-  card_detect: NO_PIN
+  cs_pin: gpio.5
+  card_detect_pin: NO_PIN
 ```
 
 

@@ -16,7 +16,7 @@ There are currently two types of pins that can be used, **gpio** and **i2so**. Y
 
 examples
 ```yaml
-  limit_all: gpio.16:low:pu
+  limit_all_pin: gpio.16:low:pu
 ```
 
 ### Output Pin Attributes
@@ -27,9 +27,9 @@ If your feature is working backwards from what you want, like the direction pin 
 
 examples
 ```yaml
-  direction: gpio.15
+  direction_pin: gpio.15
  
   coolant:
-    flood: gpio.25:low
+    flood_pin: gpio.25:low
 
 ```

@@ -24,26 +24,20 @@ In the image below, you can see the pulse length requirements and required gaps 
 
 ### **Settings**
 
-The following settings can be used to meet the signal requirements. You might add a little extra time when you first try it to be conservative. Keep in mind that very long pulse lengths, limits the top speed you can go.
+The following settings under the **stepping:** group can be used to control the pulse durations.
 
 
 Here are the settings. The "t" numbers from the image above are indicated.
-- **$Stepper/Pulse** (t4) This is the duration in microseconds of the step pulse.
-- **$Stepper/StepInvert** This inverts the step pulses
-- **$Stepper/Direction/Delay** (t2) This is the delay before any step signal are sent after a direction signal changed.
-- **$Stepper/DirInvert** This inverts the direction signal. This may need to be done for many reasons and could be different for each axis. It is a mask, so it is set like this **$Stepper/DirInvert=XZ**, by adding axes as required.
-- **$Stepper/Enable/Delay** This is the gap between the enable and before the direction signal is set.
-- **$Stepper/EnableInvert** (t1) This inverts the enable signal.
+- **pulse_us:** (t4) This is the duration in microseconds of the step pulse.
+- **dir_delay_us:** (t2) This is the delay between the end of the direction pulse and the beginning of the step pulse.
+- **disable_delay_us:** (t1) This is the delay between the enable and the direction signal
 
-Example: Machine definition values
+Example: Stepping section
 ```cpp
-#define DEFAULT_STEP_ENABLE_DELAY        5 // how long after enable do we wait for 
-#define DEFAULT_STEP_PULSE_MICROSECONDS  4 // length of step pulse. Must be greater than I2S_OUT_USEC_PER_PULSE (4) with I2S
-#define STEP_PULSE_DELAY                 6 // gap between enable and dir changes before step
-
-#define DEFAULT_STEPPING_INVERT_MASK     (bit(X_AXIS) | bit(Y_AXIS) | bit(Z_AXIS))
-#define DEFAULT_DIRECTION_INVERT_MASK    (bit(X_AXIS) | bit(Y_AXIS) | bit(Z_AXIS))
-#define DEFAULT_INVERT_ST_ENABLE         false
+stepping:
+  pulse_us: 2
+  dir_delay_us: 1
+  disable_delay_us: 0
 ```
 
 **3.3V to 5V Level shifting**

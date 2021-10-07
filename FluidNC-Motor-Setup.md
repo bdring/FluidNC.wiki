@@ -33,7 +33,7 @@ stepping:
   pulse_us: 2
   dir_delay_us: 1
   disable_delay_us: 0
-```   
+```
 
 ## standard_stepper:
 
@@ -46,35 +46,35 @@ example
 ```yaml
     motor0:
       standard_stepper:
-        step: I2SO.5
-        direction: I2SO.4
-        disable: gpio.16:low
+        step_pin: I2SO.5
+        direction_pin: I2SO.4
+        disable_pin: gpio.16:low
 ```
 
 See this page for [important information step pulse timing](https://github.com/bdring/FluidNC/wiki/External-Stepper-Motor-Drivers)
 
 ## stepstick:
 
-- step 
-- direction
-- disable: This is used if your controller uses individual disable pins for each driver. Most basic controllers use a common disable pin for all drivers and that is set elsewherew in the config file.
-- ms1: This is used to set a voltage to the MS1 pin of the stepstick driver socket. You should specify the active state. This is the state that the pin will be set to. This is typically used to set the microstepping level. Most basic controllers do not route this pin to the controller and use a jumper instead. Example **ms3: i2so.3:high**
-- ms2: see MS1
-- ms3: see MS1
-- reset: 
+- **step_pin** 
+- **direction_pin**
+- **disable_pin**: This is used if your controller uses individual disable pins for each driver. Most basic controllers use a common disable pin for all drivers and that is set elsewherew in the config file.
+- **ms1_pin**: This is used to set a voltage to the MS1 pin of the stepstick driver socket. You should specify the active state. This is the state that the pin will be set to. This is typically used to set the microstepping level. Most basic controllers do not route this pin to the controller and use a jumper instead. Example **ms3: i2so.3:high**
+- **ms2_pin**: see above
+- **ms3_pin**: see above
+- **reset_pin**: A pin on many stepstick controllers. This can be used to set an initial state. 
 
 example
 
 ```yaml
     motor0:
       stepstick:
-        step: I2SO.5
-        direction: I2SO.4
-        disable: gpio.16:low
-        ms1: NO_PIN
-        ms2: NO_PIN
-        ms3: I2SO.6
-        reset: NO_PIN
+        step_pin: I2SO.5
+        direction_pin: I2SO.4
+        disable_pin: gpio.16:low
+        ms1_pin: NO_PIN
+        ms2_pin: NO_PIN
+        ms3_pin: I2SO.6
+        reset_pin: NO_PIN
 ```
 
 # Trinamic Drivers
@@ -91,118 +91,100 @@ In daisy chain mode they all use the same **cs:** pin, but each requires it's ow
 
 ## tmc_2130
 
-- **cs:** Chip select pin. For independent mode each chip needs its own. For daisy chain mode, you should only define it on the motor with spi_index: 1
+- **cs_pin:** Chip select pin. For independent mode each chip needs its own. For daisy chain mode, you should only define it on the motor with spi_index: 1
 - **spi_index:** For independent mode all must be -1 (default). For daisy chain mode they must be unique (see above). Start with index 1 and increment by 1 for the next motor. They need to be define in the order the chips are daisy chained together.
-- **r_sense:** This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plug in TMC2130 modules is usually 0.110
+- **r_sense_ohms:** This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plug in TMC2130 modules is usually 0.110
 - **use_enable:** This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
 
 standard example
 
 ```yaml
   tmc_2130:
-    cs: gpio.17
+    cs_pin: gpio.17
     spi_index: -1
-    r_sense: 0.110
-    run_current: 0.250
-    hold_current: 0.250
+    r_sense_ohms: 0.110
+    run_amps: 0.250
+    hold_amps: 0.250
     microsteps: 32
     stallguard: 0
-    stallguardDebugMode: false
+    stallguard_debug: false
     toff_disable: 0
     toff_stealthchop: 5
     toff_coolstep: 3
     run_mode: StealthChop
     homing_mode: StealthChop
     use_enable: false
-    step: gpio.12
-    direction: gpio.26
-    disable: NO_PIN
+    step_pin: gpio.12
+    direction_pin: gpio.26
+    disable_pin: NO_PIN
 ```
 
 daisy chain example
 ```yaml
-axes:
-  shared_stepper_disable: NO_PIN
-  x:
+  x:  
     steps_per_mm: 800.000
-    max_rate: 5000.000
-    acceleration: 100.000
-    max_travel: 300.000
+    max_rate_mm_min: 5000.000
+    acceleration_mm_per_sec2: 100.000
+    max_travel_mm: 300.000
     soft_limits: false
-    homing:
-      cycle: 2
-      positive_direction: false
-      mpos: 150.000
-      feed_rate: 100.000
-      seek_rate: 200.000
-      debounce_ms: 500
-      seek_scaler: 1.100
-      feed_scaler: 1.100
-
-    motor0:
-      limit_neg: NO_PIN
-      limit_pos: NO_PIN
-      limit_all: gpio.36
-      hard_limits: true
-      pulloff: 1.000
       tmc_2130:
-        cs: gpio.17
+        cs_pin: gpio.17
         spi_index: 1
-        r_sense: 0.110
-        run_current: 0.750
-        hold_current: 0.750
+        r_sense_ohms: 0.110
+        run_amps: 0.750
+        hold_amps: 0.750
         microsteps: 16
         stallguard: 0
-        stallguardDebugMode: false
+        stallguard_debug: false
         toff_disable: 0
         toff_stealthchop: 5
         toff_coolstep: 3
         run_mode: CoolStep
         homing_mode: CoolStep
         use_enable: true
-        step: gpio.12
-        direction: gpio.14
-        disable: NO_PIN
+        step_pin: gpio.12
+        direction_pin: gpio.14
+        disable_pin: NO_PIN
 
   y:
     steps_per_mm: 800.000
-    max_rate: 5000.000
-    acceleration: 100.000
-    max_travel: 300.000
+    max_rate_mm_min: 5000.000
+    acceleration_mm_per_sec2: 100.000
+    max_travel_mm: 300.000
     soft_limits: false
     homing:
       cycle: 2
       positive_direction: false
-      mpos: 150.000
-      feed_rate: 100.000
-      seek_rate: 200.000
+      mpos_mm: 150.000
+      feed_rate_mm_per_min: 100.000
+      seek_rate_mm_per_min: 200.000
       debounce_ms: 500
       seek_scaler: 1.100
       feed_scaler: 1.100
 
     motor0:
-      limit_neg: NO_PIN
-      limit_pos: NO_PIN
-      limit_all: gpio.39
+      limit_neg_pin: NO_PIN
+      limit_pos_pin: NO_PIN
+      limit_all_pin: gpio.39
       hard_limits: true
-      pulloff: 1.000
+      pulloff_mm: 1.000
       tmc_2130:
         spi_index: 2
-        r_sense: 0.110
-        run_current: 0.750
-        hold_current: 0.750
+        r_sense_ohms: 0.110
+        run_amps: 0.750
+        hold_amps: 0.750
         microsteps: 16
         stallguard: 0
-        stallguardDebugMode: false
+        stallguard_debug: false
         toff_disable: 0
         toff_stealthchop: 5
         toff_coolstep: 3
         run_mode: CoolStep
         homing_mode: CoolStep
         use_enable: true
-        step: gpio.27
-        direction: gpio.26
-        disable: NO_PIN
+        step_pin: gpio.27
+        direction_pin: gpio.26
+        disable_pin: NO_PIN
 
 ```
 
@@ -215,26 +197,26 @@ Only put **uart:** under the first motor.
 ```yaml
   x:
     steps_per_mm: 800.000
-    max_rate: 5000.000
-    acceleration: 100.000
-    max_travel: 300.000
+    max_rate_mm_per_min: 5000.000
+    acceleration_mm_per_sec2: 100.000
+    max_travel_mm: 300.000
     soft_limits: false
     homing:
       cycle: 1
       positive_direction: false
-      mpos: 150.000
-      feed_rate: 100.000
-      seek_rate: 200.000
+      mpos_mm: 150.000
+      feed_rate_mm_per_min: 100.000
+      seek_rate_mm_per_min: 200.000
       debounce_ms: 500
       seek_scaler: 1.100
       feed_scaler: 1.100
 
     motor0:
-      limit_neg: NO_PIN
-      limit_pos: gpio.35
-      limit_all: NO_PIN
+      limit_neg_pin: NO_PIN
+      limit_pos_pin: gpio.35
+      limit_all_pin: NO_PIN
       hard_limits: false
-      pulloff: 1.000
+      pulloff_mm: 1.000
       tmc_2209:
         uart:
           txd_pin: gpio.21
@@ -244,23 +226,23 @@ Only put **uart:** under the first motor.
           baud: 115200
           mode: 8N1
 
-        r_sense: 0.110
-        run_current: 0.500
-        hold_current: 0.500
+        r_sense_ohms: 0.110
+        run_amps: 0.500
+        hold_amps: 0.500
         microsteps: 16
         stallguard: 0
-        stallguardDebugMode: false
+        stallguard_debug: false
         toff_disable: 0
         toff_stealthchop: 5
         toff_coolstep: 3
         run_mode: StealthChop
         homing_mode: StealthChop
         use_enable: false
-        step: gpio.26
-        direction: gpio.27
-        disable: NO_PIN
+        step_pin: gpio.26
+        direction_pin: gpio.27
+        disable_pin: NO_PIN
 ```
- 
+
 ## RC Servo
 
 <img src="images/servo-samples.jpg" width="300">
@@ -275,14 +257,14 @@ Like a normal axis, they operate in machine space. You can still place a work ze
 
 **Config file keys**
  - **output_pin:** This is the output pin for the PWM signal
- - **pwm_freq:** This is the frequency for the PWM in Hz (default 50)
+ - **pwm_hz:** This is the frequency for the PWM in Hz (default 50)
  - **min_pulse_us:** This is the pulse length at the lower end of the axis travel in microseconds (default 1000). 
  - **max_pulse_us:** This is the pulse length at the upper end of the axis travel in microseconds (default 2000). 
 
 example
 ```yaml
     rc_servo:
-      pwm_freq: 50
+      pwm_hz: 50
       output_pin: gpio.27
       min_pulse_us: 1000
       max_pulse_us: 2000
@@ -290,7 +272,7 @@ example
 example with rotation reversed
 ```yaml
     rc_servo:
-      pwm_freq: 60
+      pwm_hz: 60
       output_pin: gpio.27
       min_pulse_us: 2000
       max_pulse_us: 1000

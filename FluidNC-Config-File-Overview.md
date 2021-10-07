@@ -57,17 +57,17 @@ Be sure to look at the rest of the boot messages, well above the crash point. Yo
 
 Additional debugging messages are displayed if you set **$Message/Level=Debug**. Return it to the default of **$Message/Level=Info** when you are done debugging.
 
-here is a snippet of the config file.
+here is a snippet of the config file with errors.
 ```yaml
     motor0:
-      limit_pos: gpio.17:low:pu
+      limit_pos_pin: gpio.17:low:pu
       hard_limits: false
-      pulloff: 1.000
+      pulloff_ms: 1.000
       badkey: 15
       stepstick:
-        direction: gpio.14
-        step: gpio.12
-        pulloff: 1.00
+        direction_pin: gpio.14
+        step_pin: gpio.12
+        pulloff_ms: 1.00
 ```
 Here are the errors
 ```
@@ -75,9 +75,9 @@ Here are the errors
 [MSG:ERR: Ignored key pulloff]
 ```
 - **badkey** is not a valid key in the section being parsed
-- **pulloff** is a valid key under motors, but not under stepstick 
+- **pulloff_ms** is a valid key under motors, but not under stepstick 
 
-Look for warning as well. These are errors that are non critical. 
+Look for warnings as well. These are errors that are non critical. 
 
 ```
 [MSG:WARN:     min_pulse_us value 600 constrained to range (750,2200)]
@@ -96,7 +96,7 @@ Some features cannot be changed when running. They only take effect after a rest
 
 To view the current value of the setting send $ plus the entire YAML hierarchy for that setting.  For example send **$axes/x/steps_per_mm** to see that value. You can see any branch of the hierarchy by sending the hierarchy for that section. For example, to see everything about the x axis send **$axes/x**.
 
-To change settings you send a $ command that is the entire YAML hierarchy for that setting. For example send **$axes/x/steps_per_mm=800** to change the x axis resolution. The changes only affect the values in volatile memory. You must change the YAML file if you want the changes to be permanent. If you send the **$Config/Dump** (or **$CD**) command you can see the complete definition in memory.
+To change settings you send a $ command that is the entire YAML hierarchy for that setting. For example send **$axes/x/steps_per_mm=80** to change the x axis resolution. The changes only affect the values in volatile memory. You must change the YAML file if you want the changes to be permanent. If you send the **$Config/Dump** (or **$CD**) command you can see the complete definition in memory.
 
 The order of the keys in the file are not important as long as the hierarchy is respected. The file will be displayed or saved in the order FluidNC stores it in memory. Therefore, the saved file may not look like the original file you created. Any keys that were ignored will not be saved. Any keys that you omitted, but have defaults will be added to the file.
 
@@ -128,13 +128,13 @@ Most keys have default values. For pins this is usually NO_PIN. If you are not u
 - [macros:](https://github.com/bdring/FluidNC/wiki/Macros)
 - [user_outputs:](https://github.com/bdring/FluidNC/wiki/User-Outputs)
 - [spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)
-- [Wifi and Bluetooth Setup](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
+- [start:](https://github.com/bdring/FluidNC/wiki/Start-Config-File-Group)
 
 ### Example config.yaml
 
 ```yaml
-board: ESP32 Dev Controller V4
-name: ESP32 Dev Controller V4
+name: "ESP32 Dev Controller V4"
+board: "ESP32 Dev Controller V4"
 
 stepping:
   engine: RMT
@@ -144,223 +144,90 @@ stepping:
   disable_delay_us: 0
 
 axes:
-  shared_stepper_disable: gpio.13
+  shared_stepper_disable_pin: gpio.13:low
+  
   x:
     steps_per_mm: 800
-    max_rate: 2000
-    acceleration: 25
-    max_travel: 1000
-    soft_limits: false
+    max_rate_mm_per_min: 2000
+    acceleration_mm_per_sec2: 25
+    max_travel_mm: 1000
     homing:
       cycle: 2
+      mpos_mm: 10
       positive_direction: false
-      mpos: 10.000
-      feed_rate: 50.000
-      seek_rate: 200.000
-      debounce_ms: 500
-      seek_scaler: 1.100
-      feed_scaler: 5.000
-
-    motor0:      
-      limit_neg: gpio.17:low:pu
-      limit_pos: no_pin
-      limit_all: no_pin
-      hard_limits: false
-      pulloff: 1.000
-
+    
+    motor0:
+      limit_neg_pin: gpio.17:low:pu
       stepstick:
-        step: gpio.12
-        direction: gpio.14
-        disable: NO_PIN
-        ms1: NO_PIN
-        ms2: NO_PIN
-        ms3: NO_PIN
-        reset: NO_PIN
-
+        direction_pin: gpio.14
+        step_pin: gpio.12
     motor1:
       null_motor:
 
   y:
     steps_per_mm: 800
-    max_rate: 2000
-    acceleration: 25
-    max_travel: 1000
-    soft_limits: false
+    max_rate_mm_per_min: 2000
+    acceleration_mm_per_sec2: 25
+    max_travel_mm: 1000
     homing:
       cycle: 2
+      mpos_mm: 10
       positive_direction: false
-      mpos: 10.000
-      feed_rate: 50.000
-      seek_rate: 600.000
-      debounce_ms: 500
-      seek_scaler: 1.100
-      feed_scaler: 5.000
 
-    motor0:      
-        limit_neg: gpio.4:low:pu
-        limit_pos: no_pin
-        limit_all: no_pin
-        hard_limits: false
-        pulloff: 1.000
-
+    motor0:
+      limit_all_pin: gpio.4:low:pu
       stepstick:
-        step: gpio.26
-        direction: gpio.15
-        disable: NO_PIN
-        ms1: NO_PIN
-        ms2: NO_PIN
-        ms3: NO_PIN
-        reset: NO_PIN
-
+        direction_pin: gpio.15
+        step_pin: gpio.26
     motor1:
       null_motor:
 
   z:
     steps_per_mm: 800
-    max_rate: 2000
-    acceleration: 25
-    max_travel: 1000
-    soft_limits: false
+    max_rate_mm_per_min: 2000
+    acceleration_mm_per_sec2: 25
+    max_travel_mm: 1000
     homing:
       cycle: 1
+      mpos_mm: 10
       positive_direction: true
-      mpos: 10.000
-      feed_rate: 30.000
-      seek_rate: 300.000
-      debounce_ms: 500
-      seek_scaler: 1.100
-      feed_scaler: 2.000
 
     motor0:
-      limit_neg: gpio.16:low:pu
-      limit_pos: no_pin
-      limit_all: no_pin
-      hard_limits: true
-      pulloff: 1.000
-
+      limit_all_pin: gpio.16:low:pu
       stepstick:
-        step: gpio.27
-        direction: gpio.33
-        disable: NO_PIN
-        ms1: NO_PIN
-        ms2: NO_PIN
-        ms3: NO_PIN
-        reset: NO_PIN
-
-    motor1:
-      null_motor:
-
-  a:
-    steps_per_mm: 320
-    max_rate: 1000
-    acceleration: 25
-    max_travel: 200
-    soft_limits: false
-    motor0:
-      null_motor:
-
-    motor1:
-      null_motor:
-
-  b:
-    steps_per_mm: 320
-    max_rate: 1000
-    acceleration: 25
-    max_travel: 200
-    soft_limits: false
-    motor0:
-      null_motor:
-
-    motor1:
-      null_motor:
-
-  c:
-    steps_per_mm: 320
-    max_rate: 1000
-    acceleration: 25
-    max_travel: 200
-    soft_limits: false
-    motor0:
-      null_motor:
-
+        direction_pin: gpio.33
+        step_pin: gpio.27
     motor1:
       null_motor:
 
 spi:
-  miso: gpio.19
-  mosi: gpio.23
-  sck: gpio.18
+  miso_pin: gpio.19
+  mosi_pin: gpio.23
+  sck_pin: gpio.18
 
 sdcard:
-  card_detect: NO_PIN
-
-control:
-  safety_door: NO_PIN
-  reset: NO_PIN
-  feed_hold: NO_PIN
-  cycle_start: NO_PIN
-  macro0: NO_PIN
-  macro1: NO_PIN
-  macro2: NO_PIN
-  macro3: NO_PIN
+  cs_pin: gpio.5
+  card_detect_pin: NO_PIN
 
 coolant:
-  flood: NO_PIN
-  mist: NO_PIN
-  delay_ms: 0
+  flood_pin: gpio.25:high
+  mist_pin:  gpio.21:low
 
+        
 probe:
   pin: gpio.32:low:pu
-  check_mode_start: true
-
-macros:
-  n0:
-  n1:
-  macro0:
-  macro1:
-  macro2:
-  macro3:
-
-user_outputs:
-  analog0: NO_PIN
-  analog1: NO_PIN
-  analog2: NO_PIN
-  analog3: NO_PIN
-  analog_frequency0: 5000
-  analog_frequency1: 5000
-  analog_frequency2: 5000
-  analog_frequency3: 5000
-  digital0: NO_PIN
-  digital1: NO_PIN
-  digital2: NO_PIN
-  digital3: NO_PIN
-
-software_debounce_ms: 0
-laser_mode: false
-arc_tolerance: 0.002
-junction_deviation: 0.010
-verbose_errors: false
-report_inches: false
-homing_init_lock: false
-enable_parking_override_control: false
-deactivate_parking_upon_init: false
-check_limits_at_init: true
-limits_two_switches_on_axis: false
-disable_laser_during_hold: true
-use_line_numbers: false
 
 PWM:
-  pwm_freq: 5000
+  pwm_hz: 5000
   output_pin: gpio.2:low
-  enable_pin: gpio.21
+  enable_pin: gpio.22
   direction_pin: NO_PIN
-  disable_with_zero_speed: false
-  zero_speed_with_disable: true
-  spinup_ms: 1000
-  spindown_ms: 1000
-  tool: 0
-  speeds: 0=0.000% 1000=100.000%
-
+  disable_with_s0: false
+  s0_with_disable: true
+  spinup_ms: 0
+  spindown_ms: 0
+  tool_num: 0
+  speed_map: 0=0% 10000=100%
 
 ```
 

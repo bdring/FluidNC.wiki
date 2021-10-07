@@ -66,6 +66,8 @@ Settings are used to set saved values. Most settings are now in the config file,
 
 You set the value by setting a value like this **$Config/Filename=test.yaml**. You can see the current value by just sending the setting name like **$Config/Filename**. If you send just a part of the setting name like **$STA**, all setting with STA in the name will be show with their current values.
 
-Settings have different types like integer, float, String and Enum. Enum is one of a list of values. You can see the valid type by sending something like **$Wifi/Mode=***. It will respond with **[MSG:INFO: Valid options: AP STA STA_AP]**.
+Settings have different types like integer, float, String and Enum. Enum is one of a list of values. You can see the valid type by sending something like **$Wifi/Mode=***. It will respond with **[MSG:INFO: Valid options: Off AP STA STA>AP]**.
 
 The list of settings depends whether your firmware was compiled for WiFi or Bluetooth. Below is a list of all settings.
+
+1

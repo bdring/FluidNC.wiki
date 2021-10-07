@@ -6,12 +6,17 @@ This section is used for control input. These are typically uses with switches
 
 ```yaml
 control:
-  safety_door: NO_PIN
-  reset: NO_PIN
-  feed_hold: NO_PIN
-  cycle_start: NO_PIN
-  macro0: NO_PIN
-  macro1: NO_PIN
-  macro2: NO_PIN
-  macro3: NO_PIN
+  safety_door_pin: NO_PIN
+  reset_pin: NO_PIN
+  feed_hold_pin: NO_PIN
+  cycle_start_pin: NO_PIN
+  macro0_pin: NO_PIN
+  macro1_pin: NO_PIN
+  macro2_pin: NO_PIN
+  macro3_pin: NO_PIN
 ```
+
+### Tips:
+
+Ideally you would use electronic filtering to reduce the effects of noise and contact bounce. You can also add firmware debouncing at the machine level with the **switch_debounce_ms:** setting
+

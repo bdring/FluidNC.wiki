@@ -8,7 +8,7 @@ If you see something like `[MSG:ERR: Ignored key wifi_ap]`, it is probably becau
 
 The are no longer settings to invert pins. This is done at the pin assignment using the **:high** or **:low** attribute. The default is **:high**.
 
-For switches if your pin is defined as **gpio.32** or *gpio.32:high**, change it to **gpio.32:low** to invert it. If it is defined as **gpio.32:low**, change it to **gpio.32:high**.
+For switches if your pin is defined as **gpio.32** or **gpio.32:high**, change it to **gpio.32:low** to invert it. If it is defined as **gpio.32:low**, change it to **gpio.32:high**.
 
 This works the same for output pins. If your mist pin is working backwards, flip the **:high** **:low** attribute. A motor direction pin is another example. If your motor is running the wrong flip the high/low attribute on the direction pin.
 
@@ -16,9 +16,9 @@ This also works for PWM signals. If you want an inverted PWM signal, flip the hi
 
 [See this wiki page](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins).
 
-**Whay am I loosing the USB connection**
+**Why am I loosing the USB connection**
 
-The firmware and ESP32 have virtually nothing to do with that. We can only suggest good wiring practices. [See this page for more](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage#troubleshooting)
+The firmware and ESP32 CPU have virtually nothing to do with that. We can only suggest good wiring practices. [See this page for more](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage#troubleshooting)
 
 **Why do I see 2 "ok" responses when I send serial port commands?**
 

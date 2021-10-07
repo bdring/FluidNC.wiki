@@ -5,10 +5,9 @@ These are keys (not group names) at the top level. Is does not matter where you 
 - **board:** Put the name of your controller here like "6 Pack"
 - **name:** A description of machine like "3 Axis Router"
 
-- software_debounce_ms:
-- laser_mode:
-- arc_tolerance:
-- junction_deviation:
+- switch_debounce_ms:
+- arc_tolerance_mm:
+- junction_deviation_mm:
 - verbose_errors:
 - **report_inches:** Boolean, set to true for inches and false for millimeters
 - **homing_init_lock:** Boolean, determines if FluidNC comes up in an alarm state needed to be homed

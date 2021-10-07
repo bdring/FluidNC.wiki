@@ -43,9 +43,9 @@ The following example illustrates that both input and output pins can be assigne
 
 ```
 control:
-   feed_hold: gpio.14:low:pu
+   feed_hold_pin: gpio.14:low:pu
 coolant:
-   mist: gpio.21
+   mist_pin: gpio.21
 ```
 
 The feed hold pin, known to be an input because that is what the feed hold function requires, is set to GPIO 12, active low so a feed hold will be triggered when the pin goes to the electrical low state.  The internal pullup is enabled, which is appropriate and necessary if there is no external pullup resistor or active high drive on that signal.  The mist pin, known to be an output because the mist function controls an external relay or similar actuator, is assigned to GPIO 21.  The signal is active high, which is the default if neither ":low" nor ":high" is explicitly mentioned, and no internal pullups are enabled.  If GCode turns on mist coolant, the pin will go to the electrical high state.
@@ -56,7 +56,7 @@ For functions that are not used, you can either omit the line that would assign 
 
 ```
 coolant:
-  flood: no_pin
+  flood_pin: no_pin
 ```
 or you can just omit the "flood:" line in the coolant section - or omit the entire coolant section if the machine does not support any form of coolant control.
 ```
@@ -84,8 +84,8 @@ You can show entire subsections by sending the section name:
 ok
 $coolant
 coolant:
-  flood: NO_PIN
-  mist: NO_PIN
+  flood_pin: NO_PIN
+  mist_pin: NO_PIN
   delay_ms: 0
 ok
 ```

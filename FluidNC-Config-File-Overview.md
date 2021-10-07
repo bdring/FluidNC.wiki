@@ -366,5 +366,12 @@ PWM:
 
 There is also a folder of example configs in the root folder of the repo.
 
+### Developer Reference
 
+To keep the config file consistent and relatively self describing the following naming rules should be followed.
+
+1. All keywords for pins should have an **_pin** suffix. Example **direction_pin:**
+2. Any keyword that is for a number with a unit should have the unit as the suffix. Example: **spinup_ms:**
+   1. Use "per" as required, like "_mm_per_min"
+   2. Use 2 for squared, like "_mm_per_sec2"
 

@@ -5,18 +5,12 @@ These are keys (not group names) at the top level. Is does not matter where you 
 - **board:** Put the name of your controller here like "6 Pack"
 - **name:** A description of machine like "3 Axis Router"
 
-- switch_debounce_ms:
-- arc_tolerance_mm:
-- junction_deviation_mm:
-- verbose_errors:
+- **arc_tolerance_mm:** FluidNC converts arcs into tiny line segment representing the arc. This value determines how closely the segments represent the arc. This value is rarely changed by the user.
+- **junction_deviation_mm:** 
+- **verbose_errors:** Prints an error string with each error code. This might not be compatible with some gcode senders.
 - **report_inches:** Boolean, set to true for inches and false for millimeters
-- **homing_init_lock:** Boolean, determines if FluidNC comes up in an alarm state needed to be homed
-- enable_parking_override_control:
-- deactivate_parking_upon_init:
-- check_limits_at_init:
-- limits_two_switches_on_axis:
-- disable_laser_during_hold:
-- use_line_numbers:
+- **enable_parking_override_control:** This allows you to override the parking feature via gcode. When true M56 P0 disables parking and M56 P1 enables it
+- **use_line_numbers:** Allow FluidNC to use line numbers in gcode
 
 
 Example
@@ -24,17 +18,11 @@ Example
 board: ESP32 Dev Controller V4
 name: ESP32 Dev Controller V4
 
-software_debounce_ms: 0
-laser_mode: false (this will be eliminated soon)
-arc_tolerance: 0.002
-junction_deviation: 0.010
+arc_tolerance_mm: 0.002
+junction_deviation_mm: 0.010
 verbose_errors: false
 report_inches: false
-homing_init_lock: true
 enable_parking_override_control: false
-deactivate_parking_upon_init: false
-check_limits_at_init: true
-limits_two_switches_on_axis: false
-disable_laser_during_hold: true
 use_line_numbers: false
 ```
+

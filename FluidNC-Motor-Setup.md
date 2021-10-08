@@ -190,6 +190,27 @@ daisy chain example
 
 ### tmc_5160
 
+```yaml
+  tmc_5160:
+    cs_pin: gpio.17
+    spi_index: -1
+    r_sense_ohms: 0.110
+    run_amps: 3.000
+    hold_amps: 0.750
+    microsteps: 32
+    stallguard: 0
+    stallguard_debug: false
+    toff_disable: 0
+    toff_stealthchop: 5
+    toff_coolstep: 3
+    run_mode: StealthChop
+    homing_mode: StealthChop
+    use_enable: false
+    step_pin: gpio.12
+    direction_pin: gpio.26
+    disable_pin: NO_PIN
+```
+
 Here is a chart for the current. Most modules use a 0.075Ohm resistor, so for those the maximum current is 3.1A
 
 <img src="images/tmc5160_current.png" width="240">

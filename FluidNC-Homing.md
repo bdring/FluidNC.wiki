@@ -8,8 +8,8 @@ The setup of the limit switches in FluidNC is very flexible. This allows it  to 
 
 These key are for the axis. Even if an axis more than one motor, it still homes towards one end and at a specific speed.
 
- - **cycle:**
- - **positive_direction:**
+ - **cycle:** This puts the axis on a homing cycle. Homing cycles allow you to home one axis at a time or group a few axes into a single cycle. Active cycles start at 1. Anything lower than 1 will be an inactive cycle and no homing will occur with $H. Typically you would put the Z axis one cycle 1 and the other axes or higher cycles.
+ - **positive_direction:** This controls the direction the axis homes. If this true it will home in the positive direction. Positive means moving towards a higher position value.
  - **mpos_mm** This sets the machine position of the homing switch. If you want the machine position to be zero at the switch set this to zero. Keep in mind the homing direction and the pulloff_mm values when you choose this number. It might be a little confusing, but it is a very powerful feature.
  - **seek_mm_per_min:** This is usually a faster rate to do the initial seeking of the switch
  - **feed_mm_per_min** The speed the axis will move to the switch to set the location
@@ -39,7 +39,6 @@ The affects the specific motor doing the homing. It allows you to define differe
 - **limit_pos_pin** This is the pin used for the limit switch in the negative direction of travel 
 - **limit_all_pin** This is used for all switch at that level
 - **hard_limits** This is used to apply hard limits to to all the switches on this motor. Hard limits force an alarm mode, with all motion stopped when a limit switch is touched. It is a rapid uncontrolled stop that will lose position. You should rehome the machine after a hard limit alarm.
-- **soft_limits** This is put under axis letter key, not the endstops key. Soft limits check gcode and jogging commands to see if they would exceed the axis end points. If prevents the move and enters an alarm mode.  This event does not lose position and you do not need to rehome after clearing the alarm
 - **pulloff_mm:** This sets how far the motor will back off of the switch after touching. If you have a 2 motor axis and your switches are not accurately alighned, you can give each axis a slightly different value.
 
 ```yaml
@@ -50,6 +49,16 @@ motor0:
       hard_limits: true
       pulloff_mm:1.000
 ```
+
+### Soft and Hard Limits
+
+These control whether you can move the axis past its endpoints. You can or none, either or both of these features.
+
+Hard limits use switches to stop the motion when you get to an end. It only works if you have switches at the both ends. If it hits a switch motion is immediately stopped, an alarm is given and accurate position is lost. You must rehome. Since they are controlled by switches this is defined at the same level as the switches.
+
+Soft limits are determined by the controller. If you send a command that would send it beyond the limits it blocks that command. It does a safe stop and position is not lost. It requires that you home the machine before using them, so the machine accurately knows where it is.
+
+
 
 ### Restrictions
 
@@ -95,21 +104,17 @@ x:
 ```yaml
 x:
   motor0:
-    endstops:
       limit_neg: gpio:2
   motor1:
-    endstops:
       limit_neg: gpio:3
 ```
  - 4 independent switches 
 ```yaml
 x:
   motor0:
-    endstops:
       limit_neg_pin: gpio:2
       limit_pos_pin: gpio:3
   motor1:
-    endstops:
       limit_neg_pin: gpio:4
       limit_pos_pin: gpio:5
 ```

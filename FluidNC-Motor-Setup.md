@@ -188,6 +188,12 @@ daisy chain example
 
 ```
 
+### tmc_5160
+
+Here is a chart for the current. Most modules use a 0.075Ohm resistor, so for those the maximum current is 3.1A
+
+<img src="tmc5160_current.png" width="240">
+
 ## UART Controlled
 
 ## tmc_2209:

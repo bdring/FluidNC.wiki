@@ -37,7 +37,7 @@ stepping:
 
 ## standard_stepper:
 
-<img src="images/external_driver.png" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/external_driver.png" width="300">
 
 Use this one for external drivers or when only step direction and enable are needed.
 
@@ -83,7 +83,7 @@ example
 
 SPI controlled drivers use [SPI](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface) (Serial Peripheral Interface) to directly control the features and modes of the driver. SPI has 2 modes, independent and daisy chain mode. This depends on how the SPI is wired on the controller.
 
-<img src="images/SPI_normal.png" width="300"> daisy chain <img src="images/spi_daisy_chain.png" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/SPI_normal.png" width="300"> daisy chain <img src="images/spi_daisy_chain.png" width="300">
 
 For independent mode each driver needs its own **cs:** pin. They do not use an **index:**, so each index should be set to -1.
 
@@ -106,7 +106,7 @@ In daisy chain mode they all use the same **cs:** pin, but each requires it's ow
 - **homing_mode:** This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
 - **use_enable:** This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
 
-<img src="images/tmc2130_current.png" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/tmc2130_current.png" width="300">
 
 standard example
 
@@ -225,7 +225,7 @@ daisy chain example
 
 Here is a chart for the current. Most modules use a 0.075Ohm resistor, so for those the maximum current is 3.1A
 
-<img src="images/tmc5160_current.png" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/tmc5160_current.png" width="300">
 
 ## UART Controlled
 
@@ -284,7 +284,7 @@ Only put **uart:** under the first motor.
 
 ## RC Servo
 
-<img src="images/servo-samples.jpg" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/servo-samples.jpg" width="300">
 
 RC Servos have an internal control system that allows them to move to a specific location based on a PWM signal. There are analog and digital versions of these. They both use the same PWM input, but the digital ones use a more advanced control system. They use the width of the pulse to determine where to move. One end of the travel usually uses a 1ms pulse width and the other end uses a 2ms pulse width. There is no standard on the rotation range of motion and many can use a slightly wider pulse width range. If the PWM signal is removed the servo can often be turned by hand.
 

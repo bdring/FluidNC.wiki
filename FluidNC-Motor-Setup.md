@@ -93,8 +93,18 @@ In daisy chain mode they all use the same **cs:** pin, but each requires it's ow
 
 - **cs_pin:** Chip select pin. For independent mode each chip needs its own. For daisy chain mode, you should only define it on the motor with spi_index: 1
 - **spi_index:** For independent mode all must be -1 (default). For daisy chain mode they must be unique (see above). Start with index 1 and increment by 1 for the next motor. They need to be define in the order the chips are daisy chained together.
-- **r_sense_ohms:** This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plug in TMC2130 modules is usually 0.110
-- **use_enable:** This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
+- **r_sense_ohms:** This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plugin TMC2130 modules is usually 0.110 Ohm.
+- **run_amps:** This value sets the driver's output current when the driver is outputing steps. This range is set by the r_sense resistor on the driver.
+- **hold_amps:** This value sets the driver's output current when the driver is not outputing steps.
+- **microsteps:** This sets the microstepping level. Valid values are 1,2,4,8,16,32,64,128 & 256
+- **stallguard:** See the TMC2130 datasheet regarding this.
+- **stallguard_debug:** This turns on debuging information that can help you tune stallguard. It should not be left on during normal use.
+- **toff_disable:** See the TMC2130 datasheet regarding this.
+- **toff_stealthchop:** See the TMC2130 datasheet regarding this.
+- **toff_coolstep:** See the TMC2130 datasheet regarding this.
+- **run_mode:** This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
+- **homing_mode:** This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
+- **:**- **use_enable:** This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
 
 standard example
 
@@ -103,7 +113,7 @@ standard example
     cs_pin: gpio.17
     spi_index: -1
     r_sense_ohms: 0.110
-    run_amps: 0.250
+    run_amps: 0.750
     hold_amps: 0.250
     microsteps: 32
     stallguard: 0

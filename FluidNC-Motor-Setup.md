@@ -104,8 +104,9 @@ In daisy chain mode they all use the same **cs:** pin, but each requires it's ow
 - **toff_coolstep:** See the TMC2130 datasheet regarding this.
 - **run_mode:** This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
 - **homing_mode:** This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
-- **:**- **use_enable:** This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
+- **use_enable:** This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
 
+<img src="images/tmc2130_current.png" width="300"
 standard example
 
 ```yaml
@@ -223,7 +224,7 @@ daisy chain example
 
 Here is a chart for the current. Most modules use a 0.075Ohm resistor, so for those the maximum current is 3.1A
 
-<img src="images/tmc5160_current.png" width="240">
+<img src="images/tmc5160_current.png" width="300">
 
 ## UART Controlled
 

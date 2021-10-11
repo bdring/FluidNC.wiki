@@ -6,7 +6,7 @@ This document is incomplete and evolving daily.
 
  - [Standard Stepper](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#standard_stepper) (Includes external drivers)
  - [StepStick](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#stepstick) (standard plug in modules)
- - [Trinamic SPI](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#spi-controlled-tmc2130-and-tmc5160)
+ - Trinamic [TMC2130](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2130)[TMC5160](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#spi-controlled-tmc2130-and-tmc5160)
  - [Trinamic UART](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#uart-controlled)
  - [RC Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#rc-servo)
  - [Dynamixel Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#dynamixel-servo)
@@ -106,7 +106,8 @@ In daisy chain mode they all use the same **cs:** pin, but each requires it's ow
 - **homing_mode:** This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
 - **use_enable:** This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
 
-<img src="images/tmc2130_current.png" width="300"
+<img src="images/tmc2130_current.png" width="300">
+
 standard example
 
 ```yaml

@@ -1,10 +1,10 @@
 # Frequently Asked Questions
 
-**Why are my keys ignored that are related to Wifi and/or Bluetooth**
+### Why are my keys ignored that are related to Wifi and/or Bluetooth
 
 If you see something like `[MSG:ERR: Ignored key wifi_ap]`, it is probably because the firmware you are using was not compiled for the "radio" you need. [See this on compiling](https://github.com/bdring/FluidNC/wiki/FluidNC-Compiling#compile-time-options).
 
-**How do I invert a pin state?**
+### How do I invert a pin state?
 
 The are no longer settings to invert pins. This is done at the pin assignment using the **:high** or **:low** attribute. The default is **:high**.
 
@@ -16,10 +16,14 @@ This also works for PWM signals. If you want an inverted PWM signal, flip the hi
 
 [See this wiki page](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins).
 
-**Why am I loosing the USB connection**
+### Why am I loosing the USB connection
 
 The firmware and ESP32 CPU have virtually nothing to do with that. We can only suggest good wiring practices. [See this page for more](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage#troubleshooting)
 
-**Why do I see 2 "ok" responses when I send serial port commands?**
+### Why do I see 2 "ok" responses when I send serial port commands?
 
 All commands sent must be terminated with a carriage return (CR) or a line feed (LF) character. Your serial port terminal will add this when you press the enter key. You should be able to set whether it sends a CR, LF or both when the enter key is pressed. Ideally it is either a single CR or LF. If it sends both, FluidNC will assume it received 2 commands. One with some command and one empty one. It will ok both of them. It is ok to operate this way.
+
+### Motor Moves Erratically
+
+Check the wiring. If a motor stutters, moves in random directions or is very weak, that is the **classic symptom** for one of the 4 motor wires not having a good connection. Only one of the 2 coils is being used.

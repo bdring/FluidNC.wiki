@@ -42,6 +42,6 @@ In this mode you can play with a virtual 3 axis machine. You can jog it and try 
 
 When you compile yourself the versioning is meaningless because we do not know if any changes were made. The version string will look something like this 
 ```
-[FluidNC v3.0.0 (Devt-a39e92c-dirty) (wifi) '$' for help]
+[FluidNC v3.1.4 (Devt-a39e92c-dirty) (wifi) '$' for help]
 ```
-`v3.0.0` does not mean anything significant. `(Devt-a39e92c-dirty)` indicates the git branch and last commit you pulled the source code from. 
+Whatever `v3.x.x` is does not mean anything significant. `(Devt-a39e92c-dirty)` indicates the git branch and last commit you pulled the source code from. dirty means there has been a change. 

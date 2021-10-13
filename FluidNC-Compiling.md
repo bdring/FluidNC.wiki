@@ -36,4 +36,12 @@ There is a line near the top **deafault_envs = wifi** Change it per below.
 
 You need to create and upload a [config file](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview) to tailor the firmware to your machine. If you do not do this, you will see this message [MSG:ERR: Missing config file /config.yaml] That says it cannot find the default file called config.yaml.
 
-In this mode you can play with a virtual 3 axis machine. You can jog it and try a few things. You cannot do anything that requires feedback from a real machine like homing, probing or reading from an SD card. 
+In this mode you can play with a virtual 3 axis machine. You can jog it and try a few things. You cannot do anything that requires feedback from a real machine like homing, probing or reading from an SD card.
+
+## Versioning
+
+When you compile yourself the versioning is meaningless because we do not know if any changes were made. The version string will look something like this 
+```
+[FluidNC v3.1.4 (Devt-a39e92c-dirty) (wifi) '$' for help]
+```
+Whatever `v3.x.x` is does not mean anything significant. `(Devt-a39e92c-dirty)` indicates the git branch and last commit you pulled the source code from. dirty means there has been a change. 

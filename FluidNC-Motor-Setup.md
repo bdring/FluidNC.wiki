@@ -5,8 +5,13 @@
 This document is incomplete and evolving daily.
 
  - [Standard Stepper](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#standard_stepper) (Includes external drivers)
- - [StepStick](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#stepstick) (standard plug in modules)
- - Trinamic [TMC2130](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2130) [TMC5160](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#spi-controlled-tmc2130-and-tmc5160)
+ - [StepStick](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#stepstick) (standard plug in modules) 
+    - DRV8825 
+    - A4988 
+    - [TB67S249FTG](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#tb67s249ftg-stepstick)
+ - Trinamic 
+    - [TMC2130](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2130) 
+    - [TMC5160](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#spi-controlled-tmc2130-and-tmc5160)
  - [Trinamic UART](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#uart-controlled)
  - [RC Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#rc-servo)
  - [Dynamixel Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#dynamixel-servo)
@@ -37,7 +42,7 @@ stepping:
 
 ## standard_stepper:
 
-<img src="images/external_driver.png" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/external_driver.png" width="300">
 
 Use this one for external drivers or when only step direction and enable are needed.
 
@@ -77,13 +82,46 @@ example
         reset_pin: NO_PIN
 ```
 
+#### DRV8825 (Stepstick)
+
+#### A4988 (Stepstick)
+
+#### TB67S249FTG (Stepstick)
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/tb67s249ftg_wiring.png" width=500>
+
+Available at [Pololu](https://www.pololu.com/product/3096). 3.3V-5V Compatible.
+
+AGC is Automatic Gain Control (Like Trinamic Coolstep) This is typically the sleep pin on stepsticks. On the 6 Pack controller this can be controller via the TMC5160 jumper. Use the TMC5160 side to enable it. 
+
+
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/tb67s249ftg_jumpers.png" width=500>
+
+DMODE0 through DMODE2 are typically MS1 through MS3 on steps stick. These pins are more commonly connected to jumpers rather than the controller. 
+
+TB67S249FTG example config
+
+```yaml
+      stepstick:
+        step_pin: I2SO.5
+        direction_pin: I2SO.4
+        disable_pin: I2SO.7:low
+        ms1_pin: NO_PIN
+        ms2_pin: NO_PIN
+        ms3_pin: I2SO.6:high
+        reset_pin: NO_PIN
+```
+
+
+
 # Trinamic Drivers
 
 ## SPI Controlled (TMC2130 and TMC5160)
 
 SPI controlled drivers use [SPI](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface) (Serial Peripheral Interface) to directly control the features and modes of the driver. SPI has 2 modes, independent and daisy chain mode. This depends on how the SPI is wired on the controller.
 
-<img src="images/SPI_normal.png" width="300"> daisy chain <img src="images/spi_daisy_chain.png" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/SPI_normal.png" width="300"> daisy chain <img src="images/spi_daisy_chain.png" width="300">
 
 For independent mode each driver needs its own **cs:** pin. They do not use an **index:**, so each index should be set to -1.
 
@@ -106,7 +144,7 @@ In daisy chain mode they all use the same **cs:** pin, but each requires it's ow
 - **homing_mode:** This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
 - **use_enable:** This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
 
-<img src="images/tmc2130_current.png" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/tmc2130_current.png" width="300">
 
 standard example
 
@@ -225,7 +263,7 @@ daisy chain example
 
 Here is a chart for the current. Most modules use a 0.075Ohm resistor, so for those the maximum current is 3.1A
 
-<img src="images/tmc5160_current.png" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/tmc5160_current.png" width="300">
 
 ## UART Controlled
 
@@ -284,7 +322,7 @@ Only put **uart:** under the first motor.
 
 ## RC Servo
 
-<img src="images/servo-samples.jpg" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/servo-samples.jpg" width="300">
 
 RC Servos have an internal control system that allows them to move to a specific location based on a PWM signal. There are analog and digital versions of these. They both use the same PWM input, but the digital ones use a more advanced control system. They use the width of the pulse to determine where to move. One end of the travel usually uses a 1ms pulse width and the other end uses a 2ms pulse width. There is no standard on the rotation range of motion and many can use a slightly wider pulse width range. If the PWM signal is removed the servo can often be turned by hand.
 

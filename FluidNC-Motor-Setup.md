@@ -92,7 +92,7 @@ example
 
 Available at [Pololu](https://www.pololu.com/product/3096). 3.3V-5V Compatible.
 
-AGC is Automatic Gain Control (Like Trinamic Coolstep) This is typically the sleep pin on stepsticks.
+AGC is Automatic Gain Control (Like Trinamic Coolstep) This is typically the sleep pin on stepsticks. On the 6 Pack controller this can be controller via the TMC5160 jumper. Use the TMC5160 side to enable it. 
 
 
 

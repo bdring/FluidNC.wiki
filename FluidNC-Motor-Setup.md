@@ -5,8 +5,13 @@
 This document is incomplete and evolving daily.
 
  - [Standard Stepper](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#standard_stepper) (Includes external drivers)
- - [StepStick](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#stepstick) (standard plug in modules)
- - Trinamic [TMC2130](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2130) [TMC5160](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#spi-controlled-tmc2130-and-tmc5160)
+ - [StepStick](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#stepstick) (standard plug in modules) 
+    - DRV8825 
+    - A4988 
+    - TB67S249FTG
+ - Trinamic 
+    - [TMC2130](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2130) 
+    - [TMC5160](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#spi-controlled-tmc2130-and-tmc5160)
  - [Trinamic UART](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#uart-controlled)
  - [RC Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#rc-servo)
  - [Dynamixel Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#dynamixel-servo)
@@ -76,6 +81,39 @@ example
         ms3_pin: I2SO.6
         reset_pin: NO_PIN
 ```
+
+#### DRV8825 (Stepstick)
+
+#### A4988 (Stepstick)
+
+#### TB67S249FTG (Stepstick)
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/tb67s249ftg_wiring.png" width=500>
+
+Available at [Pololu](https://www.pololu.com/product/3096). 3.3V-5V Compatible.
+
+AGC is Automatic Gain Control (Like Trinamic Coolstep) This is typically the sleep pin on stepsticks.
+
+
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/tb67s249ftg_jumpers.png" width=500>
+
+DMODE0 through DMODE2 are typically MS1 through MS3 on steps stick. These pins are more commonly connected to jumpers rather than the controller. 
+
+TB67S249FTG example config
+
+```yaml
+      stepstick:
+        step_pin: I2SO.5
+        direction_pin: I2SO.4
+        disable_pin: I2SO.7:low
+        ms1_pin: NO_PIN
+        ms2_pin: NO_PIN
+        ms3_pin: I2SO.6:high
+        reset_pin: NO_PIN
+```
+
+
 
 # Trinamic Drivers
 

@@ -13,6 +13,7 @@ This document is incomplete and evolving daily.
     - [TMC2130](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2130) 
     - [TMC5160](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#spi-controlled-tmc2130-and-tmc5160)
  - [Trinamic UART](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#uart-controlled)
+    - [TMC2209](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2209)
  - [RC Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#rc-servo)
  - [Dynamixel Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#dynamixel-servo)
  - [Unipolar](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#unipolar-motors)
@@ -319,6 +320,8 @@ Only put **uart:** under the first motor.
         direction_pin: gpio.27
         disable_pin: NO_PIN
 ```
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/tmc2209_current.png" width="450">
 
 ## RC Servo
 

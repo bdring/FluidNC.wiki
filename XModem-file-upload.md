@@ -50,3 +50,7 @@ ok
 
 - Windows
   - Tera Term
+- Mac
+  - [screen with lrzsz](https://www.unixfu.ch/upload-firmware-to-a-switch-with-xmodem-from-a-mac/)
+- Linux
+  - [Minicom](https://launchpad.net/ubuntu/bionic/+package/minicom) with [lrzsz](https://launchpad.net/ubuntu/bionic/+package/lrzsz)

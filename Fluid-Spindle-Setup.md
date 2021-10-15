@@ -123,7 +123,7 @@ The min and max speeds set in the VFD will be displayed in the startup messages.
 A minimum speed is typical with VFD spindles because they lack power and can overheat at lower speeds. A good [speed linearization](https://github.com/bdring/FluidNC/wiki/Spindle-Speed-Linearization) setting for the values above would be...
 
 ```yaml
-speeds: 0=0% 0=25% 6000=25% 24000=100%
+speed_map: 0=0% 0=25% 6000=25% 24000=100%
 ```
 
 The minimum speed of 6000 is 25% of the max speed of 24000. This setting would mean all values between 0-6000 would still result in 6000 RPM. 
@@ -153,7 +153,7 @@ Coming soon, The documentation team does not have one of these yet :-)
 
 Laser is considered a spindle because gcode does not have laser specific codes. It uses the RPM value as a power level. Lasers also have special requirements. They must turn off when the machine is idle or doing a rapid move.
 
-- **speeds:** final xxx=100% can be whatever you want, but it is typically 255 or 1000. This would need to be used in the CAM software as the max power number.
+- **speed_map:** final xxx=100% can be whatever you want, but it is typically 255 or 1000. This would need to be used in the CAM software as the max power number.
 
 ```yaml
 Laser:

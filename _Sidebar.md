@@ -9,7 +9,7 @@
   - [Startup Keys](https://github.com/bdring/FluidNC/wiki/Start-Config-File-Group)
   - [Axes/Motors](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
   - [Coolant](https://github.com/bdring/FluidNC/wiki/Coolant)
-  - [Homing](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing)
+  - [Homing & Limit Switches](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing)
   - [Spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)
   - [Wifi and Bluetooth](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
   - [SD Card](https://github.com/bdring/FluidNC/wiki/SD-Card)

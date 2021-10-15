@@ -23,18 +23,18 @@ List of spindles on this page
 
 ```yaml
 10V:
-  forward: gpio.13
-  reverse: gpio.17
-  pwm_freq: 5000
+  forward_pin: gpio.13
+  reverse_pin: gpio.17
+  pwm_hz: 5000
   output_pin: gpio.4
   enable_pin: NO_PIN
   direction_pin: NO_PIN
-  disable_with_zero_speed: false
-  zero_speed_with_disable: true
+  disable_with_s0: false
+  s0_with_disable: true
   spinup_ms: 0
   spindown_ms: 0
-  tool: 0
-  speeds: 0=0.000% 1000=0.000% 24000=100.000%
+  tool_num: 0
+  speed_map: 0=0.000% 1000=0.000% 24000=100.000%
 ```
 
 ### BESC
@@ -44,23 +44,23 @@ List of spindles on this page
 The BESC spindle is designed for use with RC hobby type Brushless Electronic Speed Controllers. These use the same type of PWM signal as an RC servo. These typically only use one I/O pin, but other standard spindle pins can be used. The PWM signal ranges from a min value to a max value, so it is generally outputting at all times.
 
 Special settings
-- **pwm_freq:** Most BESC use a 50Hz frequency. Some can go a little higher, but rarely more than 200.
+- **pwm_hz:** Most BESC use a 50Hz frequency. Some can go a little higher, but rarely more than 200.
 - **min_pulse_us:** This is the pulse length in microseconds used for spindle off. This can be used to fine tune the range.
 - **max_pwm_us:** This is the pulse length in microseconds used for max speed.
 
 
 ```yaml
 besc:
-  pwm_freq: 50
+  pwm_hz: 50
   output_pin: gpio.4
   enable_pin: NO_PIN
   direction_pin: NO_PIN
-  disable_with_zero_speed: false
-  zero_speed_with_disable: true
+  disable_with_s0: false
+  s0_with_disable: true
   spinup_ms: 0
   spindown_ms: 0
-  tool: 100
-  speeds: 0=0.000% 0=20.000% 4000=20.000% 20000=100.000%
+  tool_num: 100
+  speed_map: 0=0.000% 0=20.000% 4000=20.000% 20000=100.000%
   min_pulse_us: 900
   max_pulse_us: 2200
 ```
@@ -75,12 +75,12 @@ DAC:
   output_pin: gpio.25
   enable_pin: NO_PIN
   direction_pin: NO_PIN
-  disable_with_zero_speed: false
-  zero_speed_with_disable: true
+  disable_with_s0: false
+  s0_with_disable: true
   spinup_ms: 0
   spindown_ms: 0
-  tool: 100
-  speeds: 0=0.000% 255=100.000%
+  tool_num: 100
+  speed_map: 0=0.000% 255=100.000%
 ```
 
 ### H2A (RS485)
@@ -139,8 +139,8 @@ Huanyang:
     baud: 9600
     mode: 8N1
   modbus_id: 1
-  tool: 0
-  speeds: 0=0% 0=25% 6000=25% 24000=100%
+  tool_num: 0
+  speed_map: 0=0% 0=25% 6000=25% 24000=100%
 ```
 
 ### YL620 (RS485)
@@ -161,10 +161,10 @@ Laser:
   output_pin: gpio.4
   enable_pin: NO_PIN
   direction_pin: NO_PIN
-  disable_with_zero_speed: false
-  zero_speed_with_disable: true
+  disable_with_s0: false
+  s0_with_disable: true
   tool: 100
-  speeds: 0=0.000% 255=100.000%
+  speed_map: 0=0.000% 255=100.000%
 ```
 
 ### NoSpindle
@@ -182,12 +182,12 @@ relay:
   output_pin: gpio.4
   enable_pin: NO_PIN
   direction_pin: NO_PIN
-  disable_with_zero_speed: false
-  zero_speed_with_disable: true
+  disable_with_s0: false
+  s0_with_disable: true
   spinup_ms: 0
   spindown_ms: 0
-  tool: 100
-  speeds: 0=0.000% 0=100.000%
+  tool_num: 100
+  speed_map: 0=0.000% 0=100.000%
 ```
 
 ### PWM
@@ -198,16 +198,16 @@ The M4 (spindle reverse on) command will only be accepted if a direction pin is 
 
 ```yaml
 PWM:
-  pwm_freq: 5000
+  pwm_hz: 5000
   output_pin: gpio.2
   enable_pin: gpio.22
   direction_pin: NO_PIN
-  disable_with_zero_speed: false
-  zero_speed_with_disable: true
+  disable_with_s0: false
+  s0_with_disable: true
   spinup_ms: 0
   spindown_ms: 0
-  tool: 0
-  speeds: 0=0% 10000=100%
+  tool_num: 0
+  speed_map: 0=0% 10000=100%
 ```
 
 ### Troubleshooting

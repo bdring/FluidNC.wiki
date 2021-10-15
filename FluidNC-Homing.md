@@ -13,6 +13,7 @@ These key are for the axis. Even if an axis more than one motor, it still homes 
  - **mpos_mm** This sets the machine position of the homing switch. If you want the machine position to be zero at the switch set this to zero. Keep in mind the homing direction and the pulloff_mm values when you choose this number. It might be a little confusing, but it is a very powerful feature.
  - **seek_mm_per_min:** This is usually a faster rate to do the initial seeking of the switch
  - **feed_mm_per_min** The speed the axis will move to the switch to set the location
+ - **settle_ms:** The sets the amount of time the machine will pause between moves to allow the machine to settle. A few milliseconds is typically good. 
  - **seek_scaler:** This sets how far the machine will move to try to find the switch. It is multiplied by the **max_travel_mm:** of the axis. You typically want a number slightly higher than 1.
  - **feed_scaler:** This sets how far the machine will move to try to find the switch in the feed phase of homing. It is multiplied by the **pulloff_mm:** of the axis. You typically want a number slightly higher than 1.
 
@@ -24,7 +25,7 @@ homing:
       mpos_mm: 150.000
       feed_mm_per_min: 100.000
       seek_mm_per_min: 200.000
-      debounce_ms: 500
+      settle_ms: 500
       seek_scaler: 1.100
       feed_scaler: 1.100
 ```
@@ -37,7 +38,7 @@ The affects the specific motor doing the homing. It allows you to define differe
 
 - **limit_neg_pin** This is the pin used for the limit switch in the negative direction of travel 
 - **limit_pos_pin** This is the pin used for the limit switch in the negative direction of travel 
-- **limit_all_pin** This is used for all switch at that level
+- **limit_all_pin** Use this if you are using one switch input for more than one switch.
 - **hard_limits** This is used to apply hard limits to to all the switches on this motor. Hard limits force an alarm mode, with all motion stopped when a limit switch is touched. It is a rapid uncontrolled stop that will lose position. You should rehome the machine after a hard limit alarm.
 - **pulloff_mm:** This sets how far the motor will back off of the switch after touching. If you have a 2 motor axis and your switches are not accurately alighned, you can give each axis a slightly different value.
 

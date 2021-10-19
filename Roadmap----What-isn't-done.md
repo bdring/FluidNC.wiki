@@ -9,12 +9,23 @@
 
 #### Future
 
+- [Cloud instance of the firmware using qemu](https://github.com/bdring/FluidNC/wiki/Roadmap----What-isn%27t-done/_edit#cloud-instance-of-fluidnc)
 - Backlash compensation
 - Add alternative ways to upload a config file (serial, sd transfer, etc)
 - THC Spindle - Plasma cutter torch height control
 - Solenoid motor for pen lift, etc - See **SolenoidMotor** branch
 
-## Detail
+## Details
+
+### Cloud Instance of FluidNC
+
+A cloud instance of FluidNC would allow people to validate config files online. This could help us support config issues easier. Online config creation tools could use this as a validator. Some sort of archive could be be useful as examples and again for support.
+
+Links
+- [qemu](https://en.wikipedia.org/wiki/QEMU)
+- https://github.com/Ebiroll/qemu_esp32
+- https://github.com/mluis/qemu-esp32
+- [Discord Dicussion](https://discord.com/channels/780079161460916227/805613138916802570/900099509676281886)
 
 ### Solenoid motor
 

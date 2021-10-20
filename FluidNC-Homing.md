@@ -78,7 +78,13 @@ xy           x
 x     X        
 ```
 
+With switches on both motors, be sure that the switch actuates with the correct motor.
+
+### Axis Squaring
   
+Axis squaring uses 2 homing switches to make sure the axis is squared during homing. It requires 2 motors and a separate switch input for each side. If it sees this in the config file, squaring will be used. This allows us to use a stress free method. This means no side will move without the other if it does not have to. If your axis starts out square, it will never be pulled out of square (stressed) during the squaring.
+
+The above method assumes your switches are mounted squarely. That is definitely the ideal setup. If this is not the case, you can use **pulloff_mm** settings in the config file to compensate for this. This is the amount the motor reverses after touching the switch. By using different values for each motor, you can compensate for misaligned switches.  
 
 ### Examples
 

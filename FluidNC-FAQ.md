@@ -1,8 +1,8 @@
 # Frequently Asked Questions
 
-### Why are my keys ignored that are related to Wifi and/or Bluetooth
+### Configuration parse error: Missing end-of-line
 
-If you see something like `[MSG:ERR: Ignored key wifi_ap]`, it is probably because the firmware you are using was not compiled for the "radio" you need. [See this on compiling](https://github.com/bdring/FluidNC/wiki/FluidNC-Compiling#compile-time-options).
+Your config file needs a blank line at the end of the file.
 
 ### How do I invert a pin state?
 

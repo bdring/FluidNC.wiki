@@ -16,6 +16,11 @@ The intent of this project is to remove the need to compile for most users. The 
    - install.bat for Windows computers.
    - install-linux.sh for Linux
    - install-macos.sh for Mac OS
+
+## Over the air (OTA) Updates
+
+If you have Wifi and the WebUI running, you can update via the FluidNC tab. Click the yellow cloud icon to upload your comipled binary (.bin) file.
+
 ## Use VS Code & PlatformIO to Compile
 
 VS Code is the only method we offer support for compiling. It allows us to control a lot more things than something like the Arduino IDE. We need to control libraries and the versions. Advanced users can use other methods, but please don't expect detailed help with that.

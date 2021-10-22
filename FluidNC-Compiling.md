@@ -8,14 +8,16 @@ The intent of this project is to remove the need to compile for most users. The 
  - Click on the [releases link](https://github.com/bdring/FluidNC/releases) on the right side of the page.
  - Click on the release that you want.
  - Click on the fluidnc-v.X.X.X.zip file, (v.X.X.X is the version) to download it.
- - Unzip it in a folder on your computer
+ - Unzip it in a folder on your computer. Do not try to run from inside the zip file. Make sure it is fully extracted before you start. On some operating systems, like Windows, the folder should be on native drives, not a networked folder.
  - Open that folder. The firmware is compiled different ways depending on the wireless options you want. Bluetooth and WiFi both use code space and a little extra power. Most users would choose wifi or bt Open one of the following folders
     - bt for Bluetooth
     - wifi for Wifi
+ - Connect the ESP32 via USB. It is best to remove all other USB/Serial devices while installing it because it might try each one.
  - Run the install program for your computer type
    - install.bat for Windows computers.
    - install-linux.sh for Linux
    - install-macos.sh for Mac OS
+ - If you get a message like `Connecting .....___.....____.....` and eventually times out, you may need to click the boot button on the ESP32. If that fails try it with the ESP32 out of the socket.
 
 ## Over the air (OTA) Updates
 

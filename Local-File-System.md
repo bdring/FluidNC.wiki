@@ -40,6 +40,8 @@ SPIFFS  Total:169.38 KB Used:124.52 KB
 
 You can access the LocalFS on the FluidNC tab. Click the green icon.
 
+<img src="https://github.com/bdring/FluidNC/wiki/images/localfs_dialog.png" width="500">
+
 - Upload files with the upload button
 - Download files by clicking on the filename in the list
 - Delete with the trash can icon.

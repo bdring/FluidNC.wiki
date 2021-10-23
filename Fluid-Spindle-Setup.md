@@ -143,6 +143,8 @@ Huanyang:
   speed_map: 0=0% 0=25% 6000=25% 24000=100%
 ```
 
+**Important notes** The VFD provides feedback to FluidNC. We use this to make sure the spindle is running at the right speed. If it is not running at the speed requested, it will shut down with an alarm after a few seconds. This could be due to many reasons. One reason is that the Haunyang VFD has a max and min frequency setting. If you request a speed lower than the min it will run at the minimum. The same condition applies to the maximum. Therefore, if you request a speed above 0, but outside the range. The reported speed will not match your requested speed and will shut down. You will get a warning message at the serial console why this is happening. This issue can be fixed by using the correct type of [speed_map](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping).
+
 ### YL620 (RS485)
 
 Coming soon, The documentation team does not have one of these yet :-)

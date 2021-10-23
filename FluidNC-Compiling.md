@@ -21,7 +21,7 @@ The intent of this project is to remove the need to compile for most users. The 
 
 ## Over the air (OTA) Updates
 
-If you have Wifi and the WebUI running, you can update via the FluidNC tab. Click the yellow cloud icon to upload your comipled binary (.bin) file.
+If you have Wifi and the WebUI running, you can update via the FluidNC tab. Click the yellow cloud icon to upload your compiled binary (.bin) file. The compiled binaries are in the **bt** or **wifi** folders of downloaded releases.
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/ota_icon.png" width="400">
 

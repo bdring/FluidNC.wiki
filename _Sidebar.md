@@ -20,6 +20,7 @@
   - [USB/Serial Port](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage#troubleshooting)
 - Features
   - [$ Commands](https://github.com/bdring/FluidNC/wiki/FluidNC-Commands-and-Settings)
+  - [Local Flash File System](https://github.com/bdring/FluidNC/wiki/Local-File-System)
   - [Speed Maps](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping)
   - [Xmodem](https://github.com/bdring/FluidNC/wiki/XModem-file-upload)
   - [Roadmap](https://github.com/bdring/FluidNC/wiki/Roadmap----What-isn't-done)

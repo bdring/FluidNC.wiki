@@ -27,3 +27,7 @@ All commands sent must be terminated with a carriage return (CR) or a line feed 
 ### Motor Moves Erratically
 
 Check the wiring. If a motor stutters, moves in random directions or is very weak, that is the **classic symptom** for one of the 4 motor wires not having a good connection. Only one of the 2 coils is being used.
+
+### Motors don't move
+
+It could be related to the disable pin being in the wrong state. Set **$/stepper/idle_ms=255**. And reboot your controller. This will make sure the motors always stay enabled. Are the motors locked (difficult to move by hand) in idle. If not, change the high low attribute on the disable pin. Reboot and try again. [See this page for details on pin attributes](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#output-pin-attributes).  

@@ -6,7 +6,9 @@ Please create an issue for general discuss regarding the changes in the pull req
 
 ### Branches
 
-Please target the _latest version of_ the Devt branch with your pull requests. All new changes and features are staged in the devt branch before merging to the mainbranch. **Before you submit your PR, be sure to pull all the latest Devt changes into your working tree, otherwise a mess will result, possibly undoing work that is already committed.**  The git command `git fetch --rebase` - or the equivalent operation from one of the Git UIs, is the best way to do it.  "Rebase" is the key.  If rebasing causes problems, another git workflow is to create a fresh branch based on the latest Devt, then "cherry pick" your commits from your working branch onto the fresh branch.
+Please target the _latest version of_ the Devt branch with your pull requests. All new changes and features are staged in the devt branch before merging to the mainbranch.
+
+**Before you submit your PR, be sure to pull all the latest Devt changes into your working tree, otherwise a mess will result, possibly undoing work that is already committed.**  The git command `git fetch --rebase` - or the equivalent operation from one of the Git UIs, is the best way to do it.  "Rebase" is the key.  If rebasing causes problems, another git workflow is to create a fresh branch based on the latest Devt, then "cherry pick" your commits from your working branch onto the fresh branch.
 
 For experimental features, it is also acceptable to target other, non main, branches.
 

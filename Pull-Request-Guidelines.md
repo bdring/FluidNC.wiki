@@ -26,7 +26,7 @@ Versioning is applied when we do a release
 
 ### Review and approval process.
 
-We are typically working on several things at the same time. These are typically on branches or PRs targeting devt. We determine what we want included in the next release. Only the items we plan on releasing next will be merged with devt. This keeps the main branch current with the release and devt is the staging area for the next release.
+We are typically working on several things at the same time. These are typically on branches or PRs targeting devt. We determine what we want included in the next release. Only the items we plan on releasing next will be merged with devt. This keeps the main branch current with the release and devt is the staging area for the next release. Feel free to try to convince us to add it to the next release via Discord, but be respectful of our decision.
 
 If your PR is not targeted at our next release, it will have to wait. When it is time for your PR to be approved you must make sure it is rebased to devt first.
 

@@ -34,59 +34,9 @@ FluidNC will use it with no additional setup required.  If you want to use a dif
 
 PlatformIO can upload files to the ESP32. Run `pio run -t uploadfs` from a PlatformIO terminal. That will transfer all file from the FluidNC/data folder to the root folder of the ESP32. **Note:** This will erase the files on the local file system of the ESP32 and replace them with the FluidNC/data folder.
 
-### Error Handling
+### Help with problems
 
-If critical errors occur when processing the config file, FluidNC will force a restart and fall back to a rudimentary "safe" configuration so you
-can interact with the system to fix problems. Note: Other bugs, etc, that cause a restart could accidentally trigger Fluid to load a safe configuration.
-Critical errors typically occur if you have a correct key, but the value of that key is not valid. 
-
-Look at the data on the serial port for clues to what happened.
-
-```
-[MSG:ERR: Configuration parse error: Expected a float value like 123.456 @ 1:8 near : 1.000foo]
-Guru Meditation Error: Core  1 panic'ed (LoadProhibited). Exception was unhandled.
-Core 1 register dump:
-PC      : 0x400f710c  PS      : 0x00060f30  A0      : 0x800da284  A1      : 0x3ffb1f20
-A2      : 0x3ffc1a64  A3      : 0x3f4044f0  A4      : 0x3ffb30f4  A5      : 0x00000000
-...
-```
-
-This shows that a float value was expected, but it read **1.000foo**. Look for that value in your config file and fix it. Trailing spaces can also cause errors.
-
-Be sure to look at the rest of the boot messages, well above the crash point. You may see some [MSG:ERR...] messages about other things that could be contributing to the crash. There can also be errors in your config file that do not force a reset, but must be fixed before you can use the affected feature.
-
-Additional debugging messages are displayed if you set **$Message/Level=Debug**. Return it to the default of **$Message/Level=Info** when you are done debugging.
-
-here is a snippet of the config file with errors.
-```yaml
-    motor0:
-      limit_pos_pin: gpio.17:low:pu
-      hard_limits: false
-      pulloff_ms: 1.000
-      badkey: 15
-      stepstick:
-        direction_pin: gpio.14
-        step_pin: gpio.12
-        pulloff_ms: 1.00
-```
-Here are the errors
-```
-[MSG:ERR: Ignored key badkey]
-[MSG:ERR: Ignored key pulloff]
-```
-- **badkey** is not a valid key in the section being parsed
-- **pulloff_ms** is a valid key under motors, but not under stepstick 
-
-Look for warnings as well. These are errors that are non critical. 
-
-```
-[MSG:WARN:     min_pulse_us value 600 constrained to range (750,2200)]
-[MSG:WARN:     RC Servo disabled: No output pin]
-```
-
-The first warning says a value was out of range and temporarily moved into the range. You should correct the value in your file.
-
-The second warning lists a feature that was disabled because of a bad or missing pin assignment. You need to fix this to use the function.
+See [this Wiki page](https://github.com/bdring/FluidNC/wiki/Troubleshooting-Config-File-Problems).
 
 ### Live Changes (Tuning)
 

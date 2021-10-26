@@ -86,5 +86,12 @@ This shows that a float value was expected, but it read **1.000foo**. Look for t
 
 Be sure to look at the rest of the boot messages, well above the crash point. You may see some [MSG:ERR...] messages about other things that could be contributing to the crash. There can also be errors in your config file that do not force a reset, but must be fixed before you can use the affected feature.
 
+### Asking for help
+
+If the information on this page has not helped your problem, you can ask for help on [Discord](https://discord.gg/FeNc6teAzy) or the [Github issues](https://github.com/bdring/FluidNC/issues). Please provide all of the information below.
+
+- A copy of you boot messages.
+- Your config file.
+
 
 

@@ -83,8 +83,8 @@ Here is one with explanations added.
 ```
 $limits                       (The command to start the reporting)
 Homing Axes: xyz              (Your config file has a homing section for motors x,y, & z)
-Limit  Axes: xyz              (Axes x,y, & z have limit switches pin defined in the config file)
-  PosLimitPins NegLimitPins   (Just a header for the reporting below it)
+Limit  Axes: xyz              (Axes x,y, & z have limit switch pins defined in the config file)
+  PosLimitPins NegLimitPins   (A header for the reporting below it)
 : x            x              (motor0 has a positive x and negative x switch active. Could be an all switch)
 : x     X                     (motor0 and motor1 have positive switches active)
 :                             (No switches active)

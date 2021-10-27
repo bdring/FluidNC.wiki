@@ -69,16 +69,27 @@ If you specify a **limit_all_pin**, you cannot specify a **limit_neg_pin** or a 
 
 You can view the real time switch status in a test mode by sending the **$limits** command. The status of the switches will be displayed on the serial console. Activate switches and you should see it in the reporting.  It uses lower case for motor0 and upper case for motor1. If you have an _all switch, the same switch should report for a positive and negative end. Send **"!"** to exit this mode and return to normal control mode.
 
+It will look like this
+
 ```
 $limits
 Homing Axes: xyz
 Limit  Axes: xyz
-PosLimitPins NegLimitPins
-xy           x
-x     X        
+  PosLimitPins NegLimitPins
+: x            x
+: x     X        
 ```
-
-With switches on both motors, be sure that the switch actuates with the correct motor.
+Here is one with explanations added.
+```
+$limits                       (The command to start the reporting)
+Homing Axes: xyz              (Your config file has a homing section for motors x,y, & z)
+Limit  Axes: xyz              (Axes x,y, & z have limit switches pin defined in the config file)
+  PosLimitPins NegLimitPins   (Just a header for the reporting below it)
+: x            x              (motor0 has a positive x and negative x switch active. Could be an all switch)
+: x     X                     (motor0 and motor1 have positive switches active)
+:                             (No switches active)
+!                             (The command to stop the recording)
+```
 
 ### Axis Squaring
   

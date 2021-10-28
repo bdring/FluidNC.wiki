@@ -2,8 +2,6 @@
 
 - Dynamixel Servos
 - Unipolar Motors
-- CoreXY (any kinematics)
-- OLED Display
 - More probes and options
 
 #### Future

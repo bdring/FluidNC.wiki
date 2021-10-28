@@ -18,6 +18,7 @@
   - [User Outputs](https://github.com/bdring/FluidNC/wiki/User-Outputs)
   - [Macros](https://github.com/bdring/FluidNC/wiki/Macros)
   - [USB/Serial Port](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage#troubleshooting)
+  - [Kinematics](https://github.com/bdring/FluidNC/wiki/Kinematics)
 - Features
   - [$ Commands](https://github.com/bdring/FluidNC/wiki/FluidNC-Commands-and-Settings)
   - [Local Flash File System](https://github.com/bdring/FluidNC/wiki/Local-File-System)

@@ -1,10 +1,10 @@
 ### Sending data
 
-FluidNC reads serial data a character at a time. With some special characters like ? and CTRL+X it will act as soon as it can. We call those immediate characters. With other characters, it stores them in a buffer until it sees a line end character. This can be carriage return (CR) or line feed (LF). When it sees the line end character it processes the whole line. This can be gcode, commands or settings. 
+FluidNC reads serial data a character at a time. With some special characters like ? and CTRL+X it will act as soon as it can. We call those immediate characters. With other characters, it stores them in a buffer until it sees a line end character. The line ending can be carriage return (CR) or line feed (LF). When it sees the line end character it processes the whole line. This can be gcode, commands or settings. 
 
 ### Immediate characters.
 
-These get processed as soon as they are seen even if they are in the middle of a command. Example:, if you want to set the AP SSID to "Hello?world", you will have trouble. It will strip out the ?, which is the status command, send the status and then set the value to "Helloworld". See below. As soon as it saw the ?, it sent the status.
+Immediate characters get processed as soon as they are seen even if they are in the middle of a command. Example: if you try to set the AP SSID to "Hello?world", you will have trouble. It will strip out the ?, which is the status command, send the status and then set the value to "Helloworld". See below. As soon as FluidNC saw the ?, it returned the status.
 
 ```
 $AP/SSID=Hello<Idle|WPos:-26.000,-51.000,0.000|FS:0.000,0>
@@ -14,7 +14,7 @@ $AP/SSID
 $AP/SSID=Helloworld
 ```
 
-There are only three immediate characters that are standard printable. This limits the problem listed above. These are ones to watch out for.
+There are only three immediate characters that are standard printable characters. This limits the problem listed above. These are ones to watch out for.
 
 - ? - Status
 - ! - Feed hold
@@ -26,31 +26,31 @@ The rest are non printing characters. They are usually sent by senders using the
 
 ### Commands, Settings and GCode
 
-These are sent a line at a time with a line end. FluidNC will process them when it can, if the status is in the correct state. FluidNC will respond with an "ok" when it is ready to receive another command. There is a buffer for gcode lines. If you send a command for a slow , long move, it will say 'ok' right away even though the move has not finished. It can store several commands. Eventually it will need the earlier commands to complete before it will send an 'ok'. You should wait for the OK to send another command. Advanced gcode senders can internally count characters and track buffers, but that is beyond this portion of the wiki.
+These are sent a line at a time with a line end. FluidNC will process them when it can. FluidNC will respond with an "ok" when it is ready to receive another command. There is a buffer for gcode lines. If you send a command for a slow, long move, it will say 'ok' right away even though the move has not finished. It can store several commands. Eventually it will need the earlier commands to complete before it will send an 'ok'. You should wait for the OK to send another command. Advanced gcode senders can internally count characters and track buffers, but that is beyond this scope of this wiki page.
 
-**Note:** If you send both a carriage return and line end (CR+LF) with the command, you will get 2 'ok's. The first is for the actual command. The second 'ok' is for the empty command between the line end characters. It is sloppy, but fine to operate this way. 
+**Note:** If you send both a carriage return and a line end (CR+LF) with the command, you will get 2 'ok's. The first is for the actual command. The second 'ok' is for the empty command between the line end characters. It is sloppy, but fine to operate this way. 
 
 ### Serial Terminal Types
 
-There are many types of serial terminal. some are stand alone programs and some built into programs, like programming IDEs and gcode senders. Most stand alone serial terminals send characters as soon as you type it. The ones built in to other programs often have you type the characters into a text box, then click the send button and send the whole line with a line ending.
+There are many types of serial terminal. some are stand alone programs and some are built into programs, like programming IDEs and gcode senders. Most stand alone serial terminals send characters as soon as you type it. The ones built in to other programs often have you type the characters into a text box, then click the send button. It sends the whole line and adds a line ending.
 
-### Whole Line Terminals
+### Whole Line Sending Terminals
 
-The Arduino IDE serial port monitor works this way and most gcode senders work this way. If you immediate the ? character with these, you will get an 'ok'. This is because FluidNC sees this as an immediate character plus an empty command with a line end. The 'ok' is for the empty command. In most cases you cannot send special characters, like CTRL-X with these.
+The Arduino IDE serial port monitor works this way and most gcode senders work this way. If you send the immediate the ? character with these, you will get an 'ok'. This is because FluidNC sees this as an immediate character plus an empty command with a line end. The 'ok' is for the empty command. In most cases you cannot send special characters, like CTRL-X with this type of terminal. GCode senders will often have a dedicated button for reset.
 
 ### Character at a Time Terminals
 
-**Local Echo** FluidNC does not normally echo characters characters back to the send. You need to set the local echo on your terminal. This is the way Grbl and Grbl_ESP32 work. We wanted compatibility with those, so that is the default way it works. See the advanced mode below for an alternate method. 
+These terminal send each character at a time and can also send compound keys like CTRL-X. You usually need to tell them what to send with the enter keys.
 
+**Local Echo** FluidNC does not normally echo characters characters back to the sender. You need to set the local echo on your terminal. This is the way Grbl and Grbl_ESP32 work. We wanted compatibility with those, so that is the default way it works. See the advanced mode below for an alternate method. 
 
-
- **Note:** Some of these do not send all characters. It might the tab key, arrow keys or CTRL-X for feature of the program and not send the character. The serial terminal built into platform.IO block a few characters.
-
-
+ **Note:** Some of these do not send all characters. It might use the tab key, arrow keys or CTRL-X for features of the host program and not send the character. The serial terminal built into platform.IO with VSCode blocks a few characters.
 
 ### Advanced Terminal Mode
 
-A good serial terminal looks like a shell terminal of an operating system. Shell terminals have some nice features we tried to emulate with FluidNC. Things like arrow up/down to scroll through the history of commands you have sent is a basic example. This requires FluidNC to echo the characters. This is non standard behavior, so you need to trigger this mode. You trigger the mode by sending one of the special editing keys. This keeps it in old Grbl mode for senders, etc.
+A good serial terminal looks like a shell terminal of an operating system. Shell terminals have some nice features we tried to emulate with FluidNC. Things like arrow up/down to scroll through the history of commands you have sent is a basic example. This requires FluidNC to echo the characters. The advanced mode is not enabled by default. This is to preserve Grbl compatibility. You can trigger the mode by sending one of the special editing keys.
+
+Below are the special keys for the advanced editing mode. Send one of the keys to enter the mode.
 
 ```
 ## Line Editing Keys (the caret ^ symbol means hold the control key)
@@ -73,27 +73,3 @@ Tab               - Completes words for commands and settings
 
 Words are delimited by space, /, =, or comma
 ```
-
-
-
-**Note:** For this to work completely, the 
-
-The completion (tab key) feature works for flash settings and config file items
-
-For flash settings send the $ key, optionally a few charaters and then the tab key to cycle through the matching settings. Send $S to see all of these settings 
-
-For config file items send $, forward slash and then 
-
-
-
-Do non immediate characters ever echo? I prefer to see them, and fluidterm echo'd reset as \<RESET\>
-
-
-
- 
-
-
-
- 
-
- 

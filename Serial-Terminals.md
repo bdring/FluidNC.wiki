@@ -20,7 +20,7 @@ There are only three immediate characters that are standard printable. This limi
 - ! - Feed hold
 - ~ Cycle Start (resume from feed hold)
 
-The rest are non printing characters. They are usually send by senders using the key code for that characters. There is a list of them in Serial.h. The character for Reset can be sent with many serial terminals with the CTRL-X.
+The rest are non printing characters. They are usually sent by senders using the key code for that characters. There is a list of them in Serial.h. The character for Reset can be sent with many serial terminals with the CTRL-X.
 
 **Note:** Immediate characters do not respond with an OK. They do not enter the buffer. You can send them at any time. We recommend about 10Hz as the max rate to send them.
 

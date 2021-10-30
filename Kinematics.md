@@ -25,7 +25,7 @@ kinematics:
   midtbot:
 ```
 
-### Wallplotter
+#### Wallplotter
 ```yaml
 kinematics:
   WallPlotter:
@@ -37,10 +37,10 @@ kinematics:
     right_anchor_y: 100.000
     segment_length: 10.000
 ```
-### Future
+### Special Kinematics
 
-We will be adding more types. Some of them will need some compile time changes (TBD) 
+The types listed above are compiled by default and you can simply add them to your config file. In the future some less popular types may be added and will not be compiled by default. Those will require a #define added to the kinematics.h file. 
 
 ### Create your own type
 
-You can add you own type by following the examples in the Kinematics folder
+See the top of Kinematics.h for details on how to do it.

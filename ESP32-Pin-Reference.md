@@ -1,8 +1,10 @@
-#ESP32 Pin Reference
+# ESP32 Pin Reference
 
 Here is a pinout for an ESP32 Dev Kit. This is common module used for FluidNC controllers, but other version will work on controllers designed for them. This is a good reference of the capabilities of each pin. 
 
-<img src="images/dev_kit_pinout.jpg">
+See the end of the doc for other types.
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/dev_kit_pinout.jpg" width="900">
 
 ### Usable I/O pins
 
@@ -62,9 +64,9 @@ Here is a pinout for an ESP32 Dev Kit. This is common module used for FluidNC co
 
 ### Other common modules.
 
-<img src="images/ESP32-Pinout.jpg">
+<img src="https://github.com/bdring/FluidNC/wiki/images/ESP32-Pinout.jpg" width="900">
 
-<img src="images/ESP32-wroom-32-pinout.png">
+<img src="https://github.com/bdring/FluidNC/wiki/images/ESP32-wroom-32-pinout.png" width="900">
 
-<img src="images/miniesp32_pinout.png">
+<img src="https://github.com/bdring/FluidNC/wiki/images/miniesp32_pinout.png" width="900">
 

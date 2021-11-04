@@ -26,7 +26,7 @@ Below are all the settings.
 **AP** refers to "Access Point". This is a WiFi access point on the ESP32. Send **$AP** to see all the current values.
 
 - **$AP/SSID** This is the SSID name for the access point. The default is "FluidNC"
-- **$AP/Password** The password will not be show when you request the current value. The default password is 123456768
+- **$AP/Password** The password will not be show when you request the current value. The default password is 12345678
 - **$AP/IP**
 - **$AP/Channel**
 

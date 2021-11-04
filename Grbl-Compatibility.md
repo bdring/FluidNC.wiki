@@ -20,7 +20,7 @@ Anything you would do during a normal job is compatible with Grbl
 
 FluidNC has many more features and options than Grbl. Grbl uses numeric $ settings. It was not practical to try to emulate or expand that system. For example: Grbl has one homing pull off value, where FluidNC has one for every motor. This adds a lot of flexibility, but breaks the setup compatibility. 
 
-We are planning on creating our own wizards. Our settings are text based and self describing. The WebUI has feature for setting many of them.
+We are planning on creating our own wizards. Our settings are text based and self describing. The WebUI has features for setting many of them.
 
 Do not try to use Grbl setup wizards
 

@@ -20,6 +20,7 @@
   - [USB/Serial Port](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage#troubleshooting)
   - [Kinematics](https://github.com/bdring/FluidNC/wiki/Kinematics)
 - Features
+  - [Grbl Compatibility](https://github.com/bdring/FluidNC/wiki/Grbl-Compatibility)
   - [$ Commands](https://github.com/bdring/FluidNC/wiki/FluidNC-Commands-and-Settings)
   - [Local Flash File System](https://github.com/bdring/FluidNC/wiki/Local-File-System)
   - [Speed Maps](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping)

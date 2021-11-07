@@ -1,10 +1,10 @@
 ### Sending data
 
-FluidNC processes serial data a character at a time. With some special characters like ? and CTRL+X it will act extremely fast. We call those immediate characters. With other characters, it stores them in a buffer until it sees a line end character. The line ending can be a carriage return (CR) or a line feed (LF). When it sees the line end character it processes the whole line. This can be gcode, commands or settings. 
+FluidNC processes serial data a character at a time. With some special characters like ? and CTRL+X it will act extremely fast. We call those immediate characters. With other characters, it stores them in a buffer until it sees a line end character. The line ending can be a carriage return (CR) or a line feed (LF). When it sees the line end character it processes the whole line. This is used for things like gcode, commands or settings. 
 
 ### Immediate characters.
 
-Immediate characters get processed as soon as they are seen even if they are in the middle of a command. Example: if you try to set the AP SSID to "Hello?world", you will have trouble. It will strip out the ?, which is the status command, send the status and then set the value to "Helloworld". See below. As soon as FluidNC saw the ?, it returned the status.
+Immediate characters get processed as soon as they are seen even if they are in the middle of a command. Example: if you try to set the AP SSID to "Hello?world", you will have trouble. It will strip out the ? (status command), send the status and then set the value to "Helloworld". See below. As soon as FluidNC saw the ?, it returned the status.
 
 ```
 $AP/SSID=Hello<Idle|WPos:-26.000,-51.000,0.000|FS:0.000,0>
@@ -14,7 +14,7 @@ $AP/SSID
 $AP/SSID=Helloworld
 ```
 
-There are only three immediate characters that are standard printable characters. This limits the problem listed above. These are ones you cannot send from the serial port for any other purpose. If you must use them in a WiFi password, etc, you should do that via the WebUI. That handles sending strings a little differently.
+There are only three immediate characters that are standard printable characters. This limits the the number of characters that cause the problem listed above. These are ones you cannot send from the serial port for any other purpose. If you must use them in a WiFi password, etc, you should do that via the WebUI. That handles sending strings a little differently.
 
 - ? - Status
 - ! - Feed hold
@@ -32,7 +32,7 @@ These are sent a line at a time with a line end. FluidNC will process them when 
 
 ### Serial Terminal Types
 
-There are many types of serial terminal. some are stand alone programs and some are built into programs, like programming IDEs and gcode senders. Most stand alone serial terminals send characters as soon as you type it. The ones built in to other programs often have you type the characters into a text box, then click the send button. It sends the whole line and adds a line ending. 
+There are many types of serial terminal. some are stand alone programs and some are built into programs, like programming IDEs and gcode senders. Most stand alone serial terminals send characters as soon as you type them. The ones built in to other programs often have you type the characters into a text box, then click the send button. The enter key also usually sends that line. It sends the whole line and adds a line ending. 
 
 ### Whole Line Sending Terminals
 
@@ -41,7 +41,7 @@ On some terminals like this the line ending is configurable. We recommend using 
 
 ### Character at a Time Terminals
 
-These terminal send each character at a time and can also send compound keys like CTRL-X. You usually need to tell them what to send with the enter keys. This should be CR.
+These terminal send each character at a time and can also send compound keys like CTRL-X. The line ending that is send with the enter key is usually configurable. This should be CR.
 
 **Local Echo** FluidNC does not normally echo characters characters back to the sender. You need to set the local echo on your terminal. This is the way Grbl and Grbl_ESP32 work. We wanted compatibility with those, so that is the default way it works. See the advanced mode below for an alternate method. 
 
@@ -74,3 +74,7 @@ Tab               - Completes words for commands and settings
 
 Words are delimited by space, /, =, or comma
 ```
+
+### FAQ
+
+**Why is there a double echo** If you see 2 of the same character each time you press a key, it means you you probably have a local echo on in your terminal and FluidNC is in the advanced editing mode. Turn your local echo off. In Fluidterm and miniterm (vscode) send Ctrl+T and Ctrl+E to toggle the echo mode) 

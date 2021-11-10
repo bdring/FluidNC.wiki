@@ -1,8 +1,4 @@
-
-
-# FluidNC (CNC Controller) For ESP32
-
-<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/20200711_120633.png" width="600">
+<img src="https://github.com/bdring/FluidNC/wiki/images/logos/FluidNC.svg" width="600">
 
 ## Introduction
 

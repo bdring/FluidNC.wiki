@@ -66,7 +66,7 @@ See this page for [important information step pulse timing](https://github.com/b
 - **disable_pin**: This is used if your controller uses individual disable pins for each driver. Most basic controllers use a common disable pin for all drivers and that is set elsewherew in the config file.
 - **ms1_pin**: This is used to set a voltage to the MS1 pin of the stepstick driver socket. You should specify the active state. This is the state that the pin will be set to. This is typically used to set the microstepping level. Most basic controllers do not route this pin to the controller and use a jumper instead. Example **ms3: i2so.3:high**
 - **ms2_pin**: see above
-- **ms3_pin**: see above
+- **ms3_pin**: see above. Note: the 6 Pack controller does use this pin.
 - **reset_pin**: A pin on many stepstick controllers. This can be used to set an initial state. 
 
 example
@@ -126,7 +126,9 @@ SPI controlled drivers use [SPI](https://en.wikipedia.org/wiki/Serial_Peripheral
 
 For independent mode each driver needs its own **cs:** pin. They do not use an **index:**, so each index should be set to -1.
 
-In daisy chain mode they all use the same **cs:** pin, but each requires it's own **index:**. The index is a number from 1 to how many drivers you have. The index indicates the position of the driver on the SPI daisy chain. You must set the index based on the PCB design and axis letter order. 
+In daisy chain mode they all use the same **cs:** pin, but each requires it's own **index:**. The index is a number from 1 to how many drivers you have. The index indicates the position of the driver on the SPI daisy chain. You must set the index based on the PCB design and axis letter order.
+
+In a daisy chain arrangement, MOSI loops through all the motors, and then returns to the controller as MISO. To write to the second driver, you write to the first with the data for the second driver, then write dummy data to the first to push the first data to the second. Reading data has the same issue when you have to push the data through the drivers at the end of the chain. There the FluidNC needs to know about all drivers, even ones you are not using. You must define something for all drivers.
 
 ## tmc_2130
 

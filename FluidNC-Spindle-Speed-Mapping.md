@@ -33,7 +33,7 @@ In this example, the spindle speed or power is 0% until S=1000, then ramps up li
 
 You can specify that any non-zero S value turns on the spindle with
 
-**speed_map: 0=0% 0=100%**
+**speed_map: 0=0% 1=100%**
 
 The transition from off (0%) to full-on (100%) happens just after 0.  The graph of this is trivial and not shown; it is just a vertical line from 0 to 100% at S=0.
 

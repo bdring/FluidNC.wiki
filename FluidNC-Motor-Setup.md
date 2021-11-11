@@ -272,7 +272,9 @@ Here is a chart for the current. Most modules use a 0.075Ohm resistor, so for th
 
 ## tmc_2209:
 
-Only put **uart:** under the first motor.
+TMC2209 drivers need a step_pin and a direction_pin. They can either use an disable_pin: or enable via UART with a `use_enable: true` in the config file. 
+
+You must define pins for the uart, but under the first motor.
 
 ```yaml
   x:

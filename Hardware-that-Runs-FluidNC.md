@@ -28,111 +28,104 @@ If you would like to add to this list, please let me know via an issue.
 
 ***
 
-### Controller
-
-- **Open Source:** [Yes](TBD)
-- **Project Supporter:** Yes
-- **For Sale:** Not currently
-- **Description:** Coming soon
-
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/mpcnc_fan.png" width="500">
 
 ***
 
-### Controller
+### 4 Axis SPI Daisy Chain Controller
 
-- **Open Source:** [Yes](TBD)
+- **Open Source:** [Yes](https://github.com/bdring/4_Axis_SPI_CNC)
 - **Project Supporter:** Yes
 - **For Sale:** Not currently
-- **Description:** Coming soon
+- **Description:** 4 Axis controller for Trinamic SPI drivers
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/4x_SPI_Controller.png" width="500">
 
 ***
 
-### Controller
+### TMC2209 Pen/Laser Controller 
 
-- **Open Source:** [Yes](TBD)
+- **Open Source:** [Yes](https://github.com/bdring/TMC2209_Pen_Laser)
 - **Project Supporter:** Yes
 - **For Sale:** Not currently
-- **Description:** Coming soon
+- **Description:** Designed for low cost pen machines and lasers.
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/TMC2209_Laser.png" width="500">
 
 ***
 
-### Controller
+### TMC2130 Pen/Laser Controller
 
-- **Open Source:** [Yes](TBD)
+- **Open Source:** [Yes](https://github.com/bdring/Grbl_ESP32_TMC2130_Plotter_Controller)
 - **Project Supporter:** Yes
 - **For Sale:** Not currently
-- **Description:** Coming soon
+- **Description:** Designed for low cost pen machines and lasers.
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/20200321_144747.png" width="500">
 
 ***
 
-### Controller
+### Fysetc E4
 
-- **Open Source:** [Yes](TBD)
-- **Project Supporter:** Yes
-- **For Sale:** Not currently
-- **Description:** Coming soon
+- **Open Source:**No
+- **Project Supporter:** No
+- **For Sale:** AliExpress
+- **Description:** 4 Axis TMC2209
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/fysetc_e4.png" width="500">
 
 ***
 
-### Controller
+### Makerbase MKS DLC32
 
-- **Open Source:** [Yes](TBD)
-- **Project Supporter:** Yes
-- **For Sale:** Not currently
-- **Description:** Coming soon
+- **Open Source:** Unknown
+- **Project Supporter:** No
+- **For Sale:** Ali Express
+- **Description:**
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/makerbase_mks_dlc32.png" width="500">
 
 ***
 
-### Controller
+### xPro V5
 
-- **Open Source:** [Yes](TBD)
-- **Project Supporter:** Yes
-- **For Sale:** Not currently
-- **Description:** Coming soon
+- **Open Source:** No
+- **Project Supporter:** No
+- **For Sale:** Yes
+- **Description:** 4 Axis TMC5160 controller
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/xPro_v5.png" width="500">
 
 ***
 
-### Controller
+### Gecko Blaster
 
-- **Open Source:** [Yes](TBD)
+- **Open Source:** [Yes](https://github.com/MitchBradley/GeckoBlaster)
 - **Project Supporter:** Yes
-- **For Sale:** Not currently
-- **Description:** Coming soon
+- **For Sale:** No
+- **Description:** Easiest way to use a Gecko G540 controller
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/parallel_port2.png" width="500">
 
 ***
 
-### Controller
+### Parallel Port Adapter
 
-- **Open Source:** [Yes](TBD)
-- **Project Supporter:** Yes
-- **For Sale:** Not currently
-- **Description:** Coming soon
+- **Open Source:** TBD
+- **Project Supporter:** No
+- **For Sale:** Unknown
+- **Description:** Allows the use of CNC hardware that has a parallel port input, like the Gecko G540
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/parallel_port1_clipped_rev_2.png" width="500">
 
 ***
 
-### Controller
+### Nighthawk CNC
 
-- **Open Source:** [Yes](TBD)
-- **Project Supporter:** Yes
-- **For Sale:** Not currently
-- **Description:** Coming soon
+- **Open Source:** No
+- **Project Supporter:** No
+- **For Sale:** Yes
+- **Description:**:
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/nighthawk.png" width="500">
 
@@ -140,10 +133,10 @@ If you would like to add to this list, please let me know via an issue.
 
 ### Controller
 
-- **Open Source:** [Yes](TBD)
-- **Project Supporter:** Yes
-- **For Sale:** Not currently
-- **Description:** Coming soon
+- **Open Source:** Unknown
+- **Project Supporter:** No
+- **For Sale:** UnKnown
+- **Description:**:
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/ESP32BoardJens.png" width="500">
 

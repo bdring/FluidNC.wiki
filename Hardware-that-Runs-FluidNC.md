@@ -2,7 +2,7 @@
 
 Here is some hardware that runs FluidNC. Some is open source and some is available for purchase.
 
-If you would like to add to this list, please let me know via an issue.
+If you would like to add to this list, please let me know via an [issue](https://github.com/bdring/FluidNC/issues).
  
 ***
 ### 6 Pack Universal Controller

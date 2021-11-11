@@ -1,10 +1,9 @@
 ### Overview
 
-This is a list of all known hardware that supports FluidNC.
+Here is some hardware that runs FluidNC. Some is open source and some is available for purchase.
 
-### Additions
-
-If you would like to add to this list, please let me know via an issue. 
+If you would like to add to this list, please let me know via an issue.
+ 
 ***
 ### 6 Pack Universal Controller
 

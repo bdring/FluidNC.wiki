@@ -209,8 +209,8 @@ daisy chain example
       cycle: 2
       positive_direction: false
       mpos_mm: 150.000
-      feed_rate_mm_per_min: 100.000
-      seek_rate_mm_per_min: 200.000
+      feed_mm_per_min: 100.000
+      seek_mm_per_min: 200.000
       debounce_ms: 500
       seek_scaler: 1.100
       feed_scaler: 1.100
@@ -287,8 +287,8 @@ You must define pins for the uart, but under the first motor.
       cycle: 1
       positive_direction: false
       mpos_mm: 150.000
-      feed_rate_mm_per_min: 100.000
-      seek_rate_mm_per_min: 200.000
+      feed_mm_per_min: 100.000
+      seek_mm_per_min: 200.000
       debounce_ms: 500
       seek_scaler: 1.100
       feed_scaler: 1.100

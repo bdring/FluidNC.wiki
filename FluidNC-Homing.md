@@ -39,7 +39,7 @@ homing:
 The affects the specific motor doing the homing. It allows you to define different values for a 2 motor axes.
 
 - **limit_neg_pin** This is the pin used for the limit switch in the negative direction of travel 
-- **limit_pos_pin** This is the pin used for the limit switch in the negative direction of travel 
+- **limit_pos_pin** This is the pin used for the limit switch in the positive direction of travel 
 - **limit_all_pin** Use this if you are using one switch input for more than one switch. The drawback to using switches at both ends on one input, is if a switch is activated before homing. It does not know which one, so it cannot pull off. You must do it manually.
 - **hard_limits** This is used to apply hard limits to to all the switches on this motor. Hard limits force an alarm mode, with all motion stopped when a limit switch is touched. It is a rapid uncontrolled stop that will lose position. You should rehome the machine after a hard limit alarm.
 - **pulloff_mm:** This sets how far the motor will back off of the switch after touching. If you have a 2 motor axis and your switches are not accurately alighned, you can give each axis a slightly different value.

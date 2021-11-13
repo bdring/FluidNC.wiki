@@ -26,6 +26,7 @@
   - [OLED Display](OLED-Display)
   - [Local Flash File System](https://github.com/bdring/FluidNC/wiki/Local-File-System)
   - [Speed Maps](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping)
+  - [StallGuard tuning](https://github.com/bdring/FluidNC/wiki/StallGuard-Tuning)
   - [Xmodem](https://github.com/bdring/FluidNC/wiki/XModem-file-upload)
   - [Roadmap](https://github.com/bdring/FluidNC/wiki/Roadmap----What-isn't-done)
 - Support

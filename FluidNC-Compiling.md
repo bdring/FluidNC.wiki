@@ -1,4 +1,4 @@
-# [FluidNC](https://github.com/bdring/Grbl_Esp32/wiki/FluidNC---About) Compiling
+# FluidNC Compiling
 
 ## Using pre-compiled files.
 
@@ -17,7 +17,11 @@ The intent of this project is to remove the need to compile for most users. The 
    - install.bat for Windows computers.
    - install-linux.sh for Linux
    - install-macos.sh for Mac OS
+
+**Troublshooting**
+
  - If you get a message like `Connecting .....___.....____.....` and eventually times out, you may need to click the boot button on the ESP32. If that fails try it with the ESP32 out of the socket.
+ - Some people have solved issues by lowering the upload speed. Try editing the file install-win.bat (or the one for your OS) and changing 921600 to 115200, then running install-win.bat.
 
 ## Over the air (OTA) Updates
 

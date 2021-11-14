@@ -24,6 +24,7 @@
   - [USB/Serial Port](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage#troubleshooting)
   - [Wifi and Bluetooth](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
   - [OLED Display](OLED-Display)
+  - [E-Stop Button](https://github.com/bdring/FluidNC/wiki/E-Stop-Button)
   - [Local Flash File System](https://github.com/bdring/FluidNC/wiki/Local-File-System)
   - [Speed Maps](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping)
   - [StallGuard tuning](https://github.com/bdring/FluidNC/wiki/StallGuard-Tuning)

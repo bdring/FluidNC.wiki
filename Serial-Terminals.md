@@ -51,7 +51,7 @@ These terminal send each character at a time and can also send compound keys lik
 
 A good serial terminal looks like a shell terminal of an operating system. Shell terminals have some nice features we tried to emulate with FluidNC. Things like arrow up/down to scroll through the history of commands you have sent is a basic example. This requires FluidNC to echo the characters. You will want to turn the local echo off, if you use this mode. The advanced mode is not enabled by default. This is to preserve Grbl compatibility. You can trigger the mode by sending one of the special editing keys.
 
-Below are the special keys for the advanced editing mode. Send one of the keys to enter the mode.
+Below are the special keys for the advanced editing mode. Send one of the keys to enter the mode. The backspace key is probably the best key to start this mode. If you reboot, you must restart the mode.
 
 ```
 ## Line Editing Keys (the caret ^ symbol means hold the control key)

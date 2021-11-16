@@ -22,6 +22,7 @@
   - [Grbl Compatibility](https://github.com/bdring/FluidNC/wiki/Grbl-Compatibility)
   - [$ Commands](https://github.com/bdring/FluidNC/wiki/FluidNC-Commands-and-Settings)
   - [USB/Serial Port](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage#troubleshooting)
+    - [Serial Teminals](https://github.com/bdring/FluidNC/wiki/Serial-Terminals)
   - [Wifi and Bluetooth](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
   - [OLED Display](OLED-Display)
   - [E-Stop Button](https://github.com/bdring/FluidNC/wiki/E-Stop-Button)

@@ -97,6 +97,34 @@ Grbl 3.2 [FluidNC v3.2.4 (wifi) '$' for help]
 
 You should look over the messages before requesting help. If you see errors (ERR) like `[MSG:ERR: Ignored key durection]`, you might notice that you spelled direction wrong in your config file. Also look for warnings (WARN). 
 
+### Released Versions
+
+This message shows the version. A typical released version will look like this.
+
+```
+Grbl 3.2 [FluidNC v3.2.4 (wifi) '$' for help]
+```
+
+- **Grbl 3.2** This is used because many Grbl gcode senders use that to recognize a Grbl compatible firmware. 
+- **FluidNC v3.2.4** This is version. you can compare it to the current version [here](https://github.com/bdring/FluidNC/releases).
+- **(wifi)** What radio mode this was compiled for.
+
+### Unreleased Git Version
+
+If you are using firmware that was not compiled though our release system the message will look like this.
+
+```
+Grbl 3.2 [FluidNC v3.2.1 (Devt-865526c-dirty) (wifi) '$' for help]
+```
+ - **(Devt-865526c-dirty)** Devt refers to the git branch, 865526c refers to the commit id. dirty means this code has been altered
+
+If you are asking for support, please let us know what changes you have made.
+
+### Version not using Git.
+
+This is not recommended and we do not support it. The version info will not tell us anything.
+
+
 ### Showing the config file.
 
 You can display the config file as saved on the ESP32 with **$Localfs/Show=\<filename>** like **$Localfs/Show=config.yaml**

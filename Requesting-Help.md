@@ -42,7 +42,7 @@ load:0x40080400,len:5856
 entry 0x400806a8
 ```  
 
-### Boot Messages
+### FluidNC Boot Messages
 
 When FluidNC boots, it sends out a bunch of messages that describe the firmware version and configuration. This is very helpful for someone trying to help you with your problem. The boot messages are sent to the the [USB/Serial](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage) port when FluidNC starts up. You cannot use the WebUI or other interfaces, because the boot process will be complete before you would be able to connect. Having a serial monitor ready when seeking support will save a lot of time. 
 

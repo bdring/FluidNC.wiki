@@ -4,6 +4,8 @@
 
 The setup of the limit switches in FluidNC is very flexible. This allows it  to be both feature rich and allows for very low input pin count. It supports basic axes as well as ganged axes with squaring. Some key are under the **homing:** group for the axis and some are under the **motor<0 or 1>**: group.
 
+An IO pin can only be used once. You can use parallel or series wiring for multiple switches, but you can never assign the input to more than one item in your config file.
+
 **Note:** For a deeper explanation of machine space setup, [see this page](https://github.com/bdring/FluidNC/wiki/Machine-Space-and-Homing).
 
 ### Homing group keys

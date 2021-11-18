@@ -159,7 +159,7 @@ Laser is considered a spindle because gcode does not have laser specific codes. 
 
 ```yaml
 Laser:
-  pwm_freq: 5000
+  pwm_hz: 5000
   output_pin: gpio.4
   enable_pin: NO_PIN
   disable_with_s0: false

@@ -25,9 +25,6 @@ If you would like to add to this list, please let me know via an [issue](https:/
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/4x_2209.png" width="500">
 
-***
-
-<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/mpcnc_fan.png" width="500">
 
 ***
 

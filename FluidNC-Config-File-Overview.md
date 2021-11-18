@@ -19,6 +19,7 @@ Our format is subset of [YAML](https://en.wikipedia.org/wiki/YAML). To keep the 
 - Do not have any trailing whitespace after key values like blanks.
 - The last line must have a line end, so have at least one blank line at the end of the file.
 - The indentation is critical. All sub items in a section must have the exact same indent level.
+- The length of the filename including ".yaml" shall not exceed 30 characters.
 
 **Tip:** If you use an editor that highlights yaml syntax, it will highlight the config file keys and values. Some even allow you to collapse sections. All when posting in Github issues, Discord posts, wiki pages and anywhere Markdown is used, you can add **yaml** after the initial 3 backticks in code blocks to highlight the code.   
 

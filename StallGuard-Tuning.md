@@ -8,7 +8,9 @@ Each machine needs to be tuned for motor size/current, speeds, mass, etc. It is 
 
 The method does not work at very low and very high speeds. You must test your system to determine a good speed to for stall detection to avoid missed stalls or false indications.
 
-**Is StallGuard right for you?** At best it is accurate to about 1-2 full steps. Most basic switches will be more accurate. The accuracy may be fine for X and Y on a 3D printer or pen plotter, but probably not for a router or laser engraver. 
+## Is StallGuard right for you?
+
+At best it is accurate to about 1-2 full steps. Most basic switches will be more accurate. The accuracy may be fine for X and Y on a 3D printer or pen plotter, but probably not for a router or laser engraver. 
 
 - Due to it not working well at low and and high speeds, it is not recommended for use with hard limits (full time limit detection). 
 - It has not been tested with dual motor axes. 

@@ -162,7 +162,6 @@ Laser:
   pwm_freq: 5000
   output_pin: gpio.4
   enable_pin: NO_PIN
-  direction_pin: NO_PIN
   disable_with_s0: false
   s0_with_disable: true
   tool_num: 100

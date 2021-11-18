@@ -4,9 +4,16 @@ Trinamic drivers have 2 basic modes. **SteathChop** is the super quiet mode and 
 
 It does this by measuring the ratio of energy sent to the motor and energy returned. As the load on a motor increases, less energy is returned. When the returned energy falls to a certain point, the driver will indicate a stall. Since there are many sources of power loss, like wiring and motor design, the driver allows you to set the level where the stall is indicated.
 
+Each machine needs to be tuned for motor size/current, speeds, mass, etc. It is a slow and time consuming process. The firmware can only help a little because this is purely a driver features.
+
 The method does not work at very low and very high speeds. You must test your system to determine a good speed to for stall detection to avoid missed stalls or false indications.
 
-**Is StallGuard right for you?** At best it is accurate to about 1-2 full steps. Most basic switches will be more accurate. The accuracy may be fine for X and Y on a 3D printer or pen plotter, but probably not for a router or laser engraver. Due to it not working well at low and and high speeds, it is not recommended for use with hard limits (full time limit detection). It has not been tested with dual motor axes.
+**Is StallGuard right for you?** At best it is accurate to about 1-2 full steps. Most basic switches will be more accurate. The accuracy may be fine for X and Y on a 3D printer or pen plotter, but probably not for a router or laser engraver. 
+
+- Due to it not working well at low and and high speeds, it is not recommended for use with hard limits (full time limit detection). 
+- It has not been tested with dual motor axes. 
+- It will not work with CoreXY, because 2 motors are used for each axis move.
+- It is not recommended for machine like routers that can have high loads on the axes.
 
 ## Config File Setup
 

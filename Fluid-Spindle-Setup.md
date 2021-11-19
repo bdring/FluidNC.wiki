@@ -164,7 +164,7 @@ Laser:
   enable_pin: NO_PIN
   disable_with_s0: false
   s0_with_disable: true
-  tool_num: 100
+  tool_num: 0
   speed_map: 0=0.000% 255=100.000%
 ```
 

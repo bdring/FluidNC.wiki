@@ -45,6 +45,10 @@ stepping:
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/external_driver.png" width="300">
 
+- **step_pin**: Note: externla some drivers require an inverted step pulse. You can invert the pulse by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **direction_pin**: This is used to control the direction. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **disable_pin**: This is used if your controller uses individual disable pins for each driver. Most basic controllers use a common disable pin for all drivers and that is set elsewherew in the config file.
+
 Use this one for external drivers or when only step direction and enable are needed.
 
 example
@@ -61,8 +65,8 @@ See this page for [important information step pulse timing](https://github.com/b
 
 ## stepstick:
 
-- **step_pin** 
-- **direction_pin**
+- **step_pin**: Note: externla some drivers require an inverted step pulse. You can invert the pulse by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **direction_pin**: This is used to control the direction. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
 - **disable_pin**: This is used if your controller uses individual disable pins for each driver. Most basic controllers use a common disable pin for all drivers and that is set elsewherew in the config file.
 - **ms1_pin**: This is used to set a voltage to the MS1 pin of the stepstick driver socket. You should specify the active state. This is the state that the pin will be set to. This is typically used to set the microstepping level. Most basic controllers do not route this pin to the controller and use a jumper instead. Example **ms3: i2so.3:high**
 - **ms2_pin**: see above

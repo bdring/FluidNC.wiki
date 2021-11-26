@@ -8,7 +8,6 @@
 
 - [Cloud instance of the firmware using qemu](https://github.com/bdring/FluidNC/wiki/Roadmap----What-isn%27t-done/_edit#cloud-instance-of-fluidnc)
 - Backlash compensation
-- Add alternative ways to upload a config file (xmodem serial, sd transfer, etc)
 - THC Spindle - Plasma cutter torch height control
 - Solenoid motor for pen lift, etc - See **SolenoidMotor** branch
 

@@ -45,9 +45,9 @@ stepping:
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/external_driver.png" width="300">
 
-- **step_pin**: Note: externla some drivers require an inverted step pulse. You can invert the pulse by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **step_pin**: Note: external some drivers require an inverted step pulse. You can invert the pulse by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
 - **direction_pin**: This is used to control the direction. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
-- **disable_pin**: This is used if your controller uses individual disable pins for each driver. Most basic controllers use a common disable pin for all drivers and that is set elsewherew in the config file.
+- **disable_pin**: This is used if your controller uses individual disable pins for each driver. Most basic controllers use a common disable pin for all drivers and that is set elsewhere in the config file. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
 
 Use this one for external drivers or when only step direction and enable are needed.
 

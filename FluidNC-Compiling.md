@@ -18,16 +18,20 @@ The intent of this project is to remove the need to compile for most users. The 
    - install-linux.sh for Linux
    - install-macos.sh for Mac OS
 
-**Troublshooting**
+**Troubleshooting**
 
  - If you get a message like `Connecting .....___.....____.....` and eventually times out, you may need to click the boot button on the ESP32. If that fails try it with the ESP32 out of the socket.
  - Some people have solved issues by lowering the upload speed. Try editing the file install-win.bat (or the one for your OS) and changing 921600 to 115200, then running install-win.bat.
 
 ## Over the air (OTA) Updates
 
-If you have Wifi and the WebUI running, you can update via the FluidNC tab. Click the yellow cloud icon to upload your compiled binary (.bin) file. The compiled binaries are in the **bt** or **wifi** folders of downloaded releases.
+If you use the method above to upgrade, it will overwrite your config file. Be sure you have a copy of that file on your PC before upgrading.
+
+If you have Wifi and the WebUI running, you can update via the FluidNC tab. This will not overwrite your config file. Click the yellow cloud icon to upload your compiled binary (.bin) file. The compiled binaries are in the **bt** or **wifi** folders of downloaded releases.
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/ota_icon.png" width="400">
+
+If the upgrade affects the WebUI, you will need to upload **index.html.gz** from the [FluidNC/data](https://github.com/bdring/FluidNC/tree/main/FluidNC/data) folder of the repo by clicking on the green folder icon in the image above. 
 
 ## Use VS Code & PlatformIO to Compile
 

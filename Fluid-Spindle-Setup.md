@@ -11,13 +11,14 @@ List of spindles on this page
  - [H2A RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#h2a-RS485)
  - [Huanyang RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#huanyang-RS485)
  - [YL620 RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#yl620-RS485)
+ - [H100 RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#yH100-RS485)
  - [Laser](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#laser)
  - [Relay](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#relay)
  - [PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwm)
 
 ### 0-10V
 
-<img src="images/10V_spin_example.png" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/10V_spin_example.png" width="300">
 
 0-10V control is designed for VFD type spindles that have a 0-10V control input. The signal out of FluidNC is PWM at the pin voltage (typically 3.3v). You must use an adapter to scale it to the voltage you need (typically 10V). The reason for this special case of PWM control is that the VFDs typically have a separate signal input for forward and reverse directions. 
 
@@ -39,7 +40,7 @@ List of spindles on this page
 
 ### BESC
 
-<img src="images/besc_example.jpg" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/besc_example.jpg" width="300">
 
 The BESC spindle is designed for use with RC hobby type Brushless Electronic Speed Controllers. These use the same type of PWM signal as an RC servo. These typically only use one I/O pin, but other standard spindle pins can be used. The PWM signal ranges from a min value to a max value, so it is generally outputting at all times.
 
@@ -89,7 +90,7 @@ Coming soon, The documentation team does not have one of these yet :-)
 
 ### Huanyang (RS485)
 
-<img src="images/huanyang_std.png" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/huanyang_std.png" width="300">
 
 This is the standard Huanyang VFD (all power levels). Part numbers start with Hy, like HY02D223B-T. The control is via RS485.
 
@@ -149,9 +150,30 @@ Huanyang:
 
 Coming soon, The documentation team does not have one of these yet :-)
 
+### H100 (RS485)
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/h100_VFD.png" width="300">
+
+This is the standard H100 VFD (all power levels). Part numbers typically look like H100-xxx.
+
+The VFD registers need to be setup prior to use. FluidNC will not change any of the registers. Read your VDF documentation on how to do that.
+
+The most relevant sections are:
+
+F011 (min frequency)
+F005 (max frequency)
+The min and max speeds set in the VFD will be displayed in the startup messages. They might be spread out through the messages, because they are coming from a separate task.
+
+[MSG:INFO: VFD: Max speed:24000rpm]
+[MSG:INFO: VFD: Min speed:6000rpm]
+
+A minimum speed is typical with VFD spindles because they lack power and can overheat at lower speeds. For speed_map, feedback and the RS485 adapter settings, see the Huanyang section for more details.
+
+If you don't specify the speed_map, the firmware will automatically put in the default values based on the frequencies that are set in the VFD. Only specify a speed_map if you use a gearbox or other contraption.
+
 ### Laser
 
-<img src="images/laser.png" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/laser.png" width="300">
 
 Laser is considered a spindle because gcode does not have laser specific codes. It uses the RPM value as a power level. Lasers also have special requirements. They must turn off when the machine is idle or doing a rapid move.
 
@@ -174,7 +196,7 @@ This is automatically created if you did not specify a spindle in your config fi
 
 ### Relay
 
-<img src="images/iot_relay.png" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/iot_relay.png" width="300">
 
 This is like a PWM signal except that the pin will be full on for any speed above 0 that you select. PWM signals can quickly destroy a relay.
 
@@ -195,7 +217,7 @@ relay:
 
 The M4 (spindle reverse on) command will only be accepted if a direction pin is assigned to an I/O pin. 
 
-<img src="images/pwm_spindle.png" width="300">
+<img src="https://github.com/bdring/FluidNC/wiki/images/pwm_spindle.png" width="300">
 
 ```yaml
 PWM:

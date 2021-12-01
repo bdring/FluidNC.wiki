@@ -30,12 +30,12 @@
   - [Speed Maps](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping)
   - [StallGuard tuning](https://github.com/bdring/FluidNC/wiki/StallGuard-Tuning)
   - [Xmodem](https://github.com/bdring/FluidNC/wiki/XModem-file-upload)
-  - [Roadmap](https://github.com/bdring/FluidNC/wiki/Roadmap----What-isn't-done)
 - Support
   - [Discord Server](https://discord.gg/7uKg7RXwha)
   - [Requesting Help](https://github.com/bdring/FluidNC/wiki/Requesting-Help)
   - [FAQ](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ)
 - Development
+  - [Roadmap and Worklog](https://github.com/bdring/FluidNC/projects/1)
   - [Pull Request guidelines](https://github.com/bdring/FluidNC/wiki/Pull-Request-Guidelines)
   - [Style Guide](https://github.com/bdring/FluidNC/blob/main/CodingStyle.md)
   - [Help with Wiki](https://github.com/bdring/FluidNC/wiki/FluidNC-Wiki-Contribution)

@@ -84,10 +84,6 @@ DAC:
   speed_map: 0=0.000% 255=100.000%
 ```
 
-### H2A (RS485)
-
-Coming soon, The documentation team does not have one of these yet :-)
-
 ### Huanyang (RS485)
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/huanyang_std.png" width="300">
@@ -170,6 +166,12 @@ The min and max speeds set in the VFD will be displayed in the startup messages.
 A minimum speed is typical with VFD spindles because they lack power and can overheat at lower speeds. For speed_map, feedback and the RS485 adapter settings, see the Huanyang section for more details.
 
 If you don't specify the speed_map, the firmware will automatically put in the default values based on the frequencies that are set in the VFD. Only specify a speed_map if you use a gearbox or other contraption.
+
+### H2A (RS485)
+
+Coming soon, The documentation team does not have one of these yet :-)
+
+I think this is for the new and extremely rare Huanyang P2 series inverter. If you have an image or manual link, please let me know. 
 
 ### Laser
 

@@ -12,9 +12,13 @@ There are a few different FLASH memory sizes. This memory must be partitioned in
  - **OTA Upload space** This is a section where an OTA (Over The Air) upload goes. This is used to upload a new version of the program via WiFi
  - **SPIFFS** This is SPI Flash File System space that is used dynamically. We use it to store the WebUI, config files, macros, and the $ menu settings.
 
-Currently the partition is setup for 8Meg FLASH sizes. You can use larger FLASH size ESP32s, but the extra space is not used when you use our compiled firmware. If you compile yourself, you can make a partition that uses all the FLASH.
+Currently the partition is setup for 4Meg FLASH sizes. You can use larger FLASH size ESP32s, but the extra space is not used when you use our compiled firmware. If you compile yourself, you can make a partition that uses all the FLASH.
 
 There is a recommended 16Meg partition here....(coming soon)
+
+### CPU Speed
+
+FluidNC is designed for the Dual Core 240MHz chips. Some older chips may be 160 MHz. These will not work.
 
 ### Dev Kits
 

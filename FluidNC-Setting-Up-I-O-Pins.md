@@ -9,6 +9,17 @@ There are currently two types of pins that can be used, **gpio** and **i2so**. Y
 -  **gpio** These are native ESP32 pins. There are quite flexible and can be used for most features.
 - **i2so** These are on external I2S chips. They are output only and cannot be used for advanced things like PWM. They are only available on controller hardware that implements them, like the 6 Pack.
 
+### i2So section
+
+If you use i2so output pins you must have an i2s0 section in your config file. These pins list the control pins for the i2s0 chips.
+
+```yaml
+i2so:
+  bck_pin: gpio.22
+  data_pin: gpio.21
+  ws_pin: gpio.17
+```
+
 ### Input Pin Attributes
 
 - **Active state** Each input feature has an active state. For example, the active state of a switch would be when the switch is pushed. Depending on your switch type and wiring the switch may be connecting a low voltage (ground) or a logic high voltage to the CPU when the switch is pushed. You specify this in your configuration with the **high** or **low** attribute. Examples: **gpio:14:high** or **gpio.14:low** It will use the default of **high** if it is not specified. If your switch is reporting backwards from what you want, flip the :high to :low or the other way around. 

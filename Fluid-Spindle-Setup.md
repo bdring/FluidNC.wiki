@@ -140,11 +140,57 @@ Huanyang:
   speed_map: 0=0% 0=25% 6000=25% 24000=100%
 ```
 
-**Important notes** The VFD provides feedback to FluidNC. We use this to make sure the spindle is running at the right speed. If it is not running at the speed requested, it will shut down with an alarm after a few seconds. This could be due to many reasons. One reason is that the Haunyang VFD has a max and min frequency setting. If you request a speed lower than the min it will run at the minimum. The same condition applies to the maximum. Therefore, if you request a speed above 0, but outside the range. The reported speed will not match your requested speed and will shut down. You will get a warning message at the serial console why this is happening. This issue can be fixed by using the correct type of [speed_map](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping).
+**Important notes** The VFD provides feedback to FluidNC. We use this to make sure the spindle is running at the right speed. If it is not running at the speed requested, it will shut down with an alarm after a few seconds. This could be due to many reasons. One reason is that the VFD has a max and min frequency setting. If you request a speed lower than the min it will run at the minimum. The same condition applies to the maximum. Therefore, if you request a speed above 0, but outside the range. The reported speed will not match your requested speed and will shut down. You will get a warning message at the serial console why this is happening. This issue can be fixed by using the correct type of [speed_map](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping).
 
 ### YL620 (RS485)
 
-Coming soon, The documentation team does not have one of these yet :-)
+YL620 is a Chinese VFD made by Yalang.
+
+<img src="https://bulkman3d.com/wp-content/uploads/2021/11/1-1_proc-1.webp" width="300">
+
+They can be controlled by 0-10V analog or by RS485 (Modbus).  The following notes are for RS485 use.
+
+The VFD registers need to be setup prior to use.  FluidNC will not change any of the registers.  Read your VDF documentation on how to do that. Here are some typical values that work for most spindles.
+
+The Hz values given below indicate the frequency that is sent to the motor.  A typical
+2-pole motor will rotate once per Hz, so to get RPMs you multiply Hz (cycles/sec) times
+60 (sec/min). So a 2-pole motor at 400Hz runs at 400 * 60 = 24,000 RPM nominally. In
+practice it will run slightly slower due a real-world factor called "slip".  A 24,000
+nominal motor might actually run at 23,500 with no load and 23,000 RPM under load.
+
+| Register | Value | Description                                                 |
+| -------- | ----- | ----------------------------------------------------------- |
+| P00.00   | 4000  | Main frequency in deci-HZ - 4000 is 400.0 Hz                |
+| P00.01   | 3     | Command Source. 3 is for control via RS485                  |
+| P03.00   | 3     | RS485 Baud Rate. 3 is for 9600                              |
+| P03.01   | 1     | Modbus Address.  Typically you want to use 1.               |
+| P03.02   | 2     | RS485 Data format. 2 is 8 data bits, 1 stop bit, no parity  |
+| P03.08   | 1000  | Lowest frequency in deci-Hz - 1000 is 100.0Hz               |
+
+A minimum speed is typical with VFD spindles because they lack power and can overheat at lower speeds. A good [speed linearization](https://github.com/bdring/FluidNC/wiki/Spindle-Speed-Linearization) setting for the values above would be...
+
+```yaml
+speed_map: 0=0% 0=25% 6000=25% 24000=100%
+```
+
+The minimum speed of 6000 is 25% of the max speed of 24000. This setting would mean all values between 0-6000 would still result in 6000 RPM. 
+
+Check your RS485 adapter documentation for proper wiring methods and connections. [Here is some information on the RS485 module](https://github.com/bdring/6-Pack_CNC_Controller/wiki/RS485-Modbus-Module). 
+
+```yaml
+YL620:
+  uart:
+    txd_pin: gpio.26
+    rxd_pin: gpio.16
+    rts_pin: gpio.4
+    baud: 9600
+    mode: 8N1
+  modbus_id: 1
+  tool_num: 0
+  speed_map: 0=0% 0=25% 6000=25% 24000=100%
+```
+
+**Important notes** The VFD provides feedback to FluidNC. We use this to make sure the spindle is running at the right speed. If it is not running at the speed requested, it will shut down with an alarm after a few seconds. This could be due to many reasons. One reason is that the VFD has a max and min frequency setting. If you request a speed lower than the min it will run at the minimum. The same condition applies to the maximum. Therefore, if you request a speed above 0, but outside the range. The reported speed will not match your requested speed and will shut down. You will get a warning message at the serial console why this is happening. This issue can be fixed by using the correct type of [speed_map](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping).
 
 ### H100 (RS485)
 

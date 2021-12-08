@@ -213,11 +213,37 @@ A minimum speed is typical with VFD spindles because they lack power and can ove
 
 If you don't specify the speed_map, the firmware will automatically put in the default values based on the frequencies that are set in the VFD. Only specify a speed_map if you use a gearbox or other contraption.
 
-### H2A (RS485)
+### P2 series inverters (RS485)
 
-Coming soon, The documentation team does not have one of these yet :-)
+<img src="https://github.com/bdring/FluidNC/wiki/images/h2a.png" width="300">
 
-I think this is for the new and extremely rare Huanyang P2 series inverter. If you have an image or manual link, please let me know. 
+The Huanyang P2 series inverters, also dubbed 'H2A/H2B/H2C' or sometimes 'P2A' inverters are supported as well. This product was designed to be the 2nd generation of the popular Huanyang inverter from hy-electrical.com. These VFD's are small, and low power VFD's are usually white or gray. The sticker on the side of the inverter clearly tells that this is the inverter in question. 
+
+The manual can unfortunately be a bit confusing at times when it comes to setting up the RS485 connection. 
+
+At the top of the box is a RS485 connector with a 4-wire screw terminal. Wiring should use these 4 pin:
+
+- GND = GND of Arduino
+- A = RS+485
+- B = RS-485
+- VCC = 5V of Arduino
+
+Prefer to use a shielded wire for the connector, and never run this wire next to a 220V, stepper or spindle wire. Also, ground one end of the shielding. 
+
+**ALWAYS** read the manual for VFD's! This is imperative to  get motor speed etc. all correct. The H2x series inverters use real RPM values, so you need to set these accordingly, or the device won't work correctly. Next to that, you need to set certain settings to get RS485 working correctly, most notably:
+
+| Setting  | Value | Description                                                 |
+| -------- | ----- | ----------------------------------------------------------- |
+| F0.02    | 7     | Set RS485 mode                                              |
+| F0.04    | 2     | Set RS485 mode                                              |
+| F0.09    | 4     | Set RS485 mode                                              |
+| F9.00    | 4     | 19200 baud                                                  |
+| F9.01    | 0     | 8,N,1 parity                                                |
+| F9.02    | 1     | ModBus address                                              |
+| F9.05    | 0     | Non-standard modbus mode                                    |
+| F9.07    | 0     | Write operations responded                                  |
+
+We recommend setting 19200,8N1 for this VFD. During spindle sync, there can be quite a bit of communication, and 2400 baud might get you in trouble. 19200 is more than enough for anything you want to throw at a VFD. Using even higher baud rates will probably just result in errors.
 
 ### Laser
 

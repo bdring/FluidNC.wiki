@@ -9,21 +9,25 @@ The intent of this project is to remove the need to compile for most users. The 
  - Go to the [FluidNC project page](https://github.com/bdring/FluidNC) on Github
  - Click on the [releases link](https://github.com/bdring/FluidNC/releases) on the right side of the page.
  - Click on the release that you want.
- - Click on the fluidnc-v.X.X.X.zip file, (v.X.X.X is the version) to download it.
+ - Download the zip file for your operating system in the **Assets** section.
  - Unzip it in a folder on your computer. Do not try to run from inside the zip file. Make sure it is fully extracted before you start. On some operating systems, like Windows, the folder should be on native drives, not a networked folder.
- - Open that folder. The firmware is compiled different ways depending on the wireless options you want. Bluetooth and WiFi both use code space and a little extra power. Most users would choose wifi or bt Open one of the following folders
-    - bt for Bluetooth
-    - wifi for Wifi
  - Connect the ESP32 via USB. It is best to remove all other USB/Serial devices while installing it because it might try each one.
- - Run the install program for your computer type
-   - install.bat for Windows computers.
-   - install-linux.sh for Linux
-   - install-macos.sh for Mac OS
+ - Run either **install-wifi.bat** or **install-bt.bat** (.sh on other OS's).
+ - If you are doing a first time install, run install-fs.bat (or .sh) to install the file system, including the WebUI. If you already have a config file or other files on an ESP32, they will be deleted, so this is not recommended for upgrading firmware.
 
 **Troubleshooting**
 
  - If you get a message like `Connecting .....___.....____.....` and eventually times out, you may need to click the boot button on the ESP32. If that fails try it with the ESP32 out of the socket.
  - Some people have solved issues by lowering the upload speed. Try editing the file install-win.bat (or the one for your OS) and changing 921600 to 115200, then running install-win.bat.
+
+## Fluidterm
+
+Fluidterm is a serial console that automatically loads are uploading firmware. This will show you the boot messages and allow you to interact with FluidNC. To close it you can send CTRL+] or close the window.
+
+## Upgrading Firmware.
+
+- Run the first few steps above, but **do not** install the file system.
+- If the release notes say that the WebUI has been updated, you need to upload **index.html.gz** from the wifi folder. Do this using the local file [system upload feature in the WebUI](https://github.com/bdring/FluidNC/wiki/Local-File-System#webui-use).
 
 ## Over the air (OTA) Updates
 

@@ -1,7 +1,5 @@
 ## FluidNC Controller Design Best Practices
 
-
-
 ### ESP32
 
 The ESP32 must be the dual core 240MHz version (ESP32-S2). Any memory size above 4Meg will work. Currently the pre-compiled version will only use 4Meg. The rest of the memory will not be accessible unless you compile yourself with a custom partition. Ask on discord about this.
@@ -28,7 +26,21 @@ The ESP32 can pull spikes of current when turning on the radios. Be sure to add 
 
 ### IS2O Chips
 
-The firmware is designed for 74AHCT595 chips. The "T" is important if you want TTL compatibility.
+The firmware is designed for 74AHCT595 chips. The "T" is important if you want TTL compatibility. The AHCT595 were chosen for the following reasons:
+
+'595 instead of '194 because the former has holding registers after the shift registers. Without holding registers, as data is being shifted in, each output will cycle through the bits for all of the channels. That will not work at all. With holding registers, the shifted-in data is transferred to the holding register once during the N-bit shift cycle, so the final outputs see only the bits for their respective channels.
+
+AHCT because we wanted to be able to use optocoupled external stepper drivers at 5V drive. You can usually drive their optocouplers at 3.3V but in some cases it is not really in spec and you might have to run a little slower to make them work. With HC logic, the input threshold scales with the supply voltage and Vin high is usually 0.7 x VDD, At 5V VDD, the high input thresholds is 3.5V, higher than the 3V3 outputs from the ESP32. AHCT logic has TTL input thresholds, basically 1.7V, independent of supply voltage, so 3V3 ESP32 output are guaranteed to drive it.
+If you use HC at 3V3 supply:
+
+- The ESP32 will drive it, no questions asked.
+- The outputs will definitely drive stepsticks and other on-board stepper driver chips
+- The outputs will probably drive external stepper drivers but some might not meet worst case specs (or you could use external buffers)
+
+If you use HC at 5V supply
+
+- The ESP32 might drive it sometimes, but the noise margin, timing, and reliability will be degraded
+- The outputs will drive both stepsticks (with Vdd at 5V) and external drivers within spec
 
 ### Inputs
 

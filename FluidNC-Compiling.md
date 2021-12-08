@@ -2,8 +2,6 @@
 
 ## Using pre-compiled files.
 
-**Note:** Be careful uploading firmware to an existing controller with firmware other than Grbl_ESP32 or FluidNC. You need to make sure that the existing firmware is not encrypted or it may brick the device. If in doubt ask on Discord. Encrypted firmware is rare and this has only happened to one user so far.
-
 The intent of this project is to remove the need to compile for most users. The compiled versions are on the [releases page](https://github.com/bdring/FluidNC/releases). 
 
  - Go to the [FluidNC project page](https://github.com/bdring/FluidNC) on Github

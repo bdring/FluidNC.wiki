@@ -1,6 +1,6 @@
 ### Overview
 
-Here is some hardware that runs FluidNC. Some is open source and some is available for purchase.
+Here is some hardware that runs FluidNC. Some is open source and some is available for purchase. Some of them we have very little information on and just saw them in posts.
 
 If you would like to add to this list, please let me know via an [issue](https://github.com/bdring/FluidNC/issues).
  

@@ -101,7 +101,9 @@ Check the signal strength of the target wifi with **$Wifi/ListAPs**. It is in JS
 {"AP_LIST":[{"SSID":"Barts-WLAN","SIGNAL":"82","IS_PROTECTED":"1"},{"SSID":"4ag2hc1lj2ek7","SIGNAL":"32","IS_PROTECTED":"1"},{"SSID":"TheWIFI-2","SIGNAL":"30","IS_PROTECTED":"1"}]}
 ```
 
+### Special Characters
 
+SSIDs and password often use special characters. [See this FAQ note on character limitations](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ#special-character-issue).
 
 
  

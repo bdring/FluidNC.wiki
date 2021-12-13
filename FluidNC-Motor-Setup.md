@@ -329,6 +329,10 @@ You must define pins for the uart, but under the first motor.
         disable_pin: NO_PIN
 ```
 
+### Design Notes
+
+The Vcc on the stepstick modules is used as the I/O reference. It should be 3.3V when directly connected to ESP32s. The driver Vcc is generated internally from VMot, so these chip will not communicate unless the VMot is connected.
+
 <img src="https://github.com/bdring/FluidNC/wiki/images/tmc2209_current.png" width="450">
 
 ## RC Servo

@@ -1,9 +1,5 @@
 # Frequently Asked Questions
 
-### Configuration parse error: Missing end-of-line
-
-Your config file needs a blank line at the end of the file.
-
 ### How do I invert a pin state?
 
 The are no longer settings to invert pins. This is done at the pin assignment using the **:high** or **:low** attribute. The default is **:high**.

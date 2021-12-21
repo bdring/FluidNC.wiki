@@ -374,6 +374,36 @@ example with rotation reversed
 
 All servos have their own speed and acceleration. If you use faster motion values for the virtual axis than the servo can handle, it will not be able to follow accurately. FluidNC will not be able to detect this. You must experiment with values until you get the performance you like. The steps_per_mm key is used for the virtual axis. Most servos will only have 200-1000 units of accuracy across the entire range of motion. Double that higher end number and divide by the max_travel for the axis. Example: For a max_travel or 10mm, set you steps_per_mm to (2 * 1000 / 10) = 200 steps_per_mm.
 
+**RC Servo Range**
+
+Unlike stepper motors, RC servo have a fixed rotational range. That range is mapped to the machine coordinates using the max_travel, mpos_mm and homing direction config items ([more details here](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing)). If you try to move outside the range the servo will stop at the end of travel, but the machine position will still increment. You can still jog the machine position outside the range, but the servo will not move until it is in the range. You can apply soft limits to the axis if you want to prevent this.
+
+Here is a complete axis RC serv0 axis definition. In this case the travel is 5mm, the machine position after homing is 5mm, so the range is 0mm to 5mm. You can test the motion on this axis with the following gcode commands. I use G53 to make sure the motion is in machine coordinates, overriding any work offsets you may have created.
+
+```
+G53 G0 Z5
+G53 G0 Z0
+```
+
+```yaml
+z:
+    steps_per_mm: 100
+    max_rate_mm_per_min: 5000
+    acceleration_mm_per_sec2: 100
+    max_travel_mm: 5
+    homing:
+      cycle: 1
+      mpos_mm: 0
+      positive_direction: true
+
+    motor0:
+      rc_servo:
+        pwm_hz: 50
+        output_pin: gpio.27
+        min_pulse_us: 1000
+        max_pulse_us: 2000
+```
+
 ## Dynamixel Servo
 
 ## Unipolar Motors

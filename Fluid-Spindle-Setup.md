@@ -12,6 +12,7 @@ List of spindles on this page
  - [Huanyang RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#huanyang-RS485)
  - [YL620 RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#yl620-RS485)
  - [H100 RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#h100-rs485)
+ - [P2 Series RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#p2-series-inverters-rs485)
  - [Laser](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#laser)
  - [Relay](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#relay)
  - [PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwm)

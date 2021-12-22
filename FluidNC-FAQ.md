@@ -37,3 +37,12 @@ Having trouble understanding machine space, [see this page](https://github.com/b
 The Grbl protocol requires some characters to do certain functions immediately regardless of the context. This includes the '?', '!', and '~' characters. The '?' character, for example, requests the current status. If you try to use this character when setting a password, it will use the character to get status instead. If you try to set the password to "Hello?World", it will set it to "HelloWorld" and send status.
 
 This happens on the serial, Bluetooth and telnet connections. You **can** use these characters in WebUI fields. To set the password listed above, create an AP connection and use the WebUI to set the password. Then return to a STA mode.
+
+You can also escape the special characters in serial, BT and telnet...
+- ! - %21
+- ? - %3F
+- ~ - %75
+
+and the escape character % must itself be escaped:
+
+- % - %25

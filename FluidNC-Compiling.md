@@ -11,13 +11,13 @@ The intent of this project is to remove the need to compile for most users. The 
  - Unzip it in a folder on your computer. Do not try to run from inside the zip file. Make sure it is fully extracted before you start. On some operating systems, like Windows, the folder should be on native drives, not a networked folder.
  - Connect the ESP32 via USB. It is best to remove all other USB/Serial devices while installing it because it might try each one.
  - Run either **install-wifi.bat** or **install-bt.bat** (.sh on other OS's).
- - If you are doing a first time install, run install-fs.bat (or .sh) to install the file system, including the WebUI. If you already have a config file or other files on an ESP32, they will be deleted, so this is not recommended for upgrading firmware.
+ - If you are doing a first time install, run **install-fs.bat** (or .sh) to install the file system, including the WebUI. If you already have a config file or other files on an ESP32, they will be deleted, so this is not recommended for upgrading firmware.
  - You now need to load a config file. The instructions on how to do this [are here](https://github.com/bdring/FluidNC/wiki/FluidNC-Compiling/_edit#configuring).
 
 **Troubleshooting**
 
  - If you get a message like `Connecting .....___.....____.....` and eventually times out, you may need to click the boot button on the ESP32. If that fails try it with the ESP32 out of the socket.
- - Some people have solved issues by lowering the upload speed. Try editing the file install-win.bat (or the one for your OS) and changing 921600 to 115200, then running install-win.bat.
+ - Some people have solved issues by lowering the upload speed. Try editing the file install-wifi.bat (or -bt) and changing**--baud 921600** to **--baud 115200**, then running script.
 
 ## Fluidterm
 

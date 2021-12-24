@@ -10,6 +10,10 @@ affect the machine behavior.
 The name of the config file is given by the setting **$Config/Filename**.  Its default value is "config.yaml",
 but you can change it to another name. You must restart the controller if you change the file or filename.
 
+### Upgrading from Grbl_ESP32
+
+If you have a working machine definition from Grbl_ESP32, you can use an automated method. [See this FAQ entry](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ#is-there-an-easy-way-convert-from-grbl_esp32).
+
 ### File Spec
 
 Our format is subset of [YAML](https://en.wikipedia.org/wiki/YAML). To keep the firmware simple, only the features we need are used. Many standard YAML features cannot be used.

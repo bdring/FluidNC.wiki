@@ -60,6 +60,8 @@ You need to create and upload a [config file](https://github.com/bdring/FluidNC/
 
 In this mode you can play with a virtual 3 axis machine. You can jog it and try a few things. You cannot do anything that requires feedback from a real machine like homing, probing or reading from an SD card.
 
+If you have a working machine definition from Grbl_ESP32, you can use an automated method. [See this FAQ entry](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ#is-there-an-easy-way-convert-from-grbl_esp32).
+
 ## Versioning
 
 When you compile yourself the versioning is meaningless because we do not know if any changes were made. The version string will look something like this 

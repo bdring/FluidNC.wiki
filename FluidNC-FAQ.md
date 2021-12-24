@@ -4,6 +4,8 @@
 
 Yes, create a [new issue at the Grbl_ESP32 repo](https://github.com/bdring/Grbl_Esp32/issues/new/choose). Select the translate template and follow the instructions. Behind the scenes, a magic robot will create a config file based on your machine definition file. It will be returned as a reply to your issue.
 
+FluidNC has a lot more features that cannot be set from Grbl_ESP32 information alone. Those will be added in a default state. Read through the created file to see if you want to change any of the defaults.
+
 ### How do I invert a pin state?
 
 The are no longer settings to invert pins. This is done at the pin assignment using the **:high** or **:low** attribute. The default is **:high**.

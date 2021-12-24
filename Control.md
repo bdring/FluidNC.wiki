@@ -16,7 +16,3 @@ control:
   macro3_pin: NO_PIN
 ```
 
-### Tips:
-
-Ideally you would use electronic filtering to reduce the effects of noise and contact bounce. You can also add firmware debouncing at the machine level with the **switch_debounce_ms:** setting
-

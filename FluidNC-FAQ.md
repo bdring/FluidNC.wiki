@@ -1,5 +1,9 @@
 # Frequently Asked Questions
 
+### Is there an easy way convert from Grbl_ESP32?
+
+Yes, create a [new issue at the Grbl_ESP32 repo](https://github.com/bdring/Grbl_Esp32/issues/new/choose). Select the translate template and follow the instructions. Behind the scenes, a magic robot will create a config file based on your machine definition file. It will be returned as a reply to your issue.
+
 ### How do I invert a pin state?
 
 The are no longer settings to invert pins. This is done at the pin assignment using the **:high** or **:low** attribute. The default is **:high**.

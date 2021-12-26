@@ -8,7 +8,7 @@
 
 ```yaml
 user_outputs:
-  analog0_pin: NO_PIN
+  analog0_pin: gpio.13
   analog1_pin: NO_PIN
   analog2_pin: NO_PIN
   analog3_pin: NO_PIN
@@ -16,7 +16,7 @@ user_outputs:
   analog1_hz: 5000
   analog2_hz: 5000
   analog3_hz: 5000
-  digital0_pin: NO_PIN
+  digital0_pin: gpio.14
   digital1_pin: NO_PIN
   digital2_pin: NO_PIN
   digital3_pin: NO_PIN

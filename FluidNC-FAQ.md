@@ -38,6 +38,10 @@ It could be related to the disable pin being in the wrong state. Set **$/stepper
 
 Having trouble understanding machine space, [see this page](https://github.com/bdring/FluidNC/wiki/Machine-Space-and-Homing). 
 
+### It crashes when the Wifi starts.
+
+There is a big power spike when the radios turn on. This can cause a crash if the 3.3V cannot handle the spike. Try adding some capacitance between 3.3V and ground. Typically it is around 47uF. See if 100uF helps.
+
 ### Special Character Issue
 
 The Grbl protocol requires some characters to do certain functions immediately regardless of the context. This includes the '?', '!', and '~' characters. The '?' character, for example, requests the current status. If you try to use this character when setting a password, it will use the character to get status instead. If you try to set the password to "Hello?World", it will set it to "HelloWorld" and send status.

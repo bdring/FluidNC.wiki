@@ -158,3 +158,16 @@ If you would like to add to this list, please let me know via an [issue](https:/
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/ramps.png" width="500">
 
+# Do not use
+
+### ESP32Duino with a Cheap Shield
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/esp32duino_shield.png" width="300">
+
+- Why: The shield is not 100% compatible with the ESP32.
+
+### ESP32 on a terminal block board.
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/esp32_terminals.png" width="300">
+
+- Why: Some input pins need pullups and filtering. Ok to play with, but don't ask for support on this one. 

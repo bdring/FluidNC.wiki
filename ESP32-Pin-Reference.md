@@ -6,6 +6,10 @@ See the end of the doc for other types.
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/dev_kit_pinout.jpg" width="900">
 
+
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/pin_ref.jpg" width="600">
+
 ### Usable I/O pins
 
 - GPIO_NUM_2 

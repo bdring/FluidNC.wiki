@@ -15,6 +15,7 @@ This document is incomplete and evolving daily.
  - [Trinamic UART](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#uart-controlled)
     - [TMC2209](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2209)
  - [RC Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#rc-servo)
+ - [Solenoid](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#solenoid)
  - [Dynamixel Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#dynamixel-servo)
  - [Unipolar](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#unipolar-motors)
 

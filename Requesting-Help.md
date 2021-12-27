@@ -131,6 +131,35 @@ You can display the config file as saved on the ESP32 with **$Localfs/Show=\<fil
 
 You can display the config as it is stored in the ESP32 RAM with **$Config/Dump** or **$CD**. The file in RAM will likely be different from the saved one if there are errors in your file and default values have been filled in.
 
+### Pasting the Config file on Github
+
+Be sure to use markdown code blocks with the 3 backticks and yaml keyword. Otherwise it is hard to read and the required indenting is lost. It should look like this when writing the issue.
+
+````
+```yaml
+name: "ESP32 DM556 Plasma 3 Axis"
+board: "ESP32 Dev Controller V4"
+
+stepping:
+  engine: RMT
+  idle_ms: 250
+  dir_delay_us: 0
+```
+````
+ 
+...and this when previewing the issue
+
+ ```yaml
+name: "ESP32 DM556 Plasma 3 Axis"
+board: "ESP32 Dev Controller V4"
+
+stepping:
+  engine: RMT
+  idle_ms: 250
+  dir_delay_us: 0
+```
+
+
 ### Settings
 
 Send $S via the serial terminal to get all of your settings. The settings look like this.

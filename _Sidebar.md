@@ -31,7 +31,7 @@
   - [StallGuard tuning](https://github.com/bdring/FluidNC/wiki/StallGuard-Tuning)
   - [Xmodem](https://github.com/bdring/FluidNC/wiki/XModem-file-upload)
 - Support
-  - [Discord Server](https://discord.gg/7uKg7RXwha)
+  - [Discord Server](https://discord.gg/vGhne3QmFZ)
   - [Requesting Help](https://github.com/bdring/FluidNC/wiki/Requesting-Help)
   - [FAQ](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ)
 - Development

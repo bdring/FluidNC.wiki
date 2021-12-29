@@ -22,7 +22,13 @@ The USB connections (D- and D+) to the USB/Serial chip should be as short as pos
 
 Be careful that the USB 5V is not overloaded. Consider a diode that allows the main 5V to power the ESP32, but the USB cannot power the rest of the controller.
 
-The ESP32 can pull spikes of current when turning on the radios. Be sure to add some capacitance on the 5V near the ESP32.
+The ESP32 can pull spikes of current when turning on the radios. Be sure to add some capacitance on the 5V or 3.3V near the ESP32.
+
+### GPIO Pins
+
+Be sure to check these pin guidelines before starting. It is everything we know about the ESP32. There are other issues, so check ESP32 documentation too. Pay special attention to the turn on conditions of the pins. An external pullup on the wrong pin can prevent proper booting or damage the ESP32.
+
+Create a chart of all the functions you want and map them to the pins. 
 
 ### IS2O Chips
 

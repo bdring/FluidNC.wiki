@@ -72,6 +72,11 @@ Rather than labeling things like output 1 or mist, consider using the actual IO 
 
 Consider labeling axes as motor numbers. You don't know if someone will use them XYZA or XYYZ
 
+### Layout Issue Hall of Shame
+
+- gpio.2 Pull up prevents programming of ESP32
+- gpio.12 Pull up changes voltage of flash. Cannot be programmed and crashes existing firmware
+
   
 
 

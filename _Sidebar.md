@@ -34,7 +34,7 @@
    - [FAQ](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ)
   - [Discord Server](https://discord.gg/vGhne3QmFZ)
   - [Requesting Help](https://github.com/bdring/FluidNC/wiki/Requesting-Help)
-  - [Controller Design](https://github.com/bdring/FluidNC/wiki/Controller-Design-Best-Practices)
+  - [Controller Design Guidelines](https://github.com/bdring/FluidNC/wiki/Controller-Design-Best-Practices)
 - Development
   - [Roadmap and Worklog](https://github.com/bdring/FluidNC/projects/1)
   - [Pull Request guidelines](https://github.com/bdring/FluidNC/wiki/Pull-Request-Guidelines)

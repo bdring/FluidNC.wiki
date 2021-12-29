@@ -48,6 +48,10 @@ If you use HC at 5V supply
 - The ESP32 might drive it sometimes, but the noise margin, timing, and reliability will be degraded
 - The outputs will drive both stepsticks (with Vdd at 5V) and external drivers within spec
 
+**Startup States**
+
+I have not found good documentation on this, but often I seen outputs turn on while the firmware boots. This is typically faction of a second. A pull down on the I2S_BCK line appears to help but is not foolproof. Be careful about what you control with this outputs.
+
 ### Inputs
 
 ##### Voltage

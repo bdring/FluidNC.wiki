@@ -4,7 +4,7 @@
 
 The ESP32 must be the dual core 240MHz version (ESP32-S2). Any memory size above 4Meg will work. Currently the pre-compiled version will only use 4Meg. The rest of the memory will not be accessible unless you compile yourself with a custom partition. Ask on discord about this.
 
-##### S3
+##### ESP32-S3
 
 We do not support that new chip yet. The libraries we use do not support it. We want to support it as soon as possible. 
 
@@ -26,7 +26,7 @@ The ESP32 can pull spikes of current when turning on the radios. Be sure to add 
 
 ### GPIO Pins
 
-Be sure to check these pin guidelines before starting. It is everything we know about the ESP32. There are other issues, so check ESP32 documentation too. Pay special attention to the turn on conditions of the pins. An external pullup on the wrong pin can prevent proper booting or damage the ESP32.
+Be sure to check these [pin guidelines](https://github.com/bdring/FluidNC/wiki/ESP32-Pin-Reference) before starting. It is everything we know about the ESP32. There are other issues, so check ESP32 documentation too. Pay special attention to the turn on conditions of the pins. An external pullup on the wrong pin can prevent proper booting or damage the ESP32.
 
 Create a chart of all the functions you want and map them to the pins. 
 

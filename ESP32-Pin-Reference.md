@@ -66,6 +66,23 @@ See the end of the doc for other types.
 - GPIO_NUM_30 - This is not available on ESP32s
 - GPIO_NUM_31 - This is not available on ESP32s
 
+### Default Pin
+
+Some pins have default uses in FluidNC. If you are using these functions, it is best to use the default pins. They have been tested a lot and we know they work. 
+
+- **I2S**
+  -   bck_pin: gpio.22
+  -   data_pin: gpio.21
+  -   ws_pin: gpio.17
+- **SPI (SD CArd, etc)**
+  -   miso_pin: gpio.19
+  -   mosi_pin: gpio.23
+  -   sck_pin: gpio.18
+- **I2C OLED**
+  - SCL gpio.12
+  - SDA gpio.15
+
+
 ### Other common modules.
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/ESP32-Pinout.jpg" width="900">

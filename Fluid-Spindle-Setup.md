@@ -285,7 +285,7 @@ relay:
   spinup_ms: 0
   spindown_ms: 0
   tool_num: 100
-  speed_map: 0=0.000% 0=100.000%
+  speed_map: 0=0.000% 0=100.000% 1=100%
 ```
 
 ### PWM

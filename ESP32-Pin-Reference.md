@@ -17,7 +17,7 @@ See the end of the doc for other types.
   - [It must be either left unconnected/floating, or driven Low, in order to enter the serial bootloader.]( https://github.com/espressif/esptool/wiki/ESP32-Boot-Mode-Selection)
   - I like to use it as the spindle pin. The LED gives a nice indication of the spindle on and PWM level.
 - GPIO_NUM_4
-- GPIO_NUM_5 -  (Used by SD Card)
+- GPIO_NUM_5
 - GPIO_NUM_12
     - [If driven High, flash voltage (VDD_SDIO) is 1.8V not default 3.3V. Has internal pull-down, so unconnected = Low = 3.3V. May prevent flashing and/or booting if 3.3V flash is used and this pin is pulled high, causing the flash to brownout. See the ESP32 datasheet for more details](https://github.com/espressif/esptool/wiki/ESP32-Boot-Mode-Selection)
 - GPIO_NUM_13
@@ -27,11 +27,11 @@ See the end of the doc for other types.
     - [If driven Low, silences boot messages printed by the ROM bootloader. Has an internal pull-up, so unconnected = High = normal output](https://github.com/espressif/esptool/wiki/ESP32-Boot-Mode-Selection)
 - GPIO_NUM_16
 - GPIO_NUM_17
-- GPIO_NUM_18 -  (Used by SD Card)
-- GPIO_NUM_19 -  (Used by SD Card)
+- GPIO_NUM_18
+- GPIO_NUM_19
 - GPIO_NUM_21
 - GPIO_NUM_22
-- GPIO_NUM_23 -  (Used by SD Card)
+- GPIO_NUM_23
 - GPIO_NUM_25
 - GPIO_NUM_26
 - GPIO_NUM_27

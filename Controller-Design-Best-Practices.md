@@ -52,11 +52,11 @@ If you use HC at 5V supply
 
 ##### Voltage
 
-The ESP32 is a 3.3V part. Do not input 5V to the chip or it will eventually break.
+The ESP32 is a 3.3V part. Do not input 5V to the gpio or it will eventually break.
 
 ##### Pulling Resistors
 
-Pins 36 through 39 do not have internal pull up or pulldown capability. You should add that to your controller. The internal pulling resistors are quite high. You may want to add 5k-10k of additional external pullups. 
+Pins 36 through 39 do not have internal pull up or pulldown capability. You should add them to your controller. The internal pulling resistors, where they do exist. are quite high. You may want to add 5k-10k of additional external pullups. (carefully: See pin details above)
 
 ##### Electrical debouncing, noise and spikes
 

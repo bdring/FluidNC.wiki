@@ -64,7 +64,9 @@ Pins 36 through 39 do not have internal pull up or pulldown capability. You shou
 
 ##### Electrical debouncing, noise and spikes
 
-It is best to add features to eliminate false triggers due to noise. Low pass filters, Schmitt triggers will help. Opto isolation will protect the ESP32 from spikes.
+There is no firmware debouncing at this time. Controllers should have have circuits to mitigate noise on all inputs. A simple R/C filter usually does it, but adding schmitt triggers or optos can help as well.
+
+If you use switches that close to ground in a normally closed (N.C.) arrangement that can be more robust to noise. The connection to ground will have a much lower impedance than a pull up and the noise will have a harder time affecting the signal. A normally closed closed limit switch is also fail safe. A break in the circuit will immediately be noticed with hard limits or before a homing attempt.   
 
 ### Outputs
 

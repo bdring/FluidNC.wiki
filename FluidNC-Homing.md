@@ -157,11 +157,7 @@ x:
 
 This configuration is not allowed in FluidNC. We use a stress free squaring method that requires separate switch inputs for each axis. With stress free squaring, if the axis starts out square, homing will never move it out of square.
 
-### Switch Noise, Debouncing and False Triggers.
 
-There is no firmware debouncing at this time. Controllers should have have circuits to mitigate noise on all inputs. A simple R/C filter usually does it, but adding schmitt triggers or optos can help as well.
-
-If you use switches that close to ground in a normally closed arrangement that can be more robust to noise. The connection to ground will have a much lower impedance than a pull up and the noise will have a harder time affecting the signal. A normally closed closed limit switch is also fail safe. A break in the circuit will immediately be noticed with hard limits or before a homing attempt.   
 
 ## Trouble Shooting
 

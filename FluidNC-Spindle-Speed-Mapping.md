@@ -10,6 +10,7 @@ Each entry is of the form **Svalue**=**spindle%**  .  **Svalue** is the value of
 
 Each entry is a point in a graph that converts GCode S numbers to spindle speed or power.  If S=0, the spindle speed is set to the first percentage in the list - typically 0% but that is not required.  If S is not 0, then the code looks for the first point whose Svalue is greater than S and uses the segment just to the left of that point.  The spindle speed is interpolated within that segment.
 
+Speeds requested that are a value higher than the highest speed specified in the speed map with use the highest percentage. So if your highest value is 18000=75% and you request a speed of 20000, it will still be 75%.
 
 ## Piecewise Linear Curve with Minimum Speed Shelf
 

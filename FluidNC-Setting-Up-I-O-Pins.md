@@ -23,7 +23,7 @@ i2so:
 ### Input Pin Attributes
 
 - **Active state** Each input feature has an active state. For example, the active state of a switch would be when the switch is pushed. Depending on your switch type and wiring the switch may be connecting a low voltage (ground) or a logic high voltage to the CPU when the switch is pushed. You specify this in your configuration with the **high** or **low** attribute. Examples: **gpio:14:high** or **gpio.14:low** It will use the default of **high** if it is not specified. If your switch is reporting backwards from what you want, flip the :high to :low or the other way around. 
--  **Pulling resistor** You can add a pull-up or pull-down resistor to input pins. This is done with the **pu** (pull-up) or **pd** (pull-down) attribute. Examples: **gpio.14:high:pd** or  **gpio.14:low:pu**. The default is no pulling resistor. The pin will be floating unless you have an external circuit that pulls it one way or the other.
+-  **Pulling resistor** You can add an internal pull-up or pull-down resistor to input pins that support them. This is done with the **pu** (pull-up) or **pd** (pull-down) attribute. Examples: **gpio.14:high:pd** or  **gpio.14:low:pu**. The default is no pulling resistor. The pin will be floating unless you have an external circuit that pulls it one way or the other.
 
 examples
 ```yaml

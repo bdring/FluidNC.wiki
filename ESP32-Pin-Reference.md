@@ -20,6 +20,7 @@ See the end of the doc for other types.
 - GPIO_NUM_5
 - GPIO_NUM_12
     - [If driven High, flash voltage (VDD_SDIO) is 1.8V not default 3.3V. Has internal pull-down, so unconnected = Low = 3.3V. May prevent flashing and/or booting if 3.3V flash is used and this pin is pulled high, causing the flash to brownout. See the ESP32 datasheet for more details](https://github.com/espressif/esptool/wiki/ESP32-Boot-Mode-Selection)
+    - This is a strapping pin feature. You can force the voltage by setting the one time programmable [efuse](https://docs.espressif.com/projects/esptool/en/latest/esp32s2/espefuse/index.html). `python espefuse.py --port COM4 set_flash_voltage 3.3V`. This will prevent the pin from being checked.
 - GPIO_NUM_13
 - GPIO_NUM_14 (some pulses at boot)
 - GPIO_NUM_15 

@@ -12,6 +12,7 @@ The intent of this project is to remove the need to compile for most users. The 
  - Connect the ESP32 via USB. It is best to remove all other USB/Serial devices while installing it because it might try each one.
  - Run either **install-wifi.bat** or **install-bt.bat** (.sh on other OS's).
  - If you are doing a first time install, run **install-fs.bat** (or .sh) to install the file system, including the WebUI. If you already have a config file or other files on an ESP32, they will be deleted, so this is not recommended for upgrading firmware.
+ - You may notice a message like this `E (38) SPIFFS: mount failed, -10025` on the first run of the firmware. This is normal. It only happens on the first boot and is formatting the flash file system. It could take a long time on ESP32s with larger flash memories.
  - You now need to load a config file. The instructions on how to do this [are here](https://github.com/bdring/FluidNC/wiki/FluidNC-Compiling#configuring).
 
 **Troubleshooting**

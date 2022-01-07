@@ -61,6 +61,15 @@ If you would like to add to this list, please let me know via an [issue](https:/
 
 ***
 
+### 4 Axis External Stepper Driver Controller
+
+- **Open Source:** [Yes](https://github.com/bdring/4_Axis_External_Driver)
+- **Project Supporter:** Yes
+- **For Sale:** Not currently
+- **Description:** Designed for use with external stepper drivers. Outputs 5V signals. Has an RS485 for VFDs
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/4x_external.png" width="500">
+
 ### Fysetc E4
 
 - **Open Source:**No

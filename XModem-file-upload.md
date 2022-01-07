@@ -48,6 +48,8 @@ ok
 
 ### Terminal Programs that support Xmodem
 
+The easiest way is via Fluidterm. Use CTRL+T then CTRL+X to begin the upload. 
+
 - Windows
   - Tera Term
 - Mac

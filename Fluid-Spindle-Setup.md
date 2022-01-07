@@ -109,7 +109,7 @@ The VFD registers need to be setup prior to use.  FluidNC will not change any of
 | PD144    | 3000  | Revolutions at 50Hz                                         |
 | PD163    | 1     | RS485 Modbus address                                        |
 | PD164    | 1     | Baud rate of 9600                                           |
-| PD165    | 3     | RS485 Mode RTU, *N!                                         |
+| PD165    | 3     | RS485 Mode RTU, 8N1                                         |
 
 
 The min and max speeds set in the VFD will be displayed in the startup messages. They might be spread out through the messages, because they are coming from a separate task.
@@ -285,7 +285,7 @@ relay:
   spinup_ms: 0
   spindown_ms: 0
   tool_num: 100
-  speed_map: 0=0.000% 0=100.000%
+  speed_map: 0=0.000% 0=100.000% 1=100%
 ```
 
 ### PWM

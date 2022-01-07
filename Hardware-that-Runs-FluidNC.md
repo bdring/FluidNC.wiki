@@ -86,8 +86,8 @@ If you would like to add to this list, please let me know via an [issue](https:/
 ### xPro V5
 
 - **Open Source:** No
-- **Project Supporter:** No
-- **For Sale:** Yes
+- **Project Supporter:** Yes
+- **For Sale:** [Yes](https://www.spark-concepts.com/cnc-xpro-v5/) 
 - **Description:** 4 Axis TMC5160 controller
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/xPro_v5.png" width="500">

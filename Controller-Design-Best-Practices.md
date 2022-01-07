@@ -4,7 +4,7 @@
 
 The ESP32 must be the dual core 240MHz version (ESP32-S2). Any memory size above 4Meg will work. Currently the pre-compiled version will only use 4Meg. The rest of the memory will not be accessible unless you compile yourself with a custom partition. Ask on discord about this.
 
-##### S3
+##### ESP32-S3
 
 We do not support that new chip yet. The libraries we use do not support it. We want to support it as soon as possible. 
 
@@ -22,7 +22,13 @@ The USB connections (D- and D+) to the USB/Serial chip should be as short as pos
 
 Be careful that the USB 5V is not overloaded. Consider a diode that allows the main 5V to power the ESP32, but the USB cannot power the rest of the controller.
 
-The ESP32 can pull spikes of current when turning on the radios. Be sure to add some capacitance on the 5V near the ESP32.
+The ESP32 can pull spikes of current when turning on the radios. Be sure to add some capacitance on the 5V or 3.3V near the ESP32.
+
+### GPIO Pins
+
+Be sure to check these [pin guidelines](https://github.com/bdring/FluidNC/wiki/ESP32-Pin-Reference) before starting. It is everything we know about the ESP32. There are other issues, so check ESP32 documentation too. Pay special attention to the turn on conditions of the pins. An external pullup on the wrong pin can prevent proper booting or damage the ESP32.
+
+Create a chart of all the functions you want and map them to the pins. 
 
 ### IS2O Chips
 
@@ -42,19 +48,25 @@ If you use HC at 5V supply
 - The ESP32 might drive it sometimes, but the noise margin, timing, and reliability will be degraded
 - The outputs will drive both stepsticks (with Vdd at 5V) and external drivers within spec
 
+**Startup States**
+
+I have not found good documentation on this, but often I seen outputs turn on while the firmware boots. This is typically faction of a second. A pull down on the I2S_BCK line appears to help but is not foolproof. Be careful about what you control with this outputs.
+
 ### Inputs
 
 ##### Voltage
 
-The ESP32 is a 3.3V part. Do not input 5V to the chip or it will eventually break.
+The ESP32 is a 3.3V part. Do not input 5V to the gpio or it will eventually break.
 
 ##### Pulling Resistors
 
-Pins 36 through 39 do not have internal pull up or pulldown capability. You should add that to your controller. The internal pulling resistors are quite high. You may want to add 5k-10k of additional external pullups. 
+Pins 36 through 39 do not have internal pull up or pulldown capability. You should add them to your controller. The internal pulling resistors, where they do exist. are quite high. You may want to add 5k-10k of additional external pullups. (carefully: See pin details above)
 
 ##### Electrical debouncing, noise and spikes
 
-It is best to add features to eliminate false triggers due to noise. Low pass filters, Schmitt triggers will help. Opto isolation will protect the ESP32 from spikes.
+There is no firmware debouncing at this time. Controllers should have have circuits to mitigate noise on all inputs. A simple R/C filter usually does it, but adding schmitt triggers or optos can help as well.
+
+If you use switches that close to ground in a normally closed (N.C.) arrangement that can be more robust to noise. The connection to ground will have a much lower impedance than a pull up and the noise will have a harder time affecting the signal. A normally closed closed limit switch is also fail safe. A break in the circuit will immediately be noticed with hard limits or before a homing attempt.   
 
 ### Outputs
 
@@ -65,6 +77,11 @@ It is best to add features to eliminate false triggers due to noise. Low pass fi
 Rather than labeling things like output 1 or mist, consider using the actual IO pin number.
 
 Consider labeling axes as motor numbers. You don't know if someone will use them XYZA or XYYZ
+
+### Layout Issue Hall of Shame
+
+- gpio.2 Pull up prevents programming of ESP32
+- gpio.12 Pull up changes voltage of flash. Cannot be programmed and crashes existing firmware
 
   
 

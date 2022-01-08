@@ -62,10 +62,12 @@ besc:
   spinup_ms: 0
   spindown_ms: 0
   tool_num: 100
-  speed_map: 0=0.000% 0=20.000% 4000=20.000% 20000=100.000%
+  speed_map: 0=0.000% 255=100.000%
   min_pulse_us: 900
   max_pulse_us: 2200
 ```
+
+**Special Note** This could be used to control a hobby servo in an application like a pen plotter. If you wanted to use M3S255 to move then pen up and an M5 to move it down. Also see the RC servo feature under motors.
 
 ### DAC
 

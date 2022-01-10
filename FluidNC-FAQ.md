@@ -6,6 +6,16 @@ Yes, create a [new issue at the Grbl_ESP32 repo](https://github.com/bdring/Grbl_
 
 FluidNC has a lot more features that cannot be set from Grbl_ESP32 information alone. Those will be added in a default state. Read through the created file to see if you want to change any of the defaults.
 
+###  When loading firmware, I get a message like Connecting .....___.....____..... and it eventually times out.
+
+The programming application needs to reboot the ESP32 while gpio.2 is in a low state to put it in bootloader mode. The USB/Serial control pins normally do this on well designed hardware. Some hardware, especially older dev kits, have trouble holding the boot pin in the low state long enough. You might also have circuitry tied to that pin that is holding it in the wrong state.
+
+Most dev kit modules also have a boot button connected to gpio.2. If you hold this down while the ESP32 reboots, then release it it when you see the `Connecting .....___`. It will usually fix the problem. 
+
+Some poorly designed hardware cannot reboot the ESP32. If this is the case you should hold the boot button, click the reset button (often labeled EN) and then release the boot button when you see the `Connecting .....___`
+
+This is not an issue with our firmware or install scripts. Please don't vent your frustration on us. contact the supplier of your part.
+
 ### How do I invert a pin state?
 
 The are no longer settings to invert pins. This is done at the pin assignment using the **:high** or **:low** attribute. The default is **:high**.

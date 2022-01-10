@@ -25,7 +25,7 @@ Commands are used for actions (like homing or disabling motors) or retrieve info
 - $Settings/Erase or $NVX
 - $Alarm/Disable or $X
 - $GCode/Check or $C
-- $GCode/Modes or $G
+- $GCode/Modes or $G. It will return a string like this `[GC:G0 G54 G17 G21 G90 G94 M5 M9 T0 F0 S0]` 
 - **$Errors/List or $E** Use to show the meaning of errors. $E will show you them all. $E=3 will tell you what error 3 means.
 - $Alarms/List or $A
 - $Commands/List or $CMD

@@ -1,6 +1,12 @@
 # Control
 
-This section is used for control input. These are typically uses with switches
+This section is used for control inputs. These are typically used with switches.
+
+### Initial State
+
+The all control inputs must be in the non active state at turn on. This is to prevent you from using a machine with a stuck switch. The active state can be changed using the [high/low attributes](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes).
+
+### Macros
 
 **macro0** through **macro3** These switches will activate the [macro configured in this section](https://github.com/bdring/FluidNC/wiki/Macros).
 

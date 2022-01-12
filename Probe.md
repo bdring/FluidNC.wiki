@@ -1,6 +1,6 @@
 # Probe
 
-**check_mode_start:** this will force a probe check at startup
+**check_mode_start:** This will force a probe check before a probe is started.
 
 ```yaml
 probe:

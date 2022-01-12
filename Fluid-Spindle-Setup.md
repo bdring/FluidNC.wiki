@@ -39,6 +39,11 @@ List of spindles on this page
   speed_map: 0=0.000% 1000=0.000% 24000=100.000%
 ```
 
+Special settings
+
+- **disable_with_s0:** By default disable is controlled by M5. If you also want it to disable when speed is set to 0 (S0), set this to true.
+- **s0_with_disable:** By default the speed signal is controlled by the speed value. It will stay on even in M5 mode. If you want it to go to the S0 value with M5, set this to true.
+
 ### BESC
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/besc_example.jpg" width="300">

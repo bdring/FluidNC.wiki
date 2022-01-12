@@ -4,6 +4,12 @@ FluidNC supports multiple spindles on one machine. Spindles can be controlled by
 
 Each spindle is assigned a range of tool numbers. You change spindles by issuing the GCode command "M6 Tn", where n is the tool number. Tool numbers within the assigned range for a given spindle will activate that spindle - and the detailed number within the range could be used to select the specific tool on the spindle. This lets you have, for example, a single machine with an ATC spindle and a laser. A single GCode file could allow you to etch and cutout a part. Most CAM programs support tool numbers. You could also have a gantry with both a low-speed high-torque pulley spindle and also a high-speed direct drive spindle.
 
+Common config items
+- **tool_num:** This sets the range of tool numbers for this spindle. If you have multiple spindles you should setup a range for both spindles. When you specify a tool number with the M6 Tnnn gcode command it will switch to the tool that covers that range. The max value is 255.
+  - **With 1 Spindle** It does not matter what the value is, set it to 0.
+  - **With Multiple Spindles** Set 1 spindle to 0 and the other spindles at higher values. Each spindle should have a unique number. If you have a relay spindle with **tool_num: 0** and a laser with **tool_num: 100**, all tool numbers from 0 to 100 will use the relay and all tool numbers from 100 to 255 will use the laser. Send M6T100 to use the laser. 
+
+
 List of spindles on this page
  - [0-10V](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#0-10v)
  - [BESC](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#besc)

@@ -2,7 +2,7 @@ The serial port is most basic connection. It can fully control FluidNC and it al
 
 The default settings are **115200 baud, N-8-1**. One of the easiest serial terminals to use is the one that comes with the Arduino IDE. You get to it via the magnifying glass icon and you need to adjust the settings in the lower right per the image below.
 
-You can change FluidNC's buadrate in the config.h file. You will need to recompile. It is not recommended if you are just getting started. The default baud rate for the ESP32 is 115200. It uses that rate when before it runs your code and after a crash. It is nice to be able to read that text. Otherwise It should work fine. I would try the standard 115200, 230400, 460800, 921600 rates first. I have run rate up to 1Mbps with success in a desktop environment. 
+You can change FluidNC's baud rate in the config.h file. You will need to recompile. It is not recommended if you are just getting started. The default baud rate for the ESP32 is 115200. It uses that rate when before it runs your code and after a crash. It is nice to be able to read that text. Otherwise It should work fine. I would try the standard 115200, 230400, 460800, 921600 rates first. I have run rate up to 1Mbps with success in a desktop environment. 
 
 ![](http://www.buildlog.net/blog/wp-content/uploads/2019/10/serial_console.png)
 

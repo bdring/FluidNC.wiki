@@ -4,15 +4,19 @@
 
 ```yaml
 probe:
-  pin: NO_PIN
+  pin: gpio.12
   check_mode_start: true
 ```
+
+### Setup
+
+Make sure the pin has the right [attribute for active high or low](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes). You can verify this by sending the ['?' status command](https://github.com/bdring/FluidNC/wiki/Serial-Protocol#pin-section).
 
 ### Use the probe
 
 Basic probing uses a G38.2 command to probe to a switch or electrical contact. You can adjust the [active state](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) of the signal with the high/low attribute.
 
-If you set **check_mode_start: true** it will verify the probe is not touched before the move. If it is touches you will get an alarm 4
+If you set **check_mode_start: true** it will verify the probe is not touched before the move. If it is you will get an alarm 4
 
 If the probe move completes without activating a probe input it will fail with an alarm 5.
 

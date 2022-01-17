@@ -10,15 +10,6 @@ A typical response looks like this.
 
 - <Idle|MPos:151.000,149.000,-1.000|Pn:XP|FS:0,0|WCO:12.000,28.000,78.000>
 
-|Bf:
-
-|Ln:
-
-|Ov
-
-|A:
-
-|SD:
 
 Each section of the response is separated by the '|' character.
 
@@ -65,3 +56,13 @@ This is the section FS: section and tells the current feed rate and spindle spee
 #### WCO: Work Coordinate system Offset
 
 This show the current work offset from the machine position. This allows you to calculate WPos from MPos, or the other way. This will only show up in the report when it has changed. It is also sent periodically, even if it has not change. The WCO results from things like zero'ing an axis or setting a G54-G59 offset.
+
+#### BF: Buffer State
+
+#### Ln:
+
+#### Ov: Overrides 
+
+#### Accessory States
+
+#### SD: SD card file progress.

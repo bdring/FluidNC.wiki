@@ -41,7 +41,7 @@ If the upgrade affects the WebUI, you will need to upload **index.html.gz** from
 
 ## Use VS Code & PlatformIO to Compile
 
-VS Code is the only method we offer support for compiling. It allows us to control a lot more things than something like the Arduino IDE. We need to control libraries and the versions. Advanced users can use other methods, but please don't expect detailed help with that.
+VS Code $ PlatformIO is the only method we offer support for compiling. It allows us to control a lot more things than something like the Arduino IDE. We need to control libraries and the versions. Advanced users can use other methods, but please don't expect detailed help with that.
 
 ## Compile time options
 
@@ -70,3 +70,7 @@ When you compile yourself the versioning is meaningless because we do not know i
 [FluidNC v3.1.4 (Devt-a39e92c-dirty) (wifi) '$' for help]
 ```
 Whatever `v3.x.x` is does not mean anything significant. `(Devt-a39e92c-dirty)` indicates the git branch and last commit you pulled the source code from. dirty means there has been a change. 
+
+## Submitting Changes
+
+What have [pull request guidelines](https://github.com/bdring/FluidNC/wiki/Pull-Request-Guidelines) that must be followed.

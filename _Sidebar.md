@@ -30,6 +30,7 @@
   - [Speed Maps](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping)
   - [StallGuard tuning](https://github.com/bdring/FluidNC/wiki/StallGuard-Tuning)
   - [Xmodem](https://github.com/bdring/FluidNC/wiki/XModem-file-upload)
+  - [Fluidterm](https://github.com/bdring/FluidNC/wiki/Fluidterm-Usage)
 - Support
    - [FAQ](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ)
   - [Discord Server](https://discord.gg/vGhne3QmFZ)

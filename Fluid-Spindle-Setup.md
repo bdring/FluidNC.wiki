@@ -28,7 +28,7 @@ List of spindles on this page
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/10V_spin_example.png" width="300">
 
-0-10V control is designed for VFD type spindles that have a 0-10V control input. The signal out of FluidNC is PWM at the pin voltage (typically 3.3v). You must use an adapter to scale it to the voltage you need (typically 10V). The reason for this special case of PWM control is that the VFDs typically have a separate signal input for forward and reverse directions. If you don't need direction control, you should use the basic PWM spindle type.
+0-10V control is designed for VFD type spindles that have a 0-10V control input. The signal out of FluidNC is PWM at the pin voltage (typically 3.3v). You must use an adapter to scale it to the voltage you need (typically 10V). The reason for this special case of PWM control is that the VFDs typically have a separate signal input for forward and reverse directions. If you don't need direction control, you should use the [basic PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwm) spindle type.
 
 ```yaml
 10V:

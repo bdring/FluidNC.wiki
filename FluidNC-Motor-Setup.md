@@ -16,7 +16,7 @@ This document is incomplete and evolving daily.
     - [TMC2209](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2209)
  - [RC Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#rc-servo)
  - [Solenoid](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#solenoid)
- - [Dynamixel Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#dynamixel-servo)
+ - [Dynamixel Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#dynamixel-servo-protocol-2)
  - [Unipolar](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#unipolar-motors)
 
 # Common Settings
@@ -432,11 +432,11 @@ Example YAML
 
 ## Dynamixel Servo (Protocol 2)
 
-![](https://github.com/bdring/FluidNC/wiki/images/XL430-W250.jpg)
+<img src="https://github.com/bdring/FluidNC/wiki/images/XL430-W250.jpg" width="200">
 
-This allows you to use Dynamixel servos that use the [Robotis Protocol 2](https://emanual.robotis.com/docs/en/dxl/protocol2/) as an axis motor. This has only been tested with model number XL430-W250 so far. The servo's count range is mapped to the mpos range. If your X axis servo has a count range from 0-4095, that would be mapped across the mpos range. If the range is 0-300 and you send G0X150 it will be told to go to count 2047.
+This allows Dynamixel Servo motors to be used as an axis motor. This document was written assuming XL430-250T servos were used, but other servo types that use [Robotis Protocol 2](https://emanual.robotis.com/docs/en/dxl/protocol2/) can probably be used (not tested). The servo's count range is mapped to the axis machine position (mpos) range. If your X axis servo has a count range from 0-4095, that would be mapped across the mpos range. If the range is 0-300 and you send G0X150 it will be told to go to count 2047.
 
-**Servo setup** The servos must be setup with Dynamixel software first. Each servo must have a unique id. The easiest way is to use the [Dynamixel Wizard](http://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_wizard2/) software. Here are the registers you probably want to set.
+**Servo setup** The servos must be setup with Dynamixel software first. The easiest way is to use the [Dynamixel Wizard](http://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_wizard2/) software. Here are the registers you probably want to set.
 
 | Address       | Name              | Value       | Description     |
 | ------------- | ----------------- | ----------- | --------------- |
@@ -449,7 +449,7 @@ This allows you to use Dynamixel servos that use the [Robotis Protocol 2](https:
 
 config values
 
-- **id:** Each must have unique id
+- **id:** Each must have a unique id
 - **uart:** (only define for the first motor)
   - **baud:** This should match the programmed baud of the servos. 1000000 is recommended. 
 - **count_min:** This is the location on the servo for the lower end of the mpos range
@@ -457,9 +457,11 @@ config values
 
 **Direction reversal** Swap the count_min: and count_max: values.
 
-**Homing** The servo will immediately go to the homing/mpos location of the axis. 
+**Homing** The servo will immediately go to the homing/mpos_mm location of the axis. 
 
-**Enable** The servos will disable whenever the motors disable (see idle_ms). When they are disabled, you can move them by hand and the mpos will track the movement.
+**Enable** The servos will disable whenever the motors disable (see the idle_ms config value). When they are disabled, you can move them by hand and the mpos will track the movement.
+
+Example config section 
 
 ```yaml
   x:

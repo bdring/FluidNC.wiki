@@ -14,12 +14,13 @@ List of spindles on this page
  - [0-10V](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#0-10v)
  - [BESC](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#besc)
  - [DAC](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#dac)
- - [H2A RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#h2a-RS485)
- - [Huanyang RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#huanyang-RS485)
- - [YL620 RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#yl620-RS485)
- - [H100 RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#h100-rs485)
- - [P2 Series RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#p2-series-inverters-rs485)
- - [NowForever RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#nowforever-rs485)
+ - [VFD (RS485)](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup/#vfd-rs485)
+   - [H2A RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#h2a-RS485)
+   - [Huanyang RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#huanyang-RS485)
+   - [YL620 RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#yl620-RS485)
+   - [H100 RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#h100-rs485)
+   - [P2 Series RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#p2-series-inverters-rs485)
+   - [NowForever RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#nowforever-rs485)
  - [Laser](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#laser)
  - [Relay](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#relay)
  - [PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwm)
@@ -98,6 +99,12 @@ DAC:
   tool_num: 100
   speed_map: 0=0.000% 255=100.000%
 ```
+
+## VFD (RS485)
+
+These spindles are controlled via a RS485 connection. They are a little more complicated to setup, but they offer several advantages. They constantly monitor the spindle. If it appears the spindle is not working at the specified speed, the job will be stopped. It is important that the VFD is fully powered on before the the ESP32 is powered on. Some take several seconds before they are ready to communicate. Do not power cycle the VFD when the ESP32 is on. It may interrupt the communications and cause problems. 
+
+Note: Most VFD can also be controlled by a 0-10V signal.
 
 ### Huanyang (RS485)
 

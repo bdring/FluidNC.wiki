@@ -9,7 +9,7 @@ This document is incomplete and evolving daily.
     - DRV8825 
     - A4988 
     - [TB67S249FTG](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#tb67s249ftg-stepstick)
- - [Trinamic Drivers](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#trinamic-drivers)
+ - [Trinamic Drivers](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#trinamic-drivers)
    - SPI
       - [TMC2130](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2130) 
       - [TMC5160](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#spi-controlled-tmc2130-and-tmc5160)

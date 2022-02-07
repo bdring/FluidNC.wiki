@@ -9,11 +9,13 @@ This document is incomplete and evolving daily.
     - DRV8825 
     - A4988 
     - [TB67S249FTG](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#tb67s249ftg-stepstick)
- - Trinamic 
-    - [TMC2130](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2130) 
-    - [TMC5160](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#spi-controlled-tmc2130-and-tmc5160)
- - [Trinamic UART](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#uart-controlled)
-    - [TMC2209](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2209)
+ - [Trinamic Drivers](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#trinamic-drivers)
+   - SPI
+      - [TMC2130](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2130) 
+      - [TMC5160](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#spi-controlled-tmc2130-and-tmc5160)
+   - UART
+      - [Trinamic UART](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#uart-controlled)
+      - [TMC2209](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2209)
  - [RC Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#rc-servo)
  - [Solenoid](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#solenoid)
  - [Dynamixel Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#dynamixel-servo-protocol-2)
@@ -122,6 +124,10 @@ TB67S249FTG example config
 
 
 # Trinamic Drivers
+
+Trinamic drivers have many features that can be set by FluidNC. These drivers are typically completely powered by the motor voltage. Vcc pins are only used for I/O voltage reference. Therefore the motor voltage must be on at all times to use these. The ESP32 can often be powered by the USB connection, but the motors cannot. If the motor voltage is not present at turn on or is ever lost, the motors will lose their programmed values.
+
+Note: You can buy some Trinamic drivers on modules in "stand alone" or "stepstick" mode. These cannot be setup by FluidNC and you should configure them as [stepstick](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#stepstick) drivers.   
 
 ## SPI Controlled (TMC2130 and TMC5160)
 

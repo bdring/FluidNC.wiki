@@ -1,24 +1,34 @@
 ## FluidNC Controller Design Best Practices
 
-### ESP32
+## ESP32
 
 The ESP32 must be the dual core 240MHz version (ESP32-S2). Any memory size above 4Meg will work. Currently the pre-compiled version will only use 4Meg. The rest of the memory will not be accessible unless you compile yourself with a custom partition. Ask on discord about this.
 
-##### ESP32-S3
+### ESP32-S3
 
 We do not support that new chip yet. The libraries we use do not support it. We want to support it as soon as possible. 
 
-##### Module vs. Devkit.
+### Module vs. Devkit.
 
 The DevKit mounted in a socket is recommended for first time controller designers. It is cheap and easy to replace. The module is complicated and very layout sensitive.
 
-##### Module layout guidelines
+### Module layout guidelines
 
 Typically the antenna should hang over the edge of the board. If it must be on the PCB be sure there is no copper under the antenna section by as wide a margin as possible.
 
 The USB connections (D- and D+) to the USB/Serial chip should be as short as possible and equal lengths. 
 
-##### 5V
+### Antennas
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/ESP32_DevKitC-UE.png" width="250">
+
+The built in PCB antenna of standard modules is generally good enough. If you need more range, you can get a module with an antenna. The modules typically have a "U" in the part number, like ESP32-DevKitC-32UE.
+
+The antenna connector is usually an IPEX type. You need an adapter cable to something larger like an SMA connector for the antenna.
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/ipex_antenna.png" width="200">
+
+### 5V
 
 Be careful that the USB 5V is not overloaded. Consider a diode that allows the main 5V to power the ESP32, but the USB cannot power the rest of the controller.
 
@@ -54,15 +64,15 @@ I have not found good documentation on this, but often I seen outputs turn on wh
 
 ### Inputs
 
-##### Voltage
+#### Voltage
 
 The ESP32 is a 3.3V part. Do not input 5V to the gpio or it will eventually break.
 
-##### Pulling Resistors
+#### Pulling Resistors
 
 Pins 36 through 39 do not have internal pull up or pulldown capability. You should add them to your controller. The internal pulling resistors, where they do exist. are quite high. You may want to add 5k-10k of additional external pullups. (carefully: See pin details above)
 
-##### Electrical debouncing, noise and spikes
+#### Electrical debouncing, noise and spikes
 
 There is no firmware debouncing at this time. Controllers should have have circuits to mitigate noise on all inputs. A simple R/C filter usually does it, but adding schmitt triggers or optos can help as well.
 

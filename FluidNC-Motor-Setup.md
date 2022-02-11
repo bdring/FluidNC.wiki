@@ -29,7 +29,7 @@ This is an important section for the motors.
 
 - **engine:** This is the method the steps are generated in firmware. The supported types are **RMT**, **TIMED**, **I2SO_STATIC** and **I2SO_STREAM**. RMT only works with native ESP32 gpio pins. The I2S types only works with I2SO pins. **I2SO_STATIC** is more tightly integrated with the timing of the motion engine and **I2SO_STREAM** is faster. **I2SO_STREAM** automatically switches to **I2SO_STATIC** when needed to react precisely to external inputs for things like probing and homing. **I2SO_STREAM** is generally best for most users.  **TIMED** is not very efficient and is typically not used.  All of your step pins must be compatible with the stepping/engine type you use.
 - **idle_ms:** If this value is 0-254, the disable pin signals will activated that many milliseconds after the the last step is completed. 255 means the motors will stay enabled. Most people would typically use 255. You can manually disable the motors with the $MD command.
-- **pulse_us:** This is the duration of the step pulse.
+- **pulse_us:** This is the duration of the step pulse. Keep in mind that making a long pulse duration will limit the max speed.
 - **dir_delay_us:** This is the delay needed between a direction change and a step pulse. Many drivers do not need a delay here.
 - **disable_delay_ms:** Some motors need a delay from when they are enabled to when they can take the first step.
 

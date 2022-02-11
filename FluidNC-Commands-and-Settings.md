@@ -8,6 +8,8 @@ Commands are used for actions (like homing or disabling motors) or retrieve info
 
 ### Commands
 
+- $FakeLaserMode or $32
+- $Startup/Show or $SS
 - $Settings/Restore or $RST
 - $GCode/StartupLines or $N
 - $Build/Info or $I
@@ -17,16 +19,16 @@ Commands are used for actions (like homing or disabling motors) or retrieve info
 - $Home/A or $HA
 - $Home/Z or $HZ
 - $Home/Y or $HY
-- **$Home/X or $HX** Home the X axis only
-- **$Motor/Disable or $MD** Disable all axes. Or you can disable them by letter, like $MD=X to disable the X axis. All axes will automatically enable when any motion command is received. 
-- **$Home or $H** Home all axes as the cycles are setup in the YAML file
+- $Home/X or $HX
+- $Motor/Disable or $MD
+- $Home or $H
 - $GCode/Offsets or $#
 - $Settings/Stats or $V
 - $Settings/Erase or $NVX
 - $Alarm/Disable or $X
 - $GCode/Check or $C
-- $GCode/Modes or $G. It will return a string like this `[GC:G0 G54 G17 G21 G90 G94 M5 M9 T0 F0 S0]` 
-- **$Errors/List or $E** Use to show the meaning of errors. $E will show you them all. $E=3 will tell you what error 3 means.
+- $GCode/Modes or $G
+- $Errors/List or $E
 - $Alarms/List or $A
 - $Commands/List or $CMD
 - $Settings/ListChanged or $SC
@@ -38,6 +40,9 @@ Commands are used for actions (like homing or disabling motors) or retrieve info
 - $State or $T
 - $Help or $
 - $Config/Dump or $CD
+- $Xmodem/Send or $XS
+- $Xmodem/Receive or $XR
+- $Channel/Info or $CI
 - $WebUI/Help or $ESP
 - $WebUI/Help or $ESP0
 - $WebUI/List or $ESP400
@@ -48,7 +53,7 @@ Commands are used for actions (like homing or disabling motors) or retrieve info
 - $SD/Delete or $ESP215 =file_or_directory_path
 - $SD/Run or $ESP220 =path
 - $SD/Show or $ESP221 =path
- -$LocalFS/Delete =path
+- $LocalFS/Delete =path
 - $LocalFS/ListJSON =path
 - $LocalFS/List =path
 - $LocalFS/Run or $ESP700 =path
@@ -59,6 +64,11 @@ Commands are used for actions (like homing or disabling motors) or retrieve info
 - $System/Control or $ESP444 =RESTART
 - $System/Stats or $ESP420
 - $Firmware/Info or $ESP800
+- $Notification/Send or $ESP600 =message
+- $Notification/Setup or $ESP610 =TYPE=NONE|PUSHOVER|EMAIL|LINE T1=token1 T2=token2 TS=settings
+- $Sta/Setup or $ESP103 =IP=ipaddress MSK=netmask GW=gateway
+- $System/IP or $ESP111
+- $WiFi/ListAPs or $ESP410
 
 ### Settings
 

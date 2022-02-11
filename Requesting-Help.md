@@ -44,9 +44,11 @@ entry 0x400806a8
 
 ### FluidNC Boot Messages
 
-When FluidNC boots, it sends out a bunch of messages that describe the firmware version and configuration. This is very helpful for someone trying to help you with your problem. The boot messages are sent to the the [USB/Serial](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage) port when FluidNC starts up. You cannot use the WebUI or other interfaces, because the boot process will be complete before you would be able to connect. Having a serial monitor ready when seeking support will save a lot of time. 
+When FluidNC boots, it sends out a bunch of messages that describe the firmware version and configuration. This is very helpful for someone trying to help you with your problem. The boot messages are sent to the the [USB/Serial](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage) port when FluidNC starts up. You cannot use the WebUI or other interfaces, because the boot process will be complete before you would be able to connect. Having a serial monitor ready when seeking support will save a lot of time.
 
-You can use the Arduino IDE Serial monitor or your favorite serial terminal to view these messages. There is a simple here that is specifically confiured to work with FluidNC.  You can click the reset button on the ESP32 module (preferred) or send **$Bye** via the serial monitor to force a reset to see the boot messages. It will look something like the text below. Please do not include any other text besides the [MSG .....] lines.
+If using the serial port is not possible, you can get a copy of the boot messages for the WebUI console with the **$Startup/Show** or **$SS** command.
+
+You can use the Arduino IDE Serial monitor or your favorite serial terminal to view these messages. There is a simple here that is specifically configured to work with FluidNC.  You can click the reset button on the ESP32 module (preferred) or send **$Bye** via the serial monitor to force a reset to see the boot messages. It will look something like the text below. Please do not include any other text besides the [MSG .....] lines.
 
 ```
 [MSG:INFO: FluidNC v3.2.4]

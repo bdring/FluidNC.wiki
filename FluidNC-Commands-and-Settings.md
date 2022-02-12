@@ -4,71 +4,73 @@ FluidNC commands and setting use a $<text> format. They can only be used in idle
 
 Commands are used for actions (like homing or disabling motors) or retrieve information (like gcode offsets). You can get a complete list of them with the **$CMD** command. Many commands have a full name format as well as a shorter version. Like $Gcode/Mode and $G. All standard Grbl $ commands are supported.
 
-**Note:** Details for each command will be added soon.
+**Note:** Details for each command will be added as time permits
 
 ### Commands
 
-- $FakeLaserMode or $32
-- **$Startup/Show or $SS** This command allows you to see the startup messages at any time. If you did not have a serial port connected at boot time, this is an alternate way to see those messages. Works from WebUI or any interface.
-- $Settings/Restore or $RST
-- $GCode/StartupLines or $N
-- $Build/Info or $I
-- $System/Sleep or $SLP
-- $Home/C or $HC
-- $Home/B or $HB
-- $Home/A or $HA
-- $Home/Z or $HZ
-- $Home/Y or $HY
-- $Home/X or $HX
-- $Motor/Disable or $MD
-- $Home or $H
-- $GCode/Offsets or $#
-- $Settings/Stats or $V
-- $Settings/Erase or $NVX
-- $Alarm/Disable or $X
-- $GCode/Check or $C
-- $GCode/Modes or $G
-- $Errors/List or $E
-- $Alarms/List or $A
-- $Commands/List or $CMD
-- $Settings/ListChanged or $SC
-- $Settings/List or $S
-- $Limits/Show or $Limits
-- $GrblNames/List or $L
-- $GrblSettings/List or $$
-- $Jog or $J
-- $State or $T
-- $Help or $
-- $Config/Dump or $CD
-- $Xmodem/Send or $XS
-- $Xmodem/Receive or $XR
-- $Channel/Info or $CI
-- $WebUI/Help or $ESP
-- $WebUI/Help or $ESP0
-- $WebUI/List or $ESP400
-- $WebUI/Set or $ESP401 =P=position T=type V=value
-- $Radio/State or $ESP115 =ON|OFF
-- $SD/Status or $ESP200
-- $SD/List or $ESP210
-- $SD/Delete or $ESP215 =file_or_directory_path
-- $SD/Run or $ESP220 =path
-- $SD/Show or $ESP221 =path
-- $LocalFS/Delete =path
-- $LocalFS/ListJSON =path
-- $LocalFS/List =path
-- $LocalFS/Run or $ESP700 =path
-- $LocalFS/Show or $ESP701 =path
-- $LocalFS/Format or $ESP710 =FORMAT
-- $LocalFS/Size or $ESP720
-- $Bye =RESTART
-- $System/Control or $ESP444 =RESTART
-- $System/Stats or $ESP420
-- $Firmware/Info or $ESP800
-- $Notification/Send or $ESP600 =message
-- $Notification/Setup or $ESP610 =TYPE=NONE|PUSHOVER|EMAIL|LINE T1=token1 T2=token2 TS=settings
-- $Sta/Setup or $ESP103 =IP=ipaddress MSK=netmask GW=gateway
-- $System/IP or $ESP111
-- $WiFi/ListAPs or $ESP410
+
+
+| Full Command              | Shortcut |                                                              |
+| ------------------------- | -------- | ------------------------------------------------------------ |
+| $FakeLaserMode            | $32      |                                                              |
+| $Startup/Show             | $SS      | This command allows you to see the startup messages at any time. If you did not have a serial port connected at boot time, this is an alternate way to see those messages. Works from WebUI or any interface. |
+| $Settings/Restore         | $RST     | This restores things to defaults values. <br />$RST=$ will restore settings<br />$RST=# Will restore the system offsets G%$, etc<br />$RST=* Restores everything above. |
+| $GCode/StartupLines       | $N       |                                                              |
+| $Build/Info               | $I       |                                                              |
+| $System/Sleep             | $SLP     |                                                              |
+| $Home                     | $H       | Homes all axes as set up in your config file.                |
+| $Home/X                   | $HX      | Home a single axis. This works for all XYZABC axes. This may be disable via the allow_single_axis config value. |
+| $Motor/Disable            | $MD      | You can also disable a single axis like $MD=X                |
+| $GCode/Offsets            | $#       | This show all the offsets G54-G59 G28, G30, G92 and the last probbe |
+| $Settings/Stats           | $V       |                                                              |
+| $Settings/Erase           | $NVX     |                                                              |
+| $Alarm/Disable            | $X       |                                                              |
+| $GCode/Check              | $C       |                                                              |
+| $GCode/Modes              | $G       |                                                              |
+| $Errors/List              | $E       | This lists the description of the error numbers. You can see specific number like $E=5 |
+| $Alarms/List              | $A       | This lists the description of the alarm numbers. You can see specific number like $A=5 |
+| $Commands/List            | $CMD     | This shows all the commands in this table                    |
+| $Settings/ListChanged     | $SC      |                                                              |
+| $Settings/List or $S      | $S       | Shows the value of all settings                              |
+| $Limits/Show or $Limits   | $Limits  |                                                              |
+| $GrblNames/List or $L     | $L       |                                                              |
+| $GrblSettings/List or $$  | $$       |                                                              |
+| $Jog                      | $J       |                                                              |
+| $State or $T              | $T       |                                                              |
+| $Help or $                | $        | List some basic commands. This is for Grbl compatibility.    |
+| $Config/Dump              | $CD      |                                                              |
+| $Xmodem/Send              | $XS      |                                                              |
+| $Xmodem/Receive           | $XR      |                                                              |
+| $Channel/Info             | $CI      |                                                              |
+| $WebUI/Help               | $ESP     |                                                              |
+| $WebUI/Help               | $ESP0    |                                                              |
+| $WebUI/List               | $ESP400  |                                                              |
+| $WebUI/Set                | $ESP401  |                                                              |
+| $Radio/State              | OFF      |                                                              |
+| $SD/Status or $ESP200     | $ESP200  |                                                              |
+| $SD/List                  | $ESP210  |                                                              |
+| $SD/Delete                | $ESP210  |                                                              |
+| $SD/Run                   | $ESP220  |                                                              |
+| $SD/Show or $ESP221 =path | $ESP221  |                                                              |
+| $LocalFS/Delete           |          | To delete a file from the localfs send $LocalFS/Delete=<filename> |
+| $LocalFS/ListJSON =path   |          |                                                              |
+| $LocalFS/List             |          | Use this to list the files on the localfs                    |
+| $LocalFS/Run              | $ESP700  | To run a gcode file from the localfs send $LocalFS/Run=<filename> |
+| $LocalFS/Show             | $ESP701  | To display a text file send $LocalFS/Show=<filename>         |
+| $LocalFS/Format           | $ESP710  | This reformates the LocalFS. You must add =FORMAT after the command as a verification that you really want to do it. $LocalFS/Format=FORMAT |
+| $LocalFS/Size             | $ESP720  |                                                              |
+| $Bye                      |          | Reboots the processor                                        |
+| $System/Control           | $ESP444  | Send $System/Control=RESTART to reboot the processor         |
+| $System/Stats             | $ESP420  |                                                              |
+| $Firmware/Info            | $ESP800  |                                                              |
+| $Notification/Send        | $ESP600  |                                                              |
+| $Notification/Setup       |          |                                                              |
+| $Sta/Setup                | $ESP103  |                                                              |
+| $System/IP                | $ESP111  |                                                              |
+| $WiFi/ListAPs             | $ESP410  |                                                              |
+|                           |          |                                                              |
+
+
 
 ### Settings
 

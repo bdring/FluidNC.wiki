@@ -2,14 +2,14 @@
 
 FluidNC commands and setting use a $<text> format. They can only be used in idle mode.
 
-Commands are used for actions (like homing or disabling motors) or retrieve information (like gcode offsets). You can get a complete list of them with the $CMD command. Many commands have a full name format as well as a shorter version. Like $Gcode/Mode and $G. All standard Grbl $ commands are supported.
+Commands are used for actions (like homing or disabling motors) or retrieve information (like gcode offsets). You can get a complete list of them with the **$CMD** command. Many commands have a full name format as well as a shorter version. Like $Gcode/Mode and $G. All standard Grbl $ commands are supported.
 
 **Note:** Details for each command will be added soon.
 
 ### Commands
 
 - $FakeLaserMode or $32
-- $Startup/Show or $SS
+- **$Startup/Show or $SS** This command allows you to see the startup messages at any time. If you did not have a serial port connected at boot time, this is an alternate way to see those messages. Works from WebUI or any interface.
 - $Settings/Restore or $RST
 - $GCode/StartupLines or $N
 - $Build/Info or $I

@@ -67,7 +67,7 @@ Commands are used for actions (like homing or disabling motors) or retrieve info
 | $Notification/Setup       |          |                                                              |
 | $Sta/Setup                | $ESP103  |                                                              |
 | $System/IP                | $ESP111  |                                                              |
-| $WiFi/ListAPs             | $ESP410  |                                                              |
+| $WiFi/ListAPs             | $ESP410  | This will show all the Wifi access points the ESP32 can see along with the strengths of the signals |               |
 |                           |          |                                                              |
 
 
@@ -81,5 +81,3 @@ You set the value by setting a value like this **$Config/Filename=test.yaml**. Y
 Settings have different types like integer, float, String and Enum. Enum is one of a list of values. You can see the valid type by sending something like **$Wifi/Mode=***. It will respond with **[MSG:INFO: Valid options: Off AP STA STA>AP]**.
 
 The list of settings depends whether your firmware was compiled for WiFi or Bluetooth. Below is a list of all settings.
-
-1

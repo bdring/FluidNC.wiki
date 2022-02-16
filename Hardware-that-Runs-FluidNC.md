@@ -92,6 +92,17 @@ If you would like to add to this list, please let me know via an [issue](https:/
 
 ***
 
+### Root Controller
+
+- **Open Source:** [Yes](https://github.com/RootCNC/Root-Controller-ISO)
+- **Project Supporter:** No
+- **For Sale:** [Yes](https://rootcnc.com/product-category/electronics/)
+- **Description:** Fully isolated 6 Axis motion controller specifically design to drive external stepper motor drivers. includes isolated inputs (x10), USB, RS485, MOSFETs Output (x3), Relay outputs (x3) and a non isolated Laser port. SD card.
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/RootControllerISO-R2.0_clipped_rev_1.png" width="500">
+
+***
+
 ### xPro V5
 
 - **Open Source:** No

@@ -52,6 +52,34 @@ stepping:
   disable_delay_us: 0
 ```
 
+## Axis level config
+
+Each axis section starts with the axis letter. There are several config values at this level.
+
+  - **steps_per_mm:** This is a float value for the resolution of the axis. These are steps from the perspective of the controller. If you have a microstepping driver, you should multiply the motor steps by that value. 
+  - **max_rate_mm_per_min:**
+  - **acceleration_mm_per_sec2:**
+  - **max_travel_mm:** This value is the working range of the axis. It is measured from the position after the axis done pulling off the switch to the other end of travel. If you have a limit switch at the other end of travel and use hard limits, you should set the travel a little less, so the soft limit will take effect before the switch is touched.
+  - **soft_limits:** Soft limits prevent commands that would cause the machine to exceed the travel. Jog commands will be constrained in this mode, so it is not possible to get a soft limit alarm while jogging. The jog will stop before the ends of travel.
+
+Example
+
+
+```yaml
+x:
+  steps_per_mm: 800.000
+  max_rate_mm_per_min: 4500.000    
+  acceleration_mm_per_sec2: 100.000
+  max_travel_mm: 180.000
+  soft_limits: true
+```
+
+## Homing Section
+
+See this [page](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing).
+
+# Motor Types
+
 ## standard_stepper:
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/external_driver.png" width="300">

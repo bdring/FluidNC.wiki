@@ -13,7 +13,7 @@ With FluidNC you are free to setup the machine range any way you like. It can be
 All things that affect the machine space and homing are in the config file and are listed below.
 
 - **axes/x/max_travel_mm** The usable length of the axis
-- **axes/x/homing/mpos_mm** This is the position of the switch in machine space. When the switch is touched, the machine will set the machine position to this value.
+- **axes/x/homing/mpos_mm** This is the position of the switch in machine space. When the switch is touched, the machine will back off the pulloff amount and set the machine position to this value.
 - **axes/x/homing/positive_direction** The direction the axis travel to find the home switch
 
 This item also comes into play. 

@@ -15,7 +15,7 @@ These key are for the axis. Even if an axis more than one motor, it still homes 
  - **cycle:** This puts the axis on a homing cycle. Homing cycles allow you to home one axis at a time or group a few axes into a single cycle. Active cycles start at 1. Anything lower than 1 will be an inactive cycle and no homing will occur with $H. Typically you would put the Z axis one cycle 1 and the other axes or higher cycles.
  - **allow_single_axis:** Default is true. Set to false to block the single axis homing command for the axis. This blocks the $H\<axis\> command for this axis. This should be set to false if you do not have limits switches. It can also be used to prevent users from homing single axes.
  - **positive_direction:** This controls the direction the axis homes. If this true it will home in the positive direction. Positive means moving towards a higher position value.
- - **mpos_mm** This sets the machine position of the homing switch. If you want the machine position to be zero at the switch set this to zero. Keep in mind the homing direction and the pulloff_mm values when you choose this number. It might be a little confusing, but it is a very powerful feature.
+ - **mpos_mm** This sets the machine position after homing and switch pulloff.
  - **seek_mm_per_min:** This is usually a faster rate to do the initial seeking of the switch
  - **feed_mm_per_min** The speed the axis will move to the switch to set the location
  - **settle_ms:** The sets the amount of time the machine will pause between moves to allow the machine to settle. A few milliseconds is typically good. 
@@ -46,7 +46,7 @@ The affects the specific motor doing the homing. It allows you to define differe
 - **limit_pos_pin** This is the pin used for the limit switch in the positive direction of travel 
 - **limit_all_pin** Use this if you are using one switch input for more than one switch. The drawback to using switches at both ends on one input, is if a switch is activated before homing. It does not know which one, so it cannot pull off. You must do it manually.
 - **hard_limits** This is used to apply hard limits to to all the switches on this motor. Hard limits force an alarm mode, with all motion stopped when a limit switch is touched. It is a rapid uncontrolled stop that will lose position. You should rehome the machine after a hard limit alarm.
-- **pulloff_mm:** This sets how far the motor will back off of the switch after touching. If you have a 2 motor axis and your switches are not accurately alighned, you can give each axis a slightly different value.
+- **pulloff_mm:** This sets how far the motor will back off of the switch after touching. If you have a 2 motor axis and your switches are not accurately aligned, you can give each axis a slightly different value.
 
 ```yaml
 motor0:
@@ -59,7 +59,7 @@ motor0:
 
 ### Soft and Hard Limits
 
-These control whether you can move the axis past its endpoints. You can or none, either or both of these features.
+These control whether you can move the axis past its endpoints. You can use none, either or both of these features.
 
 Hard limits use switches to stop the motion when you get to an end. It only works if you have switches at the both ends. If it hits a switch motion is immediately stopped, an alarm is given and accurate position is lost. You must rehome. Since they are controlled by switches this is defined at the same level as the switches.
 
@@ -98,7 +98,7 @@ Limit  Axes: xyz              (Axes x,y, & z have limit switch pins defined in t
 ```
 
 ### Axis Squaring
-  
+
 Axis squaring uses 2 homing switches to make sure the axis is squared during homing. It requires 2 motors and a separate switch input for each side. If it sees this in the config file, squaring will be used. This allows us to use a stress free method. This means no side will move without the other if it does not have to. If your axis starts out square, it will never be pulled out of square (stressed) during the squaring.
 
 The above method assumes your switches are mounted squarely. That is definitely the ideal setup. If this is not the case, you can use **pulloff_mm** settings in the config file to compensate for this. This is the amount the motor reverses after touching the switch. By using different values for each motor, you can compensate for misaligned switches.  
@@ -164,5 +164,4 @@ This configuration is not allowed in FluidNC. We use a stress free squaring meth
 ## Trouble Shooting
 
 If you get strange behavior, you might need pull up or pull down resistors. External ones in the 3k-10k range work well. You can also apply ESP32 ones to many pins in firmware with the **:pu** or **:pd** [pin attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes). It is a good practice to put these in your config file even if you have external ones, so people reading your file will know. 
-
 

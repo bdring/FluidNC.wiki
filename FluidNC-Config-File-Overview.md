@@ -61,9 +61,15 @@ The $CD command can also save changes to a file. $CD=<filename> saves the curren
 
 Be sure there is enough room for the file before saving. The ESP32 does not have a lot of space. It can only hold 2-3 YAML files at a time. Check the free space before saving with a **$localfs/list** command. 
 
-### Units
+### Names and Units
 
-All units of length are in mm. All feed rates are in mm/min. All durations will be specified at the end of the keyword name (example: the units for key **delay_ms:** are milliseconds) . For integer numbers you should not include a decimal point. For floating point values, you must include a decimal point.
+All names should include a suffix that describes the units or type. Examples...
+
+- **step_pin:** All pins should have _pin as the suffix
+- **pulse_us:** All values of time shall include the unit like _ms or _us
+- **max_travel_mm** All values of length shall be specified in millimeters.
+- **r_sense_ohms**
+- **run_amps** Run current in amps 
 
 ### Default values
 

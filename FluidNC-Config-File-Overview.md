@@ -63,7 +63,7 @@ Be sure there is enough room for the file before saving. The ESP32 does not have
 
 ### Names and Units
 
-All names should include a suffix that describes the units or type. Examples...
+All config item names should include a suffix that describes the units or type. Examples...
 
 - **step_pin:** All pins should have _pin as the suffix
 - **pulse_us:** All values of time shall include the unit like _ms or _us

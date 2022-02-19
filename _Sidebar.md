@@ -35,6 +35,7 @@
    - [FAQ](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ)
   - [Discord Server](https://discord.gg/vGhne3QmFZ)
   - [Requesting Help](https://github.com/bdring/FluidNC/wiki/Requesting-Help)
+  - [Help with switches and homing](https://github.com/bdring/FluidNC/wiki/Help-with-Switch-Problems)
   - [Controller Design Guidelines](https://github.com/bdring/FluidNC/wiki/Controller-Design-Best-Practices)
 - Development
   - [Roadmap and Worklog](https://github.com/bdring/FluidNC/projects/1)

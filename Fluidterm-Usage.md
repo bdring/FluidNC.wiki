@@ -8,7 +8,7 @@ Fluidterm is a very simple serial terminal that makes it a little easier to inte
 
 Fluidterm automatically puts FluidNC into character echo mode when started or resetting with **CTRL+R**. This is essential to use the [advanced terminal mode](https://github.com/bdring/FluidNC/wiki/Serial-Terminals#advanced-terminal-mode) of FluidNC.
 
-If you restart the controller using the **$Bye** command, via a CPU reset button or after a crash, you will need to send a key to restart the echo. Otherwise you will not see the typed characters. The tab key works well for this. 
+If you restart the controller using a method other than sending **CTRL+R**, like  the **$Bye** command, via a CPU reset button or after a crash, you will need to send a key to restart the echo. Otherwise you will not see the typed characters. The tab key works well for this. 
 
 ### Reseting the ESP32
 

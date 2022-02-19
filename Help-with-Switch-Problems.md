@@ -8,6 +8,8 @@ The active/inactive status of all switches can be checked with the "?" command. 
 <Run|MPos:351.154,0.000,-135.983,10.477|FS:1200,0|Pn:X>
 ```
 
+Active means the switch is in the position that reports the event. Normally closed and normally will each have an active state.
+
 The **Pn:X** part will only show if at least one switch is active. In this case, the X limit switch is currently being read in the active state. Every switch can be checked. These are the possible switches you could see **PXYZABCDRHS**
 
 - P = Probe
@@ -43,6 +45,13 @@ If your switches are reporting inverted from what you expect you can change the 
 ### Switch Pull Ups
 
 Note: a few I/O pins (34 through 39) require external pull ups (or down) resistors. If you do not have resistors on these pins, the I/O pin will "float" and not have a deterministic" state when the switch contacts are open. Most ESP32 CNC controller PCBs, that use these pins have a pull up installed already.
+
+### Startup Issues
+
+Many switches are checked by default on startup and others are optionally checked on startup. The control and macro switches are always checked. The machine cannot run with these active. There is no reason for them to be on continuously and must be not be active before using the machine. Other switches such as the probe and limits are optionally checked. See these settings.
+
+- **check_limits:** (under **start** section)
+- **check_mode_start** (under **probe** section)
 
 ### Homing
 

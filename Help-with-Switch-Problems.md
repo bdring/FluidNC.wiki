@@ -91,7 +91,7 @@ Here is a  test plan. Read **all** the items before you try anything.  Do each s
 - Send **$HX**. The machine should slowly move in the direction of travel towards the switch.
 
   - If it moves only 5mm and stops with an alarm, you most likely had the switch active before you started to home. It was trying to pulloff the switch
-  - It it moves the wrong direction, more than 5mm it means your homing direction is wrong. Change the value of the **positive_direction:** config item for the axis.
+  - If it moves the wrong direction, more than 5mm it means your homing direction is wrong. Change the value of the **positive_direction:** config item for the axis.
   - If it is moving towards the switch, let it continue. If you can safely touch the switch by hand, try it by quickly touching and releasing the switch. The motion should stop and pull off. If that worked, try it again and allow the machine to activate the switch.
 
   

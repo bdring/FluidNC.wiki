@@ -13,8 +13,8 @@ An IO pin can only be used once. You can use parallel or series wiring for multi
 These key are for the axis. Even if an axis more than one motor, it still homes towards one end and at a specific speed.
 
  - **cycle:** This puts the axis on a homing cycle. Homing cycles allow you to home one axis at a time or group a few axes into a single cycle. Active cycles start at 1. Anything lower than 1 will be an inactive cycle and no homing will occur with $H. Typically you would put the Z axis one cycle 1 and the other axes or higher cycles.
- - **allow_single_axis:** Default is true. Set to false to block the single axis homing command for the axis. This blocks the $H\<axis\> command for this axis. This should be set to false if you do not have limits switches. It can also be used to prevent users from homing single axes.
- - **positive_direction:** This controls the direction the axis homes. If this true it will home in the positive direction. Positive means moving towards a higher position value.
+ - **allow_single_axis:** Default is true. Set to false to block the single axis homing command for the axis. This blocks the $H\<axis\> command for this axis. This should be set to false if you do not have limits switches. It can also be used to prevent users from homing single axes. A single axis home unlocks the machine even though other axes may not be homed. Soft limits are only accurate on homed axes and will not protect a machine that has not homed all axes.
+ - **positive_direction:** This controls the direction the axis homes. If this true it will home in the positive direction. Positive means moving towards a higher position value. 
  - **mpos_mm** This sets the machine position after homing and switch pulloff.
  - **seek_mm_per_min:** This is usually a faster rate to do the initial seeking of the switch
  - **feed_mm_per_min** The speed the axis will move to the switch to set the location

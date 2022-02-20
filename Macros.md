@@ -1,6 +1,6 @@
 # Macros
 
-Macros can be used to execute some commands with the click of a button. These commands can be most gcode and FluidNC commands including running a file from the SD card. If you have more than one command, separate them with an ampersand "&". Note that the use of "&" to split a line into two GCode commands only works for startup lines; it is not a general GCode feature.
+Macros can be used to execute some commands with the click of a button. These commands can be most gcode and FluidNC commands including running a file from the SD card. If you have more than one command, separate them with an ampersand "&". **The use of "&" to split a line into multiple GCode commands only works for startup lines; it is not a general GCode feature.**
 
 Examples
 

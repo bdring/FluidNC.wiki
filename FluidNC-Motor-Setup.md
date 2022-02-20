@@ -301,7 +301,7 @@ daisy chain example
     stallguard: 0
     stallguard_debug: false
     toff_disable: 0
-    toff_stealthchop: 5
+    toff_stealthchop: 3
     toff_coolstep: 3
     run_mode: StealthChop
     homing_mode: StealthChop

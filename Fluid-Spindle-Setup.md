@@ -9,8 +9,7 @@ Common config items
   - With 1 Spindle: It does not matter what the value is, but set it to 0.
   - With Multiple Spindles: Set the first spindle to 0 and the other spindles at higher values. Each spindle should have a unique number. If you have a relay spindle with **tool_num: 0** and a laser with **tool_num: 100**, all tool numbers from 0 to 100 will use the relay and all tool numbers from 100 to 255 will use the laser. Send M6T100 to use the laser. 
 
-
-List of spindles on this page
+## List of spindles on this page
  - [0-10V](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#0-10v)
  - [BESC](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#besc)
  - [DAC](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#dac)
@@ -407,6 +406,16 @@ PWM:
   tool_num: 0
   speed_map: 0=0% 10000=100%
 ```
+
+### Using multiple spindles
+
+You can define as many as your hardware will support. They will act totally independently. You must use separate I/O pins for each one. Simply add each spindle definition to the config file. Each must have a unique **tool_num:**
+
+You switch between tools with the tool change gcode (M6). **M6 T2** would switch to the spindle that covers tool number 2. If the spindles are offset, you will need to deal with that. [See more here](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup/#using-multiple-spindles)
+
+- The simplest way to to rezero the new spindle. 
+- You could use a separate coordinate system like G54 for one spindle and G55 for another.
+- You could create a little macro that zeros the machine based on the known offset, like move to zero, move the offset amount and rezero.
 
 ### Troubleshooting
 

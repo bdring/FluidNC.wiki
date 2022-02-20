@@ -163,6 +163,8 @@ TB67S249FTG example config
 
 Trinamic drivers have many features that can be set by FluidNC. These drivers are typically completely powered by the motor voltage. Vcc pins are only used for I/O voltage reference. Therefore the motor voltage must be on at all times to use these. The ESP32 can often be powered by the USB connection, but the motors cannot. If the motor voltage is not present at turn on or is ever lost, the motors will lose their programmed values.
 
+We are not experts on these drivers. We use a third party open source library ([TMCStepper](https://github.com/teemuatlut/TMCStepper)) to control them. We do not know the best register settings for them. Many of them will be specific to your machine and motors. You will have to experiment. They are generally great drivers, but temperamental. Please don't expect the FluidNC developers to solve your issues with these motors.
+
 Note: You can buy some Trinamic drivers on modules in "stand alone" or "stepstick" mode. These cannot be setup by FluidNC and you should configure them as [stepstick](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#stepstick) drivers.   
 
 ## SPI Controlled (TMC2130 and TMC5160)

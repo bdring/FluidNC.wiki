@@ -323,6 +323,8 @@ Here is a chart for the current. Most modules use a 0.075Ohm resistor, so for th
 
 ## tmc_2209:
 
+[Datasheet](https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2209_Datasheet_V103.pdf)
+
 TMC2209 drivers need a step_pin and a direction_pin. They can either use an disable_pin: or enable via UART with a `use_enable: true` in the config file. 
 
 You must define pins for the uart, but under the first motor.

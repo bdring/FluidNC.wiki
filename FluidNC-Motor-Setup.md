@@ -292,6 +292,8 @@ daisy chain example
 
 ### tmc_5160
 
+[Datasheet](https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC5160A_Datasheet_Rev1.14.pdf)
+
 ```yaml
   tmc_5160:
     cs_pin: gpio.17

@@ -72,3 +72,9 @@ and the escape character % must itself be escaped:
 ### Ignored config file items
 
 If you get a message like **WARN: Ignored key \<keyname\>** it means that the name of the key is wrong or it is in the wrong place. It may be a valid key name, but if it is not under the right section with the proper indent level it will be ignored. Check the spelling, location and indent of the key in the message.
+
+### Config file warning: \<Pin\> does not support \<something\>
+
+The ESP32 pins are quite flexible but some have restrictions. If you get a warning like  like "[MSG:WARN: gpio.34 does not support :pu attribute]" it means you are asking a pin to do something it cannot do. In the example the pin does not support the pull up attribute. You can [see this page](https://github.com/bdring/FluidNC/wiki/ESP32-Pin-Reference) to details of the ESP32 pins.
+
+I2SO expansion pins are very restricted and can only do digital (On/Off) output. 

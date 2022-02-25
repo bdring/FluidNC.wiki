@@ -60,7 +60,7 @@ If you use HC at 5V supply
 
 **Startup States**
 
-I have not found good documentation on this, but often I seen outputs turn on while the firmware boots. This is typically faction of a second. A pull down on the I2S_BCK line appears to help but is not foolproof. Be careful about what you control with this outputs.
+I have not found good documentation on this, but often I seen outputs turn on while the firmware boots. This is typically fraction of a second. A pull down on the I2S_BCK line appears to help but is not foolproof. Be careful about what you control with this outputs.
 
 ### Inputs
 

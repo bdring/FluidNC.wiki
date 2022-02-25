@@ -1,5 +1,7 @@
 <img src="https://github.com/bdring/FluidNC/wiki/images/3axis_probe.jpg" width="300">
 
+[image credit](https://makerparts.ca/products/makerparts-xyz-touch-plate?variant=16094253580382)
+
 ### Config File
 
 **check_mode_start:** This will force a probe check before a probe is started.

@@ -1,5 +1,11 @@
 # Probe
 
+
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/3axis_probe.jpg" width="200">
+
+
+
 **check_mode_start:** This will force a probe check before a probe is started.
 
 ```yaml

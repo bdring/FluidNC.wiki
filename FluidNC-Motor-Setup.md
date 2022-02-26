@@ -110,7 +110,7 @@ See this page for [important information step pulse timing](https://github.com/b
 - **ms1_pin**: This is used to set a voltage to the MS1 pin of the stepstick driver socket. You should specify the active state. This is the state that the pin will be set to. This is typically used to set the microstepping level. Most basic controllers do not route this pin to the controller and use a jumper instead. Example **ms3: i2so.3:high**
 - **ms2_pin**: see above
 - **ms3_pin**: see above. Note: the 6 Pack controller does use this pin.
-- **reset_pin**: A pin on many stepstick controllers. This can be used to set an initial state. 
+- **reset_pin**: A pin on many stepstick controllers. This pin is only used to set the state of the pin at turn on. It does not do any active features at this time. 
 
 example
 

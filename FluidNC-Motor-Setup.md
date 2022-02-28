@@ -40,6 +40,7 @@ This is an important section for the motors.
 - **pulse_us:** This is the duration of the step pulse. Keep in mind that making a long pulse duration will limit the max speed.
 - **dir_delay_us:** This is the delay needed between a direction change and a step pulse. Many drivers do not need a delay here.
 - **disable_delay_ms:** Some motors need a delay from when they are enabled to when they can take the first step.
+- **segments:** (New) This sets the number of segment buffers. You should leave this at the default of 6, unless you are trying to fine tune a special application.
 
 config file example
 

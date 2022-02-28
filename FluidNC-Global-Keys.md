@@ -11,6 +11,7 @@ These are keys (not group names) at the top level. Is does not matter where you 
 - **report_inches:** Boolean, set to true for inches and false for millimeters
 - **enable_parking_override_control:** This allows you to override the parking feature via gcode. When true M56 P0 disables parking and M56 P1 enables it
 - **use_line_numbers:** Allow FluidNC to use line numbers in gcode
+- **planner_blocks:** (New) This sets the number of blocks used in the planner. You should level it at the default of 16 unless you are tuning for a special application.
 
 
 Example
@@ -24,5 +25,6 @@ verbose_errors: false
 report_inches: false
 enable_parking_override_control: false
 use_line_numbers: false
+planner_blocks: 16
 ```
 

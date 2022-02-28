@@ -52,7 +52,18 @@ stepping:
   disable_delay_us: 0
 ```
 
-## Axis level config
+## Axes level config
+
+- **shared_stepper_disable_pin** This is a pin that is wired to multiple motor drivers (typically all). This toggles with the motor enable/disable feature. You can also assign pins at the individual motor level. 
+- **shared_stepper_reset_pin:** This is a pin that is wired to multiple motor drivers. This is a feature commonly found on stepstick driver sockets. Currently this only sets the voltage at turn on and it stays that way. You can also assign pins at the individual motor level.
+
+```yaml
+axes:
+  shared_stepper_disable_pin: NO_PIN
+  shared_stepper_reset_pin: NO_PIN
+```
+
+## Axis letter level config
 
 Each axis section starts with the axis letter. There are several config values at this level.
 

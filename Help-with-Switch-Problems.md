@@ -8,18 +8,18 @@ The active/inactive status of all switches can be checked with the "?" command. 
 <Run|MPos:351.154,0.000,-135.983,10.477|FS:1200,0|Pn:X>
 ```
 
-Active means the switch is in the position that reports the event. Normally closed and normally will each have an active state.
+Active means the switch is in the position that reports the event. Normally closed and normally open will each have an active state.
 
-The **Pn:X** part will only show if at least one switch is active. In this case, the X limit switch is currently being read in the active state. Every switch can be checked. These are the possible switches you could see **PXYZABCDRHS**
+The **Pn:X** part will only show if at least one switch is active. In this case, the X limit switch is currently being read in the active state. Every switch can be checked. These are the possible switches you could see:
 
-- P = Probe
-- XYZABC = The axis limit switches. The axis letter will show if any of the switches used for that switch are active.
-- D = Door
-- R = Reset
-- H = Hold
-- S = Start
+- **P** = Probe
+- **XYZABC** = The axis limit switches. The axis letter will show if any of the switches used for that switch are active.
+- **D** = Door
+- **R** = Reset
+- **H** = Hold
+- **S** = Start
 
-Check all your switches in in the active and inactive states and make sure the status query response show the correct status in both states. 
+Check all your switches in the active and inactive states and make sure the status query responses show the correct status in both states. 
 
 There is also the **$Limits/Show** or **$Limits** command. This will send the limit switch status every 500ms. Send **!** to stop it. 
 
@@ -44,11 +44,11 @@ If your switches are reporting inverted from what you expect you can change the 
 
 ### Switch Pull Ups
 
-Note: a few I/O pins (34 through 39) require external pull ups (or down) resistors. If you do not have resistors on these pins, the I/O pin will "float" and not have a deterministic" state when the switch contacts are open. Most ESP32 CNC controller PCBs, that use these pins have a pull up installed already.
+Note: a few I/O pins (34 through 39) require external pull ups (or down) resistors. If you do not have resistors on these pins, the I/O pin will "float" and not have a "deterministic" state when the switch contacts are open. Most ESP32 CNC controller PCBs, that use these pins have a pull up installed already.
 
 ### Startup Issues
 
-Many switches are checked by default on startup and others are optionally checked on startup. The control and macro switches are always checked. The machine cannot run with these active. There is no reason for them to be on continuously and must be not be active before using the machine. Other switches such as the probe and limits are optionally checked. See these settings.
+On startup many switches are checked by default while others are optionally checked. The control and macro switches are always checked. The machine cannot run with these active. There is no reason for them to be on continuously and they must not be active before using the machine. Other switches such as the probe and limits are optionally checked. See these settings.
 
 - **check_limits:** (under **start** section)
 - **check_mode_start** (under **probe** section)
@@ -57,7 +57,7 @@ Many switches are checked by default on startup and others are optionally checke
 
 Homing is controlled by a lot of settings. Don't expect a home all (**$H**) to work as soon as you hook up the motors. If you reduce the homing and switch features, you are more likely to have success and understand any problems. You can add features after basic homing works. Use a [standard serial port](https://github.com/bdring/Grbl_Esp32/wiki/Serial-Port-Setup-and-Usage) rather than a gcode sender if you can.
 
-Here is how the basic homing cycle works. It first looks at the state of the switch. If the switch is not active it starts moving towards (seek) the switch. If the switch is active, it assumes it is touching the switch and it will attempt to pull off the switch (opposite of the intended homing direction). If it still has not de-activated the switch after the full **pulloff_mm** distance, it issues an  alarm 8: (Homing Fail Pulloff). If the switch was not active at the beginning the machine will move towards the switch until it touches. It will move a maximum off **max_travel_mm** to seek the switch. It then backs off to clear the switch and does a second approach and pull off at a slower speed.
+Here is how the basic homing cycle works. It first looks at the state of the switch. If the switch is not active it starts moving towards (seek) the switch. If the switch is active, it assumes it is touching the switch and it will attempt to pull off the switch (opposite of the intended homing direction). If it still has not de-activated the switch after the full **pulloff_mm** distance, it issues an  alarm 8: (Homing Fail Pulloff). If the switch was not active at the beginning the machine will move towards the switch until it touches. It will move a maximum of **max_travel_mm** to seek the switch.
 
 ### Here is a good plan to setup homing.
 

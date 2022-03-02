@@ -25,7 +25,7 @@ user_outputs:
 ```
 
 
-'''
+```yaml
 user_outputs:
   analog0_pin: NO_PIN
   analog1_pin: NO_PIN
@@ -39,5 +39,5 @@ user_outputs:
   digital1_pin: gpio.4
   digital2_pin: gpio.16
   digital3_pin: gpio.27
-'''
+```
 

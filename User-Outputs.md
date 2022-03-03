@@ -24,3 +24,20 @@ user_outputs:
   digital3_pin: NO_PIN
 ```
 
+
+```yaml
+user_outputs:
+  analog0_pin: NO_PIN
+  analog1_pin: NO_PIN
+  analog2_pin: NO_PIN
+  analog3_pin: NO_PIN
+  analog0_hz: 5000
+  analog1_hz: 5000
+  analog2_hz: 5000
+  analog3_hz: 5000
+  digital0_pin: gpio.26
+  digital1_pin: gpio.4
+  digital2_pin: gpio.16
+  digital3_pin: gpio.27
+```
+

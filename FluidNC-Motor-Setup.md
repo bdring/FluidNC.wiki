@@ -53,6 +53,21 @@ stepping:
   disable_delay_us: 0
 ```
 
+## Speed Limitations
+
+Step signals are sent as pulses. Each pulse has a duration as described above. The **pulse_us** is the "on" duration of the pulse. It typically needs an equal "off" duration. Other parameters like direction pin timing also can contribute the the total duration of each pulse. The absolution maximum number of pulses you can send per second (Hz) is 1/(total pulse time). This has nothing to due with the speed of the processor, it is just math. Realistically the fastest you can go is in the 100kHz-125kHz range. This will be slower if you are using long pulse durations.
+
+The config items that set this rate are **steps_per_mm** and **max_rate_mm_per_min**. Here is the equation to find this rate. 
+```
+(steps_per_mm * max_rate_mm_per_min / 60)
+```
+
+Therefore, you can see that **steps_per_mm ** has a big impact. Do not use a larger number than you need, or max speed will suffer. Consider lowering your microstepping to get a lower **steps_per_mm**.
+
+Some of this math is checked when the config file is load. You may get errors if rates are exceeded, you may also get crashes. 
+
+The speed of the processor can also come into play if a lot of processor time is required per step. High density laser engraving is one example.
+
 ## Axes level config
 
 - **shared_stepper_disable_pin** This is a pin that is wired to multiple motor drivers (typically all). This toggles with the motor enable/disable feature. You can also assign pins at the individual motor level. 

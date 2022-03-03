@@ -25,7 +25,7 @@ This document is incomplete and evolving daily.
 
 ## Axis letters & Linear vs. rotary axes.
 
-You must use the axes in order. If you want an XZ machine you will have to have a Y. If you do not define a Y, FluidNC will define a virtual one without any outputs. This requirement is due to a reporting issue. The reporting sends values like 000.000, 000.000, 000.000. The axes are not labeled, so you assume they are in AYZABC order.
+You must use the axes in order. If you want an XZ machine you will have to have a Y. If you do not define a Y, FluidNC will define a virtual one without any outputs. This requirement is due to a reporting issue. The reporting sends values like 000.000, 000.000, 000.000. The axes are not labeled, so you assume they are in XYZABC order.
 
 XYZ are traditionally linear axes and ABC are considered rotary axes. Some systems extend the linear axes with UVW. We don't have that yet. You can pretend ABC are linear. The catch is if you should not have FluidNC report in inches. It uses millimeters internally and scales to inches them for reporting. It would not scale ABC, because it assumes they are a universal scale like degrees or radians that do not change for inches.
 

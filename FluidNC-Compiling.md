@@ -19,6 +19,7 @@ The intent of this project is to remove the need to compile for most users. The 
 
  - If you get a message like `Connecting .....___.....____.....` and eventually times out [see this FAQ entry](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ#when-loading-firmware-i-get-a-message-like-connecting-_-and-it-eventually-times-out).
  - Some people have solved issues by lowering the upload speed. Try editing the file install-wifi.bat (or -bt) and changing**--baud 921600** to **--baud 115200**, then running script.
+ - Windows 11. There are some unconfirmed reports that some USB/Serial drivers are not working correctly with the DTR and RTS pins used to start the bootloader. If you have some communication with the ESP32, but it will not load the firmware, try using a PC with another OS. You could also research the driver for the USB chip. The chip is typically a CP2102 (Silicon Labs) or CH340 (Jiangsu Qin Heng). The CH340 might be the one with issues. 
 
 ## Fluidterm
 

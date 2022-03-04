@@ -105,6 +105,23 @@ x:
 
 See this [page](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing).
 
+## Motor Level Config Items
+
+ - **limit_neg_pin:** This defines the pin for the limit switch at the negative end of travel. 
+ - **limit_pos_pin:** This defines the pin for the limit switch at the positive end of travel.
+ - **limit_all_pin:** This pin is used when you want switches at both ends of travel wired to the same pin. 
+ - **hard_limits:** Set this to true when you want to use the switches defined above as hard limits. Hard limits immediately stops all motion when the switch is activated. Position is considered lost and you should rehome. 
+ - **pulloff_mm:** This is the distance to pull off a touched switch with this motor.
+
+```yaml
+    motor0:
+      limit_neg_pin: gpio.33
+      limit_pos_pin: NO_PIN
+      limit_all_pin: NO_PIN
+      hard_limits: true
+      pulloff_mm: 1.000
+```
+
 # Motor Types
 
 ## standard_stepper:

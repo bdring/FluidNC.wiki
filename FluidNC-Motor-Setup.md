@@ -225,6 +225,10 @@ In a daisy chain arrangement, MOSI loops through all the motors, and then return
 
 ## tmc_2130
 
+Links
+ - [Trinamic Datasheet](https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2130_datasheet.pdf)
+ - [BigTreeTech V3.0 Github](https://github.com/bigtreetech/BIGTREETECH-TMC2130-V3.0)
+
 - **cs_pin:** Chip select pin. For independent mode each chip needs its own. For daisy chain mode, you should only define it on the motor with spi_index: 1
 - **spi_index:** For independent mode all must be -1 (default). For daisy chain mode they must be unique (see above). Start with index 1 and increment by 1 for the next motor. They need to be define in the order the chips are daisy chained together.
 - **r_sense_ohms:** This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plugin TMC2130 modules is usually 0.110 Ohm. For TMC5160 it is typically 0.075 Ohm.

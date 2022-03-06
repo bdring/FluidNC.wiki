@@ -12,4 +12,22 @@ If you want to add images or other files, you will need to clone the wiki. Cloni
 
 ### Other methods
 
-You can tells us of problems wit the wiki on a GitHub issue are Discord (preferred). If you can give us an edited markdown file, that saves us work.
+You can tell us of problems with the wiki on Discord in the [fluidnc_help > Wiki Modifications](https://discord.com/channels/780079161460916227/946433642828292147) thread (preferred), or using a GitHub issue. If you can suggest the changes in markdown format, that saves us work.
+
+For Discord use one post per change, and this format template:
+
+	<url_of_page>
+	Existing:
+	```
+	<existing_text>
+	```
+
+	Suggested:
+	```
+	<suggested_change>
+	```
+	Changes: <detail_of_what_was_changed>
+
+It should look something like this in Discord.
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/wiki_edit_suggestion.png">

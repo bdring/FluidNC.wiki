@@ -225,6 +225,13 @@ In a daisy chain arrangement, MOSI loops through all the motors, and then return
 
 ## tmc_2130
 
+Links
+ - [Trinamic Datasheet](https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2130_datasheet.pdf)
+ - [BigTreeTech V3.0 Github](https://github.com/bigtreetech/BIGTREETECH-TMC2130-V3.0)
+   - [Schematic](https://github.com/bigtreetech/BIGTREETECH-TMC2130-V3.0/blob/master/Hardware/BIGTREETECH%20TMC2130%20V3.0%20SCH.pdf)
+
+**Config Item**
+
 - **cs_pin:** Chip select pin. For independent mode each chip needs its own. For daisy chain mode, you should only define it on the motor with spi_index: 1
 - **spi_index:** For independent mode all must be -1 (default). For daisy chain mode they must be unique (see above). Start with index 1 and increment by 1 for the next motor. They need to be define in the order the chips are daisy chained together.
 - **r_sense_ohms:** This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plugin TMC2130 modules is usually 0.110 Ohm. For TMC5160 it is typically 0.075 Ohm.
@@ -239,6 +246,8 @@ In a daisy chain arrangement, MOSI loops through all the motors, and then return
 - **run_mode:** This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
 - **homing_mode:** This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
 - **use_enable:** This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
+
+**Potentiometers** Many TMC2130 modules have potentiometers on them. The TMCStepper library we use sets TMC2130 chips in an *i_scale_analog" mode. This means the pot is used to scale that current value that is set digitally. You should turn these pots up to full or where they output 2.5V. This will allow you to use the full current range of the drivers.
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/tmc2130_current.png" width="300">
 
@@ -358,6 +367,8 @@ daisy chain example
     direction_pin: gpio.26
     disable_pin: NO_PIN
 ```
+
+**Potentiometers** Many TMC5160 modules have potentiometers on them. The TMCStepper library we use sets TMC5160 chips in an *i_scale_analog" mode. This means the pot is used to scale that current value that is set digitally. You should turn these pots up to full or where they output 2.5V. This will allow you to use the full current range of the drivers.
 
 Here is a chart for the current. Most modules use a 0.075Ohm resistor, so for those the maximum current is 3.1A
 

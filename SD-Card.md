@@ -112,3 +112,7 @@ Some people have trouble when SD cards have been formatted by Windows, but were 
 ## File Sizes
 
 The limitation is that the card cannot be formatted with exFAT, it must be formatted as FAT-32.  FAT-32 has a limitation of a maximum individual file size of 4GB.  The total size of the file system can be much larger, but  in practice windows will not format a FAT32 partition larger than 32GB.
+
+### Troubleshooting
+
+ - **Getting responses with "No SD Card"** Check your boot messages with $SS to see if the card has any configuration errors.

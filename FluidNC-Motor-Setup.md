@@ -228,6 +228,9 @@ In a daisy chain arrangement, MOSI loops through all the motors, and then return
 Links
  - [Trinamic Datasheet](https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC2130_datasheet.pdf)
  - [BigTreeTech V3.0 Github](https://github.com/bigtreetech/BIGTREETECH-TMC2130-V3.0)
+   - [Schematic](https://github.com/bigtreetech/BIGTREETECH-TMC2130-V3.0/blob/master/Hardware/BIGTREETECH%20TMC2130%20V3.0%20SCH.pdf)
+
+**Config Item**
 
 - **cs_pin:** Chip select pin. For independent mode each chip needs its own. For daisy chain mode, you should only define it on the motor with spi_index: 1
 - **spi_index:** For independent mode all must be -1 (default). For daisy chain mode they must be unique (see above). Start with index 1 and increment by 1 for the next motor. They need to be define in the order the chips are daisy chained together.

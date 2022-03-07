@@ -17,6 +17,8 @@ At best it is accurate to about 1-2 full steps. Most basic switches will be more
 - It will not work with CoreXY, because 2 motors are used for each axis move.
 - It is not recommended for machine like routers that can have high loads on the axes.
 
+**Warning** Setting it up can be a long and frustrating process. Please do not expect a lot of help and support with it. It is not something that is easy to help with remotely.
+
 ## Config File Setup
 
 Here are the config file setting that apply to Stallguard homing. You still need all the other settings, but these specifically apply to this mode.

@@ -24,7 +24,7 @@ spi:
 
 It is recommended that you use the default pin numbers, because these have been thoroughly tested. Other pins should work.
 
-You need an **sdcard** section with at least the **cs** pin defined. The card detect pin is supported, but there are no feature associated with it other than showing it in the boot messages.
+You need an **sdcard** section with at least the **cs** pin defined. The card detect pin is supported, but there are no feature associated with it other than showing it in the startup messages.
 - **cs:** Chip select pin. Capabilities native, output
 - **card_detect:** Capabilities input
 
@@ -115,4 +115,4 @@ The limitation is that the card cannot be formatted with exFAT, it must be forma
 
 ### Troubleshooting
 
- - **Getting responses with "No SD Card"** Check your boot messages with $SS to see if the card has any configuration errors.
+ - **Getting responses with "No SD Card"** Check your startup messages with $SS to see if the card has any configuration errors.

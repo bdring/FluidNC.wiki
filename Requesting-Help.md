@@ -42,15 +42,15 @@ load:0x40080400,len:5856
 entry 0x400806a8
 ```  
 
-### FluidNC Boot Messages
+### FluidNC Startup Messages
 
-When FluidNC boots, it sends out a bunch of messages that describe the firmware version and configuration. This is very helpful for someone trying to help you with your problem. The boot messages are sent to the [USB/Serial](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage) port when FluidNC starts up. 
+When FluidNC starts, it sends out a bunch of messages that describe the firmware version and configuration. This is very helpful for someone trying to help you with your problem. The messages are sent to the [USB/Serial](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage) port when FluidNC starts up. 
 
 Having a serial monitor ready when seeking support will save a lot of time. You can use [fluidterm](https://github.com/bdring/FluidNC/blob/main/fluidterm/README-FluidTerm.md) which is a simple terminal that is specifically configured to work with FluidNC and is included in the [release zip file](https://github.com/bdring/FluidNC/releases). You can also use the Arduino IDE Serial monitor or your favorite serial terminal.  
 
-If using the USB/Serial port is not possible, you can get a copy of the boot messages for the WebUI console with the **$Startup/Show** or **$SS** command.
+If using the USB/Serial port is not possible, you can get a copy of the startup messages for the WebUI console with the **$Startup/Show** or **$SS** command.
 
-You can click the reset button on the ESP32 module (preferred) or send **$Bye** via the serial monitor to force a reset to see the boot messages. It will look something like the text below. Please do not include any other text besides the [MSG .....] lines.
+You can click the reset button on the ESP32 module (preferred) or send **$Bye** via the serial monitor to force a reset to see the startup messages. It will look something like the text below. Please do not include any other text besides the [MSG .....] lines.
 
 
 ```
@@ -209,6 +209,6 @@ Whatever level you select you will also see the lower level messages above that 
 
 Don't say "The X axis goes backwards". Say something like X axis moves normally with jogging, but goes the wrong way when I try to home it"
 
-The version is shown at the top of the boot messages. You can also get a more detailed version with the **$I** command.
+The version is shown at the top of the startup messages. You can also get a more detailed version with the **$I** command.
 
 `[VER:FluidNC 3.0-main-8dd3f6a:]` This says version **3.0** from branch **main** and commit **8dd3f6a

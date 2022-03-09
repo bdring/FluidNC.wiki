@@ -18,14 +18,14 @@ If you have a working machine definition from Grbl_ESP32, you can use an automat
 
 Our format is subset of [YAML](https://en.wikipedia.org/wiki/YAML). To keep the firmware simple, only the features we need are used. Many standard YAML features cannot be used.
 
-- Comments using `#` after a key value pair are not supported.
+- Comments using `#` after a key value pair are not supported. Independent lines starting with `#` are acceptable, but are not read into FluidNC. They will not be output if you do a $Config/Dump ($CD).
 - Any key in a section that is not supported will be ignored and will print an error on startup like `[MSG:ERR: Ignored key frodo]`
 - Do not have any trailing whitespace after key values like blanks.
 - The last line must have a line end, so have at least one blank line at the end of the file.
 - The indentation is critical. All sub items in a section must have the exact same indent level.
 - The length of the filename including ".yaml" shall not exceed 30 characters.
 
-**Tip:** If you use an editor that highlights yaml syntax, it will highlight the config file keys and values. Some even allow you to collapse sections. All when posting in Github issues, Discord posts, wiki pages and anywhere Markdown is used, you can add **yaml** after the initial 3 backticks in code blocks to highlight the code.   
+**Tip:** If you use an editor that highlights yaml syntax, it will highlight the config file keys and values. Some even allow you to collapse sections. When posting in Github issues, Discord posts, and anywhere Markdown is used, you can add **yaml** after the initial 3 backticks in code blocks to highlight the code.   
 
 ### Uploading
 
@@ -34,8 +34,7 @@ You can upload a config file over WiFi by using the file upload button in the ES
 <img src="https://github.com/bdring/Grbl_Esp32/wiki/images/webui_localfs_upload_btn.png" width="400">
 
 If you upload a file named "config.yaml" into the root folder of the local file system,
-FluidNC will use it with no additional setup required.  If you want to use a different name, you change the
-**$Config/Filename** setting to the new name. Example: **$Config/Filename=my_machine.yaml**.
+FluidNC will use it with no additional setup required.  If you want to use a different name, you change the **$Config/Filename** setting to the new name. Example: `$Config/Filename=my_machine.yaml`
 
 You can also upload using fluidterm. Click the CTRL+U and select the file.  
 
@@ -49,7 +48,7 @@ Many config values can be set when the firmware is running. This is typically do
 
 Some features cannot be changed when running. They only take effect after a restart. These are features like pin definitions. You must edit the config file to change those.
 
-To view the current value of the setting send $ plus the entire YAML hierarchy for that setting.  For example send **$/axes/x/steps_per_mm** to see that value. You can see any branch of the hierarchy by sending the hierarchy for that section. For example, to see everything about the x axis send **$/axes/x**.
+To view the current value of the setting send **$** plus the entire YAML hierarchy for that setting. For example send `$/axes/x/steps_per_mm` to see that value. You can see any branch of the hierarchy by sending the hierarchy for that section. For example, to see everything about the x axis send `$/axes/x`.
 
 To change settings you send a $ command that is the entire YAML hierarchy for that setting. For example send **$/axes/x/steps_per_mm=80** to change the x axis resolution. The changes only affect the values in volatile memory. You must change the YAML file if you want the changes to be permanent. If you send the **$Config/Dump** (or **$CD**) command you can see the complete definition in memory.
 

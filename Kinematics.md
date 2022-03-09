@@ -2,8 +2,6 @@
 
 ### Overview
 
-**Note:** Kinematic is being tested and not in the released version yet. You must compile the KinTesting branch.
-
 CNC machines work in [Cartesian coordinate systems](https://en.wikipedia.org/wiki/Cartesian_coordinate_system). It is the standard XYZ coordinate system that gcode uses. Most CNC machines have motors that directly move in the Cartesian system. Kinematics is used when you have complex machines where multiple motors need to be coordinated.
 
 
@@ -43,4 +41,12 @@ The types listed above are compiled by default and you can simply add them to yo
 
 ### Create your own type
 
-See the top of Kinematics.h for details on how to do it.
+You can create a new type by adding a new class that is derived from the KinematicSystem class. If your machine is still based on the Cartesian system, like CoreXY, you can derive from Cartesian.
+
+Look at all the virtual functions in Kinematic.h. You will probably want to override most of them in your class. You can search the main code to see how these are called. You can also look at other examples like CoreXY to see what is done.
+
+There is a functional [parallel delta kinematics on Grbl_ESP32](https://github.com/bdring/Grbl_Esp32/tree/main/Grbl_Esp32/Custom), that might give you a head start if you want that type of kinematics.
+
+### Will we make a custom one for you.
+
+The answer is probably not. It is a lot of work and requires a machine to test on. We are happy to include your code if you write a new one.

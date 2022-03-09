@@ -12,11 +12,11 @@ The increments are based on the current S (speed) or F (feed) value. If you have
 You can see the current values in the status responses.
 
 ```
-<Idle|MPos:60.000,0.000,0.000,0.000,0.000,0.000|FS:0,1000|Ov:100,100,110>
+<Idle|MPos:60.000,0.000,0.000,0.000,0.000,0.000|FS:500,8000|Ov:100,100,110>
 ```
 
 - `FS:500,8000` contains real-time feed rate, followed by spindle speed, data as the values.
-- `Ov:100,100,100` indicates current override values in percent of programmed values for feed, rapids, and spindle speed, respectively.
+- `Ov:100,100,110` indicates current override values in percent of programmed values for feed, rapids, and spindle speed, respectively.
 
 Send **$G** to see all the gcode values.
 

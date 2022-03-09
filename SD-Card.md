@@ -24,7 +24,7 @@ spi:
 
 It is recommended that you use the default pin numbers, because these have been thoroughly tested. Other pins should work.
 
-You need an **sdcard** section with at least the **cs** pin defined. The card detect pin is supported, but there are no feature associated with it other than showing it in the boot messages.
+You need an **sdcard** section with at least the **cs** pin defined. The card detect pin is supported, but there are no feature associated with it other than showing it in the startup messages.
 - **cs:** Chip select pin. Capabilities native, output
 - **card_detect:** Capabilities input
 
@@ -112,3 +112,7 @@ Some people have trouble when SD cards have been formatted by Windows, but were 
 ## File Sizes
 
 The limitation is that the card cannot be formatted with exFAT, it must be formatted as FAT-32.  FAT-32 has a limitation of a maximum individual file size of 4GB.  The total size of the file system can be much larger, but  in practice windows will not format a FAT32 partition larger than 32GB.
+
+### Troubleshooting
+
+ - **Getting responses with "No SD Card"** Check your startup messages with $SS to see if the card has any configuration errors.

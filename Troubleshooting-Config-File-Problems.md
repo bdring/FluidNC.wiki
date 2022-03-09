@@ -11,7 +11,7 @@ You should edit with a fixed width font, so you can see the alignment. It helps 
 - VS Code
 - Notepad++ 
 
-If you have problems look for [MSG ERR...] type statements in the boot messages. 
+If you have problems look for [MSG ERR...] type statements in the startup messages. 
 
 Some errors may cause a crash or reboot. Look for the messages before the crash. 
 
@@ -42,7 +42,7 @@ group:
     item1: value
 ```
 
-The hierarchy of the config file represents the hierarchy of the machine. There items or groups of items. Each group may consist of several items and sub groups. This is designated by indenting. Items indented under a group name belong to that group. If the indenting is wrong, the items will not be applied to the right group. When you see errors or warnings about indenting fix them in the order they appear in the boot messages. If an error occurs near the beginning it can cause a lot of problems later because a large part of the hierarchy can be broken with a single problem.
+The hierarchy of the config file represents the hierarchy of the machine. There items or groups of items. Each group may consist of several items and sub groups. This is designated by indenting. Items indented under a group name belong to that group. If the indenting is wrong, the items will not be applied to the right group. When you see errors or warnings about indenting fix them in the order they appear in the startup messages. If an error occurs near the beginning it can cause a lot of problems later because a large part of the hierarchy can be broken with a single problem.
 
 ### Ignored Keys
 
@@ -88,13 +88,13 @@ A2      : 0x3ffc1a64  A3      : 0x3f4044f0  A4      : 0x3ffb30f4  A5      : 0x00
 
 This shows that a float value was expected, but it read **1.000foo**. Look for that value in your config file and fix it. Trailing spaces can also cause errors.
 
-Be sure to look at the rest of the boot messages, well above the crash point. You may see some [MSG:ERR...] messages about other things that could be contributing to the crash. There can also be errors in your config file that do not force a reset, but must be fixed before you can use the affected feature.
+Be sure to look at the rest of the startup messages, well above the crash point. You may see some [MSG:ERR...] messages about other things that could be contributing to the crash. There can also be errors in your config file that do not force a reset, but must be fixed before you can use the affected feature.
 
 ### Asking for help
 
 If the information on this page has not helped your problem, you can ask for help on [Discord](https://discord.gg/FeNc6teAzy) or the [Github issues](https://github.com/bdring/FluidNC/issues). Please provide all of the information below.
 
-- A copy of you boot messages.
+- A copy of you startup messages.
 - Your config file.
 
 

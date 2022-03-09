@@ -52,7 +52,7 @@ There are no commands to tell you the current password. This offers a little bit
 
 ### WiFi STA DHCP address
 
-In this mode your router will assign an address. You will be able to see it in the boot messages. In the case below it is 192.168.1.19. You would use this as the address in your web browser.
+In this mode your router will assign an address. You will be able to see it in the startup messages. In the case below it is 192.168.1.19. You would use this as the address in your web browser.
 
 ```
 [MSG:INFO: STA SSID Barts-WLAN DHCP]

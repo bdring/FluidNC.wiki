@@ -1,5 +1,8 @@
 # Overrides
 
+<img src="https://github.com/bdring/FluidNC/wiki/images/overrides.png" width="600">
+
+
 ## Overview
 
 Speed (Spindle).  rapid (G0 Motion), and feed (G1,G2,G3 Motion) overrides let you override current values. They can be used while running a gcode job. For example: if you think changing the spindle speed may improve cut quality, you can increase or decrease the the speed in 1% or 10% increments.  
@@ -26,7 +29,7 @@ Send **$G** to see all the gcode values.
 
 ## Spindle Override Stop
 
-This **only works in hold mode**. It allows you to stop the spindle. If your bit is tangled in chips, you could do a feedhold, then do a spindle override stop, You could now clear the chips. You can either click the button again to start the spindle or the spindle will automatically restart when feedhold is ended.
+This **only works in hold mode**. It allows you to stop the spindle. If your bit is tangled in chips, you could do a feedhold, then do a spindle override stop, You can now clear the chips. You can either click the button again to start the spindle or the spindle will automatically restart when feedhold is ended.
 
 **Note:** This cannot be used to toggle the spindle in idle. Use M3, M4, and M5 for that.
 

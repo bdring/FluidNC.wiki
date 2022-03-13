@@ -350,7 +350,12 @@ NowForever:
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/laser.png" width="300">
 
-Laser is considered a spindle because gcode does not have laser specific codes. It uses the RPM value as a power level. Lasers also have special requirements. They must turn off when the machine is idle or doing a rapid move.
+Laser is considered a spindle because gcode does not have laser specific codes. It uses the RPM value as a power level. Lasers also have special requirements.
+
+- They always operate like the [advance laser mode of Grbl](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Laser-Mode)
+  - They will only operate during a G1, G2, or G3 move.
+  - They turn off when in idle or doing a rapid move.
+  - M3 is constant power and M4 is dynamic power mode (scales linearly with speed during accel/decel)
 
 - **speed_map:** final xxx=100% can be whatever you want, but it is typically 255 or 1000. This would need to be used in the CAM software as the max power number.
 

@@ -75,7 +75,7 @@ If you do not use homing, machine space is mute. The machine does not know where
 
 ## Tips for newbies.
 
-If all of this is confusing, just try to ignore machine space for a while. Most users will never need to think in machine coordinates. After you use your machine for a while and see that you can ignore them, you will be in a right state of mind to dig deeper into what it all means. We have spent hours trying to the concepts to people, who just are quite ready to understand them.
+If all of this is confusing, just try to ignore machine space for a while. Most users will never need to think in machine coordinates. After you use your machine for a while and see that you can ignore them, you will be in a right state of mind to dig deeper into what it all means. We have spent hours trying to explain the concepts to people, who just are not quite ready to understand them.
 
 You are probably looking at a screen right now. That screen is located at some exact latitude, longitude, altitude and rotational position, **but who cares?**. move it to the position that is meaningful to you and not the planet. 
 

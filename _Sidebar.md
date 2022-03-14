@@ -11,6 +11,7 @@
   - [Axes/Motors](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
   - [Coolant](https://github.com/bdring/FluidNC/wiki/Coolant)
   - [Homing & Limit Switches](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing)
+  - [Machine Space and Homing](https://github.com/bdring/FluidNC/wiki/Machine-Space-and-Homing)
   - [Spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)
   - [SD Card](https://github.com/bdring/FluidNC/wiki/SD-Card)
   - [Probe](https://github.com/bdring/FluidNC/wiki/Probe)

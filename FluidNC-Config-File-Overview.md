@@ -33,7 +33,7 @@ Data Types
  - **<a name="unit8_t">Unsigned Integer 8-Bit</a>**
  - **<a name="string">String</a>** A string of characters. The general maximum length is 255, but specific instances may limit it to a smaller length.
  - **<a name="pin">Pin</a>** This is an I/O pin. See more about them [here](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins).
- - **<a name="uart">Uart</a>**
+ - **<a name="uart">UartData</a>** This is used to specify UART mode information, like "8N1"
  - **<a name="enum">Enumeration</a>** A list of acceptable values. Example "homing_mode" can be "StealthChop, CoolStep, or StallGuard""
  - **<a name="speed_map">Speed Map</a>** A specially formatted string for setting up spindle speeds. [See this wiki page](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping).
 

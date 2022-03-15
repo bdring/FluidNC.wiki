@@ -26,7 +26,7 @@ Our format is subset of [YAML](https://en.wikipedia.org/wiki/YAML). To keep the 
 - The length of the filename including ".yaml" shall not exceed 30 characters.
 
 Data Types
- - **<a name="boolen">Boolean</a>** True or False
+ - **<a name="boolean">Boolean</a>** True or False
  - **Float** A number with up to 3 decimal places. In some cases the range is limited to positive values. 
  - **Signed Integer 32-Bit** 
  - **Unsigned Integer 32-Bit**

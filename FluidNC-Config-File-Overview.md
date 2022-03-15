@@ -25,6 +25,19 @@ Our format is subset of [YAML](https://en.wikipedia.org/wiki/YAML). To keep the 
 - The indentation is critical. All sub items in a section must have the exact same indent level.
 - The length of the filename including ".yaml" shall not exceed 30 characters.
 
+Data Types
+ - **<a name="boolen">Boolean</a>** True or False
+ - **Float** A number with up to 3 decimal places. In some cases the range is limited to positive values. 
+ - **Signed Integer 32-Bit** 
+ - **Unsigned Integer 32-Bit**
+ - **Unsigned Integer 8-Bit**
+ - **String** A string of characters. The general maximum length is 255, but specific instances may limit it to a smaller length.
+ - **Pin** This is an I/O pin. See more about them [here](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins).
+ - **Uart**
+ - **Enumeration** A list of acceptable values. Example "homing_mode" can be "StealthChop, CoolStep, or StallGuard""
+ - **Speed Map** A specially formatted string for setting up spindle speeds. [See this wiki page](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping).
+
+
 **Tip:** If you use an editor that highlights yaml syntax, it will highlight the config file keys and values. Some even allow you to collapse sections. When posting in Github issues, Discord posts, and anywhere Markdown is used, you can add **yaml** after the initial 3 backticks in code blocks to highlight the code.   
 
 ### Uploading

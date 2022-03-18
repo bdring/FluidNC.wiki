@@ -1,8 +1,6 @@
 # FluidNC Motor Setup
 
-## Status
 
-This document is incomplete and evolving daily.
 
  - [Standard Stepper](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#standard_stepper) (Includes external drivers)
  - [StepStick](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#stepstick) (standard plug in modules) 
@@ -35,14 +33,48 @@ TLDR: OK to use as ABC as linear. It is best if you work in millimeters. Do not 
 
 This is an important section for the motors. 
 
-**engine:** This is the method the steps are generated in firmware. The supported types are **RMT**, **TIMED**, **I2SO_STATIC** and **I2SO_STREAM**. RMT only works with native ESP32 gpio pins. The I2S types only works with I2SO pins. **I2SO_STATIC** is more tightly integrated with the timing of the motion engine and **I2SO_STREAM** is faster. **I2SO_STREAM** automatically switches to **I2SO_STATIC** when needed to react precisely to external inputs for things like probing and homing. **I2SO_STREAM** is generally best for most users.  **TIMED** is not very efficient and is typically not used.  All of your step pins must be compatible with the stepping/engine type you use.
-- **idle_ms:** If this value is 0-254, the disable pin signals will activated that many milliseconds after the the last step is completed. 255 means the motors will stay enabled. Most people would typically use 255. You can manually disable the motors with the $MD command.
-- **pulse_us:** This is the duration of the step pulse. Keep in mind that making a long pulse duration will limit the max speed.
-- **dir_delay_us:** This is the delay needed between a direction change and a step pulse. Many drivers do not need a delay here.
-- **disable_delay_ms:** Some motors need a delay from when they are enabled to when they can take the first step.
-- **segments:** (New) This sets the number of segment buffers. You should leave this at the default of 6, unless you are trying to fine tune a special application.
+- **engine:** 
+  - Type: [Enumeration](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#Enumeration) (**RMT**| **TIMED**| **I2SO_STATIC** | **I2SO_STREAM**)
+  - Default: RMT
+  - Details: This is the determines the method the steps are generated in firmware. All of your step pins must be compatible with the stepping/engine type you use. The supported types are . 
+    - **RMT** This only works with native ESP32 gpio pins.
+    - I2SO Types. These must be used with external I2SO hardware. If you use I2SO hardware you must have a valid I2SO definition in your config file ✪ (Ref).
+      - **I2SO_STATIC** This type is more tightly integrated with the timing of the motion engine
+      - **I2SO_STREAM** is faster. **I2SO_STREAM** automatically switches to **I2SO_STATIC** when needed to react precisely to external inputs for things like probing and homing. **I2SO_STREAM** is generally best for most users.  
+    - **TIMED** is not efficient and generally should not be used.  
 
-config file example
+- **idle_ms:** 
+  - Type: Integer
+  - Range: 0-255
+  - Default: 250
+  - Details: After all motion has stopped the motors will be disabled after this many milliseconds.  If this value is 0-254, the disable pin signals will activated that many milliseconds after the the last step is completed. 255 means the motors will stay enabled. Most people would typically use 255. Note: You can manually disable the motors at any time with the $MD command ✪ (Ref).
+
+- **pulse_us:** 
+  - Type: Integer
+  - Range: 
+  - Default:
+  - Details: This is the duration of the step pulse. Keep in mind that making a long pulse duration will limit the max speed ✪ (Ref).
+
+- **dir_delay_us:** 
+  - Type: Integer
+  - Range:
+  - Default: 
+  - Details: This is the delay needed between a direction change and a step pulse. Many drivers do not need a delay here.
+
+- **disable_delay_ms:** 
+  - Type: Integer
+  - Range:
+  - Default:
+  - Details: Some motors need a delay from when they are enabled to when they can take the first step.
+
+- **segments:** 
+  - Type: Integer
+  - Range:
+  - Default:
+  - Details: This sets the number of segment buffers. You should leave this at the default of 6, unless you are trying to fine tune a special application.
+
+
+Example
 
 ```yaml
 stepping:
@@ -55,11 +87,11 @@ stepping:
 
 ## Speed Limitations
 
-Step signals are sent as pulses. Each pulse has a duration as described above. The **pulse_us** is the "on" duration of the pulse. It typically needs an equal "off" duration. Other parameters like direction pin timing also can contribute to the total duration of each pulse. The absolute maximum number of pulses you can send per second (Hz) is 1/(total pulse time). This has nothing to due with the speed of the processor, it is just math. Realistically the fastest you can go is in the 100kHz-125kHz range. This will be slower if you are using long pulse durations.
+Step signals are sent as pulses. Each pulse has a duration as described above. The **pulse_us** is the "on" duration of the pulse. It typically needs an equal "off" duration. Other parameters like **dir_delay_us** also can contribute to the total duration of each pulse. The absolute maximum number of pulses you can send per second (Hz) is 1/(total pulse time). This has nothing to due with the speed of the processor, it is just math. Realistically the fastest you can go is in the 100kHz-125kHz range. This will be slower if you are using long pulse durations.
 
-The config items that set this rate are **steps_per_mm** and **max_rate_mm_per_min**. Here is the equation to find this rate. 
+The config items that set this rate are **steps_per_mm** and maximum pulse rate. Here is the equation to find this rate. 
 ```
-(steps_per_mm * max_rate_mm_per_min / 60)
+(steps_per_mm * (maximum pulse rate) / 60)
 ```
 
 Therefore, you can see that **steps_per_mm ** has a big impact. Do not use a larger number than you need, or max speed will suffer. Consider lowering your microstepping to get a lower **steps_per_mm**.
@@ -70,8 +102,21 @@ The speed of the processor can also come into play if a lot of processor time is
 
 ## Axes level config
 
-- **shared_stepper_disable_pin** This is a pin that is wired to multiple motor drivers (typically all). This toggles with the motor enable/disable feature. You can also assign pins at the individual motor level. 
-- **shared_stepper_reset_pin:** This is a pin that is wired to multiple motor drivers. This is a feature commonly found on stepstick driver sockets. Currently this only sets the voltage at turn on and it stays that way. You can also assign pins at the individual motor level.
+- **shared_stepper_disable_pin** 
+
+  - Type: Pin
+  - Range: gpio or I2SO 
+  - Default: NO_PIN
+  - Details: This is a pin that is wired to multiple motor drivers (typically all). This toggles with the motor enable/disable feature. You can also assign pins at the individual motor level ✪ (Ref). 
+
+- **shared_stepper_reset_pin:** 
+
+  - Type: Pin
+  - Range: gpio or I2SO
+  - Default: NO_PIN
+  - Details: This is a pin that is wired to multiple motor drivers. This is a feature commonly found on stepstick driver sockets. Currently this only sets the voltage at turn on and it stays that way. You can also assign pins at the individual motor level.
+
+  Example
 
 ```yaml
 axes:
@@ -81,24 +126,55 @@ axes:
 
 ## Axis letter level config
 
-Each axis section starts with the axis letter. There are several config values at this level.
+```yaml
+axes:
+  [x:|y:|z:|a:|b:|c:]
+```
 
-  - **steps_per_mm:** This is a float value for the resolution of the axis. These are steps from the perspective of the controller. If you have a microstepping driver, you should multiply the motor steps by that value. 
+Each axis section starts with the axis letter.
+
+  - **steps_per_mm:** 
+    - Type: Float
+    - Range:
+    - Default:
+    - Details: This is a float value for the resolution of the axis. These are steps from the perspective of the controller. If you have a microstepping driver, you should multiply the motor steps by that value. 
+
   - **max_rate_mm_per_min:**
+    - Type:
+    - Range:
+    - Default:
+    - Details:
+
   - **acceleration_mm_per_sec2:**
-  - **max_travel_mm:** This value is the working range of the axis. It is measured from the position after the axis done pulling off the switch to the other end of travel. If you have a limit switch at the other end of travel and use hard limits, you should set the travel a little less, so the soft limit will take effect before the switch is touched.
-  - **soft_limits:** Soft limits prevent commands that would cause the machine to exceed the travel. Jog commands will be constrained in this mode, so it is not possible to get a soft limit alarm while jogging. The jog will stop before the ends of travel.
+    - Type:
+    - Range:
+    - Default:
+    - Details:
+
+  - **max_travel_mm:** 
+    - Type:
+    - Range:
+    - Default:
+    - Details: This value is the working range of the axis. It is measured from the position after the axis done pulling off the switch to the other end of travel. If you have a limit switch at the other end of travel and use hard limits, you should set the travel a little less, so the soft limit will take effect before the switch is touched.
+
+  - **soft_limits:** 
+    - Type:
+    - Range:
+    - Default:
+    - Details: Soft limits prevent commands that would cause the machine to exceed the travel. Jog commands will be constrained in this mode, so it is not possible to get a soft limit alarm while jogging. The jog will stop before the ends of travel.
+
 
 Example
 
 
 ```yaml
-x:
-  steps_per_mm: 800.000
-  max_rate_mm_per_min: 4500.000    
-  acceleration_mm_per_sec2: 100.000
-  max_travel_mm: 180.000
-  soft_limits: true
+axes:
+  x:
+    steps_per_mm: 800.000
+    max_rate_mm_per_min: 4500.000    
+    acceleration_mm_per_sec2: 100.000
+    max_travel_mm: 180.000
+    soft_limits: true
 ```
 
 ## Homing Section

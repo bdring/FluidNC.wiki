@@ -44,33 +44,33 @@ This is an important section for the motors.
     - **TIMED** is not efficient and generally should not be used.  
 
 - **idle_ms:** 
-  - Type: Integer
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 0-255
   - Default: 250
   - Details: After all motion has stopped the motors will be disabled after this many milliseconds.  If this value is 0-254, the disable pin signals will activated that many milliseconds after the the last step is completed. 255 means the motors will stay enabled. Most people would typically use 255. Note: You can manually disable the motors at any time with the $MD command ✪ (Ref).
 
 - **pulse_us:** 
-  - Type: Integer
-  - Range: 
-  - Default:
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+  - Range: 0-10
+  - Default: 4
   - Details: This is the duration of the step pulse. Keep in mind that making a long pulse duration will limit the max speed ✪ (Ref).
 
 - **dir_delay_us:** 
-  - Type: Integer
-  - Range:
-  - Default: 
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+  - Range: 0 -10
+  - Default: 0
   - Details: This is the delay needed between a direction change and a step pulse. Many drivers do not need a delay here.
 
-- **disable_delay_ms:** 
-  - Type: Integer
-  - Range:
-  - Default:
+- **disable_delay_us:** 
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+  - Range: 0-10
+  - Default: 0
   - Details: Some motors need a delay from when they are enabled to when they can take the first step.
 
 - **segments:** 
-  - Type: Integer
-  - Range:
-  - Default:
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+  - Range: 6-20
+  - Default: 6
   - Details: This sets the number of segment buffers. You should leave this at the default of 6, unless you are trying to fine tune a special application.
 
 
@@ -83,6 +83,7 @@ stepping:
   pulse_us: 2
   dir_delay_us: 1
   disable_delay_us: 0
+  segments: 6
 ```
 
 ## Speed Limitations
@@ -104,14 +105,14 @@ The speed of the processor can also come into play if a lot of processor time is
 
 - **shared_stepper_disable_pin** 
 
-  - Type: Pin
+  - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
   - Range: gpio or I2SO 
   - Default: NO_PIN
   - Details: This is a pin that is wired to multiple motor drivers (typically all). This toggles with the motor enable/disable feature. You can also assign pins at the individual motor level ✪ (Ref). 
 
 - **shared_stepper_reset_pin:** 
 
-  - Type: Pin
+  - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
   - Range: gpio or I2SO
   - Default: NO_PIN
   - Details: This is a pin that is wired to multiple motor drivers. This is a feature commonly found on stepstick driver sockets. Currently this only sets the voltage at turn on and it stays that way. You can also assign pins at the individual motor level.
@@ -134,33 +135,28 @@ axes:
 Each axis section starts with the axis letter.
 
   - **steps_per_mm:** 
-    - Type: Float
-    - Range:
-    - Default:
+    - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
+    - Range: 0.001 to 100000.000
+    - Default: 80.000
     - Details: This is a float value for the resolution of the axis. These are steps from the perspective of the controller. If you have a microstepping driver, you should multiply the motor steps by that value. 
-
   - **max_rate_mm_per_min:**
-    - Type:
-    - Range:
-    - Default:
+    - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
+    - Range: 0.001 to 100000.000
+    - Default: 1000.000
     - Details:
-
   - **acceleration_mm_per_sec2:**
-    - Type:
-    - Range:
-    - Default:
+    - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
+    - Range: 0.001 to 100000.000
+    - Default: 25.000
     - Details:
-
   - **max_travel_mm:** 
-    - Type:
-    - Range:
-    - Default:
+    - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
+    - Range: 0.1000 to 10000000.0
+    - Default: 1000.000
     - Details: This value is the working range of the axis. It is measured from the position after the axis done pulling off the switch to the other end of travel. If you have a limit switch at the other end of travel and use hard limits, you should set the travel a little less, so the soft limit will take effect before the switch is touched.
-
   - **soft_limits:** 
-    - Type:
-    - Range:
-    - Default:
+    - Type: [Boolean](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#boolean)
+    - Default: false
     - Details: Soft limits prevent commands that would cause the machine to exceed the travel. Jog commands will be constrained in this mode, so it is not possible to get a soft limit alarm while jogging. The jog will stop before the ends of travel.
 
 
@@ -183,13 +179,11 @@ See this [page](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing).
 
 ## Motor Level Config Items
 
- - **limit_neg_pin:** This defines the pin for the limit switch at the negative end of travel. 
- - **limit_pos_pin:** This defines the pin for the limit switch at the positive end of travel.
- - **limit_all_pin:** This pin is used when you want switches at both ends of travel wired to the same pin. 
- - **hard_limits:** Set this to true when you want to use the switches defined above as hard limits. Hard limits immediately stops all motion when the switch is activated. Position is considered lost and you should rehome. 
- - **pulloff_mm:** This is the distance to pull off a touched switch with this motor.
+Example
 
 ```yaml
+axes:
+  x:
     motor0:
       limit_neg_pin: gpio.33
       limit_pos_pin: NO_PIN
@@ -197,6 +191,38 @@ See this [page](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing).
       hard_limits: true
       pulloff_mm: 1.000
 ```
+
+
+
+ - **limit_neg_pin:** 
+   - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
+   - Range: gpio
+   - Default: NO_PIN
+   - Details: This defines the pin for the limit switch at the negative end of travel. 
+
+ - **limit_pos_pin:** 
+   - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
+   - Range: gpio
+   - Default: NO_PIN
+   - Details: This defines the pin for the limit switch at the positive end of travel. 
+
+ - **limit_all_pin:** 
+   - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
+   - Range: gpio
+   - Default: NO_PIN
+   - Details: This pin is used when you want switches at both ends of travel wired to the same pin. 
+
+ - **hard_limits:** 
+   - Type: [Boolean](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#boolean)
+   - Default: false
+   - Details: Set this to true when you want to use the switches defined above as hard limits. Hard limits immediately stops all motion when the switch is activated. Position is considered lost and you should rehome. 
+
+ - **pulloff_mm:** 
+   - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
+   - Range: 0.100 to 100000.000
+   - Default: 1.000
+   - Details: This is the distance to pull off a touched switch with this motor.
+
 
 # Motor Types
 

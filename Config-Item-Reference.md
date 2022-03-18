@@ -1,7 +1,16 @@
 ## Contents:
 - [name:](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#name)
 - [board:](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#board)
-- [kinematics:]()
+- [meta](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#meta)
+- [arc_tolerance_mm](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#arc_tolerance_mm)
+- [junction_deviation_mm](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#junction_deviation_mm)
+- [verbose_errors](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#verbose_errors)
+- [report_inches](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#report_inches)
+- [enable_parking_override_control](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#enable_parking_override_control)
+- [use_line_numbers](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#use_line_numbers)
+- [planner_blocks](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#planner_blocks)
+- [kinematics:](https://github.com/bdring/FluidNC/wiki/Kinematics)
+  - Optional Kinematics Type
 - [stepping:]()
 	- [engine:]()
         - [idle_ms:]()

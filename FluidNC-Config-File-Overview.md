@@ -25,7 +25,7 @@ Our format is subset of [YAML](https://en.wikipedia.org/wiki/YAML). To keep the 
 - The indentation is critical. All sub items in a section must have the exact same indent level.
 - The length of the filename including ".yaml" shall not exceed 30 characters.
 
-Data Types
+#### Data Types
  - **<a name="boolean">Boolean</a>** True or False
  - **<a name="float">Float</a>** A number with up to 3 decimal places. In some cases the range is limited to positive values.
  - **<a name="integer">Integer</a>**

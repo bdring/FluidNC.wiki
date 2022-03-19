@@ -1,23 +1,13 @@
 # FluidNC Motor Setup
 
+ - [stepping:](#stepping)
+ - [axes:](#axes)
+   - [x:|y:|z:|a:|b:|c:|](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#axis-letter)
+     - homing:
+     - [motor0:|motor1:]
+     - [standard_stepper:|Stepstick:| ... ] 
 
-
- - [Standard Stepper](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#standard_stepper) (Includes external drivers)
- - [StepStick](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#stepstick) (standard plug in modules) 
-    - DRV8825 
-    - A4988 
-    - [TB67S249FTG](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#tb67s249ftg-stepstick)
- - [Trinamic Drivers](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#trinamic-drivers)
-   - SPI
-      - [TMC2130](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2130) 
-      - [TMC5160](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#spi-controlled-tmc2130-and-tmc5160)
-   - UART
-      - [Trinamic UART](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#uart-controlled)
-      - [TMC2209](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2209)
- - [RC Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#rc-servo)
- - [Solenoid](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#solenoid)
- - [Dynamixel Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#dynamixel-servo-protocol-2)
- - [Unipolar](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#unipolar-motors)
+---
 
 # Common Settings
 
@@ -101,9 +91,9 @@ Some of this math is checked when the config file is loaded. You may get errors 
 
 The speed of the processor can also come into play if a lot of processor time is required per step. High density laser engraving is one example.
 
-## Axes level config
+## Axes
 
-- **shared_stepper_disable_pin** 
+- **shared_stepper_disable_pin**
 
   - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
   - Range: gpio or I2SO 
@@ -125,7 +115,7 @@ axes:
   shared_stepper_reset_pin: NO_PIN
 ```
 
-## Axis letter level config
+## Axis letter
 
 ```yaml
 axes:

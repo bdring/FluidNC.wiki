@@ -3,6 +3,7 @@
 - [FluidNC Hardware](https://github.com/bdring/FluidNC/wiki/Hardware-that-Runs-FluidNC)
 - Configuration
   - [Config File Spec](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview)
+  - [Config item reference](https://github.com/bdring/FluidNC/wiki/Config-Item-Reference)
   - Pins
     - [ESP32 Pin Reference](https://github.com/bdring/FluidNC/wiki/ESP32-Pin-Reference)
     - [Config file pin definition](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins)

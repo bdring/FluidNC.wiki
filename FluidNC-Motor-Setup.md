@@ -2,7 +2,7 @@
 
  - [stepping:](#stepping)
  - [axes:](#axes)
-   - [x:|y:|z:|a:|b:|c:|](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/_edit#axis-letter)
+   - [x:|y:|z:|a:|b:|c:|](#axis-letter)
      - homing:
      - [motor0:|motor1:]
      - [standard_stepper:|Stepstick:| ... ] 

@@ -28,7 +28,7 @@ Our format is subset of [YAML](https://en.wikipedia.org/wiki/YAML). To keep the 
 #### Data Types
  - **<a name="boolean">Boolean</a>** True or False
  - **<a name="float">Float</a>** A number with up to 3 decimal places. In some cases the range is limited to positive values.
- - **<a name="integer">Integer</a>**
+ - **<a name="integer">Integer</a>** Do not use a decimal or you will get an error because the parser will think it is a float value.
  - **<a name="int32_t">Signed Integer 32-Bit</a>** 
  - **<a name="uint32_t">Unsigned Integer 32-Bit</a>**
  - **<a name="unit8_t">Unsigned Integer 8-Bit</a>**

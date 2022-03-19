@@ -3,22 +3,11 @@
  - [stepping:](#stepping)
  - [axes:](#axes)
    - [x:|y:|z:|a:|b:|c:|](#axis-letter)
-     - homing:
+     - [homing:](#homing)
      - [motor0:|motor1:]
      - [standard_stepper:|Stepstick:| ... ] 
 
 ---
-
-# Common Settings
-
-## Axis letters & Linear vs. rotary axes.
-
-You must use the axes in order. If you want an XZ machine you will have to have a Y. If you do not define a Y, FluidNC will define a virtual one without any outputs. This requirement is due to a reporting issue. The reporting sends values like 000.000, 000.000, 000.000. The axes are not labeled, so you assume they are in XYZABC order.
-
-XYZ are traditionally linear axes and ABC are considered rotary axes. Some systems extend the linear axes with UVW. We don't have that yet. You can pretend ABC are linear. The catch is if you should not have FluidNC report in inches. It uses millimeters internally and scales to inches them for reporting. It would not scale ABC, because it assumes they are a universal scale like degrees or radians that do not change for inches.
-
-TLDR: OK to use as ABC as linear. It is best if you work in millimeters. Do not report in inches.
-
 ## stepping:
 
 This is an important section for the motors. 
@@ -122,7 +111,13 @@ axes:
   [x:|y:|z:|a:|b:|c:]
 ```
 
-Each axis section starts with the axis letter.
+#### Axis letters & Linear vs. rotary axes.
+
+You must use the axes in order. If you want an XZ machine you will have to have a Y. If you do not define a Y, FluidNC will define a virtual one without any outputs. This requirement is due to a reporting issue. The reporting sends values like 000.000, 000.000, 000.000. The axes are not labeled, so you assume they are in XYZABC order.
+
+XYZ are traditionally linear axes and ABC are considered rotary axes. Some systems extend the linear axes with UVW. We don't have that yet. You can pretend ABC are linear. The catch is if you should not have FluidNC report in inches. It uses millimeters internally and scales to inches them for reporting. It would not scale ABC, because it assumes they are a universal scale like degrees or radians that do not change for inches.
+
+TLDR: OK to use as ABC as linear. It is best if you work in millimeters. Do not report in inches.
 
   - **steps_per_mm:** 
     - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
@@ -163,11 +158,85 @@ axes:
     soft_limits: true
 ```
 
-## Homing Section
+### Homing
 
-See this [page](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing).
+These keys are for the homing at the axis letter level. Even if an axis has more than one motor, it still homes towards one end and at a specific speed.
 
-## Motor Level Config Items
+- <a id="cycle">**cycle:**  
+
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-cycle)  
+  - Range: -1 to 6  
+  - Default: -1
+  - Interactions: multi-axis homing cannot be used with CoreXY, because 2 motors are used for each axis move.  
+  - Details: A setting of 1 or greater enables the axis for homing with `$H`. Anything lower than 1 will be an inactive cycle and no homing will occur for that axis.  
+    	Homing cycles allow you to home axes sequentially or group a few axes into a single cycle for multi-axis homing. Assign the same number to multiple axes to home them in the same cycle.  
+    	Typically you would put the Z axis on `cycle: 1` and the other axes on higher cycles.
+
+- <a id="allow_single_axis">**allow_single_axis:**  
+
+  - Type: [Boolean](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-boolean)  
+  - Default: `true`  
+  - Details: Allows single axis homing for the axis (example: `$HX` to home the X axis).  
+    	Set to false if you do not have limits switches, or to block the command. You might want to block it because a single axis home unlocks the machine even though other axes may not be homed. Soft limits are only accurate on homed axes and will not protect a machine that has not homed all axes.
+
+- <a id="positive_direction">**positive_direction:**  
+
+  - Type: Boolean  
+  - Default: true
+  - Details: Controls the direction in which the axis moves when homing. true will home in the positive direction, where positive means moving towards a higher position value.
+
+- <a id="mpos_mm">**mpos_mm:**  
+
+  - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-float)  
+  - Range: -1000000.000 to 1000000.000
+  - Default: 0.000
+  - Details: Sets the machine position after homing and limit switch pulloff in millimeters. If you want the machine position to be zero at the limit switch, set this to zero. Keep in mind the homing direction you choose this number.
+
+- <a id="seek_mm_per_min">**seek_mm_per_min**  
+
+  - Type: Float  
+  - Range: 1.000 to 100000.000
+  - Default: 200.000
+  - Details: Usually a faster rate to do the initial seeking of the limit switch.
+
+- <a id="feed_mm_per_min">**feed_mm_per_min**  
+
+  - Type: Float  
+  - Range: 1.000 to 100000.000
+  - Default: 50.000
+  - Details: Usually a slower rate when in close proximity to the limit switch, to do the pulloff and second touch.
+
+- **seek_scaler:**
+
+  - Type: Float
+  - Range: 1.0 to 100.0
+  - Default: 1.1
+  - Details: Typically the seek distance will be the **max_travel** for the axis to find the switch before it fails. This is a multiplier to add a little extra to make sure it reaches the switch
+
+- **feed_scaler:**
+
+  - Type Float
+  - Range: 1.0 to 100.0
+  - Default: 1.1
+  - Details: Details: Typically the feed distance will be the **pulloff_mm** for the motor to find the switch before it fails. This is a multiplier to add a little extra to make sure it reaches the switch.
+
+
+  Example
+
+  ```yaml
+  axes:
+    x:
+      cycle: 2
+      allow_single_axis: true
+      positive_direction: false
+      mpos_mm: 1.000
+      seek_mm_per_min: 200
+      feed_mm_per_min: 50
+      seek_scaler: 1.0
+      feed_scaler: 1.0    
+  ```
+
+## Motors
 
 Example
 

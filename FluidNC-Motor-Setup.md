@@ -4,8 +4,8 @@
  - [axes:](#axes)
    - [x:|y:|z:|a:|b:|c:|](#axis-letter)
      - [homing:](#homing)
-     - [motor0:|motor1:]
-     - [standard_stepper:|Stepstick:| ... ] 
+     - [motor0:|motor1:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#motors)
+     - [[standard_stepper:](#standard_stepper)|[stepstick:](#stepstick)| ... ] 
 
 ---
 ## stepping:
@@ -285,13 +285,25 @@ axes:
 
 # Motor Types
 
-## standard_stepper:
+## standard_stepper
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/external_driver.png" width="300">
 
-- **step_pin**: Note: external some drivers require an inverted step pulse. You can invert the pulse by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
-- **direction_pin**: This is used to control the direction. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
-- **disable_pin**: This is used if your controller uses individual disable pins for each driver. Most basic controllers use a common disable pin for all drivers and that is set elsewhere in the config file. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **step_pin:**
+  - Type: Pin (output)
+  - Range: gpio or i2so
+  - Default: NO_PIN
+  - Details: Note: external some drivers require an inverted step pulse. You can invert the pulse by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **direction_pin:**
+  - Type: Pin
+  - Range: gpio or i2so
+  - Default: NO_PIN
+  - Details: This is used to control the direction. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **disable_pin:**
+  - Type: Pin
+  - Range: gpio or i2so
+  - Default: NO_PIN
+  - Details: This is used if your controller uses individual disable pins for each driver. Most basic controllers use a common disable pin for all drivers and that is set elsewhere in the config file. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
 
 Use this one for external drivers or when only step direction and enable are needed.
 
@@ -309,17 +321,43 @@ See this page for [important information step pulse timing](https://github.com/b
 
 ## stepstick:
 
-- **step_pin**: Note: externla some drivers require an inverted step pulse. You can invert the pulse by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
-- **direction_pin**: This is used to control the direction. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
-- **disable_pin**: This is used if your controller uses individual disable pins for each driver. Most basic controllers use a common disable pin for all drivers and that is set elsewhere in the config file. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
-- **ms1_pin**: This is used to set a voltage to the MS1 pin of the stepstick driver socket. You should specify the active state. This is the state that the pin will be set to. This is typically used to set the microstepping level. Most basic controllers do not route this pin to the controller and use a jumper instead. Example **ms3: i2so.3:high**
-- **ms2_pin**: see above
-- **ms3_pin**: see above. Note: the 6 Pack controller does use this pin.
+- **step_pin**:
+  - Type: Pin
+  - Range: gpio or i2so
+  - Default: NO_PIN
+  - Details: Note: externla some drivers require an inverted step pulse. You can invert the pulse by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **direction_pin**:
+  - Type: Pin
+  - Range: gpio or i2so
+  - Default: NO_PIN
+  - Details: This is used to control the direction. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **disable_pin**:
+  - Type: Pin
+  - Range: gpio or i2so
+  - Default: NO_PIN
+  - Details: This is used if your controller uses individual disable pins for each driver. Most basic controllers use a common disable pin for all drivers and that is set elsewhere in the config file. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **ms1_pin**:
+  - Type: Pin
+  - Range: gpio or i2so
+  - Default: NO_PIN
+  - Details: This is used to set a voltage to the MS1 pin of the stepstick driver socket. You should specify the active state. This is the state that the pin will be set to. This is typically used to set the microstepping level. Most basic controllers do not route this pin to the controller and use a jumper instead. Example **ms3: i2so.3:high**
+- **ms2_pin**:
+  - Type: Pin
+  - Range: gpio or i2so
+  - Default: NO_PIN
+  - Details: see above
+- **ms3_pin**:
+  - Type: Pin
+  - Range: gpio or i2so
+  - Default: NO_PIN
+  - Details: See above.
 - **reset_pin**: A pin on many stepstick controllers. This pin is only used to set the state of the pin at turn on. It does not do any active features at this time. 
 
 example
 
 ```yaml
+axes:
+  x:
     motor0:
       stepstick:
         step_pin: I2SO.5

@@ -2,6 +2,12 @@
 
 Blah, blah, blah basic config hierarchy dictionary.
 
+## Example Config Files
+
+
+- [Various Examples](https://github.com/bdring/FluidNC/tree/main/example_configs)
+- [6 Pack Controller Examples](https://github.com/bdring/6-Pack_CNC_Controller/tree/main/FluidNC_configs) (Note: Older ones may not comply to the latest config file spec)
+
 ## Contents:
 - [name:](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#name)
 - [board:](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#board)

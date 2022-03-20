@@ -294,12 +294,12 @@ axes:
   - Range: gpio or i2so
   - Default: NO_PIN
   - Details: Note: external some drivers require an inverted step pulse. You can invert the pulse by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
-- **direction_pin:**
+- **<a name="direction_pin">direction_pin:**
   - Type: Pin
   - Range: gpio or i2so
   - Default: NO_PIN
   - Details: This is used to control the direction. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
-- **disable_pin:**
+- **<a name="disable_pin">disable_pin:**
   - Type: Pin
   - Range: gpio or i2so
   - Default: NO_PIN
@@ -321,21 +321,9 @@ See this page for [important information step pulse timing](https://github.com/b
 
 ## stepstick:
 
-- **step_pin**:
-  - Type: Pin
-  - Range: gpio or i2so
-  - Default: NO_PIN
-  - Details: Note: externla some drivers require an inverted step pulse. You can invert the pulse by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
-- **direction_pin**:
-  - Type: Pin
-  - Range: gpio or i2so
-  - Default: NO_PIN
-  - Details: This is used to control the direction. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
-- **disable_pin**:
-  - Type: Pin
-  - Range: gpio or i2so
-  - Default: NO_PIN
-  - Details: This is used if your controller uses individual disable pins for each driver. Most basic controllers use a common disable pin for all drivers and that is set elsewhere in the config file. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **[step_pin](#step_pin)**:
+- **[direction_pin](#direction_pin)**:
+- **[disable_pin](#disable_pin)**:
 - **ms1_pin**:
   - Type: Pin
   - Range: gpio or i2so
@@ -431,6 +419,8 @@ Links
 
 **Config Item**
 - **[step_pin](#step_pin)**
+- **[direction_pin](#direction_pin)**
+- **[disable_pin](#disable_pin)**
 - **cs_pin:**
   - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin) (output)
   - Range: gpio or i2so

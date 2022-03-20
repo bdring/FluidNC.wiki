@@ -5,7 +5,7 @@
    - [x:|y:|z:|a:|b:|c:|](#axis-letter)
      - [homing:](#homing)
      - [motor0:|motor1:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#motors)
-     - [[standard_stepper:](#standard_stepper)|[stepstick:](#stepstick)| ... ] 
+     - [[standard_stepper:](#standard_stepper)|[stepstick:](#stepstick)| [tmc_2130:](#tmc_2130) |... ] 
 
 ---
 ## stepping:
@@ -289,7 +289,7 @@ axes:
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/external_driver.png" width="300">
 
-- **step_pin:**
+- **<a name="step_pin">step_pin:**
   - Type: Pin (output)
   - Range: gpio or i2so
   - Default: NO_PIN
@@ -430,21 +430,77 @@ Links
    - [Schematic](https://github.com/bigtreetech/BIGTREETECH-TMC2130-V3.0/blob/master/Hardware/BIGTREETECH%20TMC2130%20V3.0%20SCH.pdf)
 
 **Config Item**
-
-- **cs_pin:** Chip select pin. For independent mode each chip needs its own. For daisy chain mode, you should only define it on the motor with spi_index: 1
-- **spi_index:** For independent mode all must be -1 (default). For daisy chain mode they must be unique (see above). Start with index 1 and increment by 1 for the next motor. They need to be define in the order the chips are daisy chained together.
-- **r_sense_ohms:** This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plugin TMC2130 modules is usually 0.110 Ohm. For TMC5160 it is typically 0.075 Ohm.
-- **run_amps:** This value sets the driver's output current when the driver is outputing steps. This range is set by the r_sense resistor on the driver.
-- **hold_amps:** This value sets the driver's output current when the driver is not outputing steps.
-- **microsteps:** This sets the microstepping level. Valid values are 1,2,4,8,16,32,64,128 & 256
-- **stallguard:** See the TMC2130 datasheet regarding this.
-- **stallguard_debug:** This turns on debuging information that can help you tune stallguard. It should not be left on during normal use.
-- **toff_disable:** See the TMC2130 datasheet regarding this.
-- **toff_stealthchop:** See the TMC2130 datasheet regarding this.
-- **toff_coolstep:** See the TMC2130 datasheet regarding this.
-- **run_mode:** This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
-- **homing_mode:** This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
-- **use_enable:** This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
+- **[step_pin](#step_pin)**
+- **cs_pin:**
+  - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin) (output)
+  - Range: gpio or i2so
+  - Default: NO_PIN
+  - Details: Chip select pin. For independent mode each chip needs its own. For daisy chain mode, you should only define it on the motor with spi_index: 1
+- **spi_index:**
+  - Type:  [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin) (output)
+  - Range: 
+  - Default:
+  - Details: For independent mode all must be -1 (default). For daisy chain mode they must be unique (see above). Start with index 1 and increment by 1 for the next motor. They need to be define in the order the chips are daisy chained together.
+- **r_sense_ohms:**
+  - Type:
+  - Range: 
+  - Default:
+  - Details: This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plugin TMC2130 modules is usually 0.110 Ohm. For TMC5160 it is typically 0.075 Ohm.
+- **run_amps:**
+  - Type:
+  - Range: 
+  - Default:
+  - Details: This value sets the driver's output current when the driver is outputing steps. This range is set by the r_sense resistor on the driver.
+- **hold_amps:**
+  - Type:
+  - Range: 
+  - Default:
+  - Details: This value sets the driver's output current when the driver is not outputing steps.
+- **microsteps:**
+  - Type:
+  - Range: 
+  - Default:
+  - Details: This sets the microstepping level. Valid values are 1,2,4,8,16,32,64,128 & 256
+- **stallguard:**
+  - Type:
+  - Range: 
+  - Default:
+  - Details: See the TMC2130 datasheet regarding this.
+- **stallguard_debug:**
+  - Type:
+  - Range: 
+  - Default:
+  - Details: This turns on debuging information that can help you tune stallguard. It should not be left on during normal use.
+- **toff_disable:**
+  - Type:
+  - Range: 
+  - Default:
+  - Details: See the TMC2130 datasheet regarding this.
+- **toff_stealthchop:**
+  - Type:
+  - Range: 
+  - Default:
+  - Details: See the TMC2130 datasheet regarding this.
+- **toff_coolstep:**
+  - Type:
+  - Range: 
+  - Default:
+  - Details: See the TMC2130 datasheet regarding this.
+- **run_mode:**
+  - Type:
+  - Range: 
+  - Default:
+  - Details: This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
+- **homing_mode:**
+  - Type:
+  - Range: 
+  - Default:
+  - Details: This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
+- **use_enable:**
+  - Type:
+  - Range: 
+  - Default:
+  - Details: This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
 
 **Potentiometers** Many TMC2130 modules have potentiometers on them. The TMCStepper library we use sets TMC2130 chips in an *i_scale_analog" mode. This means the pot is used to scale that current value that is set digitally. You should turn these pots up to full or where they output 2.5V. This will allow you to use the full current range of the drivers.
 

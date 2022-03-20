@@ -428,68 +428,66 @@ Links
   - Details: Chip select pin. For independent mode each chip needs its own. For daisy chain mode, you should only define it on the motor with spi_index: 1
 - **spi_index:**
   - Type:  [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin) (output)
-  - Range: 
-  - Default:
+  - Range: -1 to 127
+  - Default: -1
   - Details: For independent mode all must be -1 (default). For daisy chain mode they must be unique (see above). Start with index 1 and increment by 1 for the next motor. They need to be define in the order the chips are daisy chained together.
 - **r_sense_ohms:**
-  - Type:
-  - Range: 
-  - Default:
+  - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
+  - Range:  0.01 to 1.00
+  - Default: 0.11
   - Details: This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plugin TMC2130 modules is usually 0.110 Ohm. For TMC5160 it is typically 0.075 Ohm.
 - **run_amps:**
-  - Type:
-  - Range: 
-  - Default:
+  - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
+  - Range: 0.05 to 10.0
+  - Default: 0.5
   - Details: This value sets the driver's output current when the driver is outputing steps. This range is set by the r_sense resistor on the driver.
 - **hold_amps:**
-  - Type:
-  - Range: 
-  - Default:
+  - Type:  [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
+  - Range: 0.05 to 10.0
+  - Default: 0.5
   - Details: This value sets the driver's output current when the driver is not outputing steps.
 - **microsteps:**
-  - Type:
-  - Range: 
-  - Default:
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+  - Range: 1 to 256 (should be 1,2,4,8,16,32,64,128 or 256 )
+  - Default: 16
   - Details: This sets the microstepping level. Valid values are 1,2,4,8,16,32,64,128 & 256
 - **stallguard:**
-  - Type:
-  - Range: 
-  - Default:
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+  - Range: -64 to 63
+  - Default: 0
   - Details: See the TMC2130 datasheet regarding this.
 - **stallguard_debug:**
-  - Type:
-  - Range: 
-  - Default:
+  - Type: Boolean
+  - Default: false
   - Details: This turns on debuging information that can help you tune stallguard. It should not be left on during normal use.
 - **toff_disable:**
-  - Type:
-  - Range: 
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+  - Range: 2 to 15
   - Default:
   - Details: See the TMC2130 datasheet regarding this.
 - **toff_stealthchop:**
-  - Type:
-  - Range: 
-  - Default:
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+  - Range:  2 to 15
+  - Default: 
   - Details: See the TMC2130 datasheet regarding this.
 - **toff_coolstep:**
-  - Type:
-  - Range: 
-  - Default:
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+  - Range:  2 to 15
+  - Default: 
   - Details: See the TMC2130 datasheet regarding this.
 - **run_mode:**
-  - Type:
-  - Range: 
-  - Default:
+  - Type:  [Enumeration](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#enum)
+  - Range: StealthChop, CoolStep or Stallguard
+  - Default: StealthChop
   - Details: This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
 - **homing_mode:**
-  - Type:
-  - Range: 
-  - Default:
+  - Type: [Enumeration](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#enum)
+  - Range: StealthChop, CoolStep or Stallguard
+  - Default: StealthChop, CoolStep or Stallguard
   - Details: This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
 - **use_enable:**
-  - Type:
-  - Range: 
-  - Default:
+  - Type: Boolean
+  - Default: false
   - Details: This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
 
 **Potentiometers** Many TMC2130 modules have potentiometers on them. The TMCStepper library we use sets TMC2130 chips in an *i_scale_analog" mode. This means the pot is used to scale that current value that is set digitally. You should turn these pots up to full or where they output 2.5V. This will allow you to use the full current range of the drivers.

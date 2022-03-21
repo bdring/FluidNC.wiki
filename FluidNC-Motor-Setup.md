@@ -462,7 +462,7 @@ Links
   - Details: This turns on debuging information that can help you tune stallguard. It should not be left on during normal use.
 - **toff_disable:**
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
-  - Range: 2 to 15
+  - Range: 0 to 15
   - Default:
   - Details: See the TMC2130 datasheet regarding this.
 - **toff_stealthchop:**
@@ -696,10 +696,22 @@ Like a normal axis, they operate in machine space. You can still place a work ze
 
 
 **Config file keys**
- - **output_pin:** This is the output pin for the PWM signal
- - **pwm_hz:** This is the frequency for the PWM in Hz (default 50)
- - **min_pulse_us:** This is the pulse length at the lower end of the axis travel in microseconds (default 1000). 
- - **max_pulse_us:** This is the pulse length at the upper end of the axis travel in microseconds (default 2000). 
+ - **output_pin:** 
+   - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin) (output)
+   - Range: 50 to 200
+   - Details: This is the output pin for the PWM signal
+ - **pwm_hz:**  
+   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+   - Range: gpio
+   - Details: This is the output pin for the PWM signalThis is the frequency for the PWM in Hz (default 50)
+ - **min_pulse_us:**  
+   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+   - Range: 500 to 2500
+   - Details: This is the output pin for the PWM signalThis is the pulse length at the lower end of the axis travel in microseconds (default 1000). 
+ - **max_pulse_us:**  
+   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+   - Range: 500 to 2500
+   - Details: This is the output pin for the PWM signalThis is the pulse length at the upper end of the axis travel in microseconds (default 2000). 
 
 example
 ```yaml

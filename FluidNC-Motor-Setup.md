@@ -698,11 +698,11 @@ Like a normal axis, they operate in machine space. You can still place a work ze
 **Config file keys**
  - **output_pin:** 
    - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin) (output)
-   - Range: 50 to 200
+   - Range: gpio
    - Details: This is the output pin for the PWM signal
  - **pwm_hz:**  
    - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
-   - Range: gpio
+   - Range: 50 to 200
    - Details: This is the output pin for the PWM signalThis is the frequency for the PWM in Hz (default 50)
  - **min_pulse_us:**  
    - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)

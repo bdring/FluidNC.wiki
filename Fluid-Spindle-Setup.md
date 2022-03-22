@@ -54,7 +54,7 @@ Each spindle is assigned a range of tool numbers. You change spindles by issuing
   - Range: gpio or i2so
   - Default: NO_PIN
   - Details: This pin can be used as an enable pin.  The [disable_with_s0](#disable_with_s0) value can effect this pin.
--   **direction_pin:**
+-   <a name="direction_pin">**direction_pin:**
   - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
   - Range: gpio or i2so
   - Default: NO_PIN

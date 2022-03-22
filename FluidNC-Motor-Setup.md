@@ -5,7 +5,7 @@
    - [x:|y:|z:|a:|b:|c:|](#axis-letter)
      - [homing:](#homing)
      - [motor0:|motor1:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#motors)
-     - [[standard_stepper:](#standard_stepper)|[stepstick:](#stepstick)| [tmc_2130:](#tmc_2130) |... ] 
+     - [[standard_stepper:](#standard_stepper)|[stepstick:](#stepstick)| [tmc_2130:](#tmc_2130) |[tmc_5160:](#tmc_5160) | ... ] 
 
 ---
 ## stepping:
@@ -807,11 +807,20 @@ This allows Dynamixel Servo motors to be used as axis motors. This document was 
 
 config values
 
-- **id:** Each must have a unique id
+- **id:** 
+  - Type:  Integer
+  - Range: 
+  - Details: Each must have a unique id
 - **uart:** (only define for the first motor)
   - **baud:** This should match the programmed baud of the servos. 1000000 is recommended. 
-- **count_min:** This is the location on the servo for the lower end of the mpos range
-- **count_max:** This is the location on the servo for the upper end of the mpos range.
+- **count_min:** 
+  - Type: Integer
+  - Range: 
+  - Details: This is the location on the servo for the lower end of the mpos range
+- **count_max:** 
+  - Type: Integer
+  - Range: 
+  - Details:  This is the location on the servo for the upper end of the mpos range.
 
 **Direction reversal** Swap the count_min: and count_max: values.
 

@@ -435,17 +435,35 @@ This is automatically created if you did not specify a spindle in your config fi
 
 This is like a PWM signal except that the pin will be full on for any speed above 0 that you select. PWM signals can quickly destroy a relay.
 
+**[direction_pin:](#direction_pin)**
+
+**[output_pin:](#output_pin)**
+
+**[enable_pin:](#enable_pin)**
+
+**[disable_with_s0:](#disable_with_s0)**
+
+**[s0_with_disable:](#s0_with_disable)**
+
+**[spinup_ms:](#spinup_ms)**
+
+**[spindown_ms:](#spindown_ms)**
+
+**[tool_num:](#tool_num)**
+
+**[speed_map:](#speed_map)**
+
 ```yaml
 relay:
-  output_pin: gpio.4
-  enable_pin: NO_PIN
   direction_pin: NO_PIN
+  output_pin: gpio.26
+  enable_pin: NO_PIN
   disable_with_s0: false
   s0_with_disable: true
   spinup_ms: 0
   spindown_ms: 0
-  tool_num: 100
-  speed_map: 0=0.000% 0=100.000% 1=100%
+  tool_num: 0
+  speed_map: 0=0.000% 0=100.000% 1=100.000%
 ```
 
 ### PWM

@@ -4,12 +4,6 @@ FluidNC supports multiple spindles on one machine. Spindles can be controlled by
 
 Each spindle is assigned a range of tool numbers. You change spindles by issuing the GCode command "M6 Tn", where n is the tool number. Tool numbers within the assigned range for a given spindle will activate that spindle - and the detailed number within the range could be used to select the specific tool on the spindle. This lets you have, for example, a single machine with an ATC spindle and a laser. A single GCode file could allow you to etch and cutout a part. Most CAM programs support tool numbers. You could also have a gantry with both a low-speed high-torque pulley spindle and also a high-speed direct drive spindle.
 
-Common config items
-- **tool_num:** This sets the range of tool numbers for this spindle. If you have multiple spindles you should setup a range for both spindles. When you specify a tool number with the M6 Tnnn gcode command it will switch to the tool that covers that range. The max value is 255.  [See more here](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup/#using-multiple-spindles)
-  - With 1 Spindle: It does not matter what the value is, but set it to 0.
-  - With Multiple Spindles: Set the first spindle to 0 and the other spindles at higher values. Each spindle should have a unique number. If you have a relay spindle with **tool_num: 0** and a laser with **tool_num: 100**, all tool numbers from 0 to 100 will use the relay and all tool numbers from 100 to 255 will use the laser. Send M6T100 to use the laser. 
-- **speed_map:** This lets you account for nonlinearities in the way the spindle speed responds to the control signal.  For example, many spindles do not work below a certain speed. The subject is complex enough to require its own page - see [FluidNC Spindle Speed Mapping](FluidNC-Spindle-Speed-Mapping).  For different spindle types, FluidNC has default values for speed_map that are often appropriate or close.  You can edit this item for special circumstances.
-
 ## List of spindles on this page
  - [0-10V](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#0-10v)
  - [BESC](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#besc)
@@ -25,11 +19,77 @@ Common config items
  - [Relay](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#relay)
  - [PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwm)
 
-### 0-10V
+## 0-10V
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/10V_spin_example.png" width="300">
 
-0-10V control is designed for VFD type spindles that have a 0-10V control input. The signal out of FluidNC is PWM at the pin voltage (typically 3.3v). You must use an adapter to scale it to the voltage you need (typically 10V). The reason for this special case of PWM control is that the VFDs typically have a separate signal input for forward and reverse directions. If you don't need direction control, you should use the [basic PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwm) spindle type.
+0-10V control is designed for spindle controllers that have a 0-10V control input. The signal out of FluidNC is PWM at the pin voltage (typically 3.3v). You must use an adapter to scale it to the voltage you need (typically 10V). The reason for this special case of PWM control is that the VFDs typically have a separate signal input for forward and reverse directions. If you don't need direction control, you should use the [basic PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwm) spindle type.
+
+- <a name="forward_pin">**forward_pin:**
+
+  - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
+  - Range: gpio or i2so
+  - Default: NO_PIN
+  - Details: This is used to signal forward rotation if you have separate pins for forward and reverse.
+- <a name="reverse_pin">**reverse_pin:**
+
+  - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
+  - Range: gpio or i2so
+  - Default: NO_PIN
+  - Details: This is used to signal reverse rotation if you have separate pins for forward and reverse.
+-   <a name="pwm_hz">**pwm_hz: **
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+  - Range: 1 to 20000000
+  - Default: 5000
+  - Details: This is the frequency of the PWM signal. The precision (number of bits) of the the PWM signal is based on the frequency. 20000000 will give you only 4 bits of precision. Each time you divide the pwm_freq by 2, you get another bit of precision.
+-   <a name="output_pin">**output_pin:**
+
+  - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
+  - Range: gpio
+  - Default: NO_PIN
+  - Details: This is the pin that the output PWM signal is put on. It turn off with M5. The [s0_with_disable](#s0_with_disable) value can effect this pin.
+-   <a name="enable_pin">**enable_pin:**
+
+  - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
+  - Range: gpio or i2so
+  - Default: NO_PIN
+  - Details: This pin can be used as an enable pin.  The [disable_with_s0](#disable_with_s0) value can effect this pin.
+-   **direction_pin:**
+  - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
+  - Range: gpio or i2so
+  - Default: NO_PIN
+  - Details:
+-   <a name="disable_with_s0">**disable_with_s0:**
+  - Type: [Boolean](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#boolean)
+  - Default: false
+  - Details: By default disable is controlled by M5. If you also want it to disable when speed is set to 0 (S0), set this to true.
+-   <a name="s0_with_disable">**s0_with_disable:**
+  - Type:  [Boolean](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#boolean)
+  - Default: true
+  - Details: By default the speed signal is controlled by the speed value. It will stay on even in M5 mode. If you want it to go to the S0 value with M5, set this to true.
+-   <a name="spinup_ms">**spinup_ms:**
+  - Type:  [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#Integer)
+  - Range: 0 to 20000 (milliseconds)
+  - Default: 0
+  - Details: This is the time that will given for the spindle to spin up to maximum RPM as defined in the speed map. The gcode following the speed change will will wait until the spin up has completed. The time is proportional the RPM change. If the change in RPM is only half of the full scale, the delay will only be half of the spinup_ms value.
+-   <a name="spindown_ms">**spindown_ms:**
+  - Type:  [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#Integer)
+  - Range: gpio
+  - Default: 0 to 20000 (milliseconds)
+  - Details: The acts the same as [spinup_ms](#spinup_ms) except that it applies when the RPM value goes down.
+- <a name="tool_num">**tool_num:**
+  - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
+  - Range: 0 to 255
+  - Default: 0
+  - Details:  This sets the range of tool numbers for this spindle. If you have multiple spindles you should setup a range for both spindles. When you specify a tool number with the M6 Tnnn gcode command it will switch to the tool that covers that range. The max value is 255.  [See more here](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup/#using-multiple-spindles)
+    - With 1 Spindle: It does not matter what the value is, but set it to 0.
+    - With Multiple Spindles: Set the first spindle to 0 and the other spindles at higher values. Each spindle should have a unique number. If you have a relay spindle with **tool_num: 0** and a laser with **tool_num: 100**, all tool numbers from 0 to 100 will use the relay and all tool numbers from 100 to 255 will use the laser. Send M6T100 to use the laser. 
+-   <a name="speed_map">**speed_map:**
+- Type: Speed Map
+  
+- Details: This allows you to fine tune the speeds. You can linearize the RPM vs. PWM across the range and you can set things like minimum speeds. It is a very comprehensive feature that has its [own page.](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping)
+
+Example
 
 ```yaml
 10V:
@@ -47,12 +107,7 @@ Common config items
   speed_map: 0=0.000% 1000=0.000% 24000=100.000%
 ```
 
-Special settings
-
-- **disable_with_s0:** By default disable is controlled by M5. If you also want it to disable when speed is set to 0 (S0), set this to true.
-- **s0_with_disable:** By default the speed signal is controlled by the speed value. It will stay on even in M5 mode. If you want it to go to the S0 value with M5, set this to true.
-
-### BESC
+## BESC
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/besc_example.jpg" width="300">
 

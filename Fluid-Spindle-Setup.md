@@ -15,9 +15,9 @@ Each spindle is assigned a range of tool numbers. You change spindles by issuing
    - [H100 RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#h100-rs485)
    - [P2 Series RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#p2-series-inverters-rs485)
    - [NowForever RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#nowforever-rs485)
+ - [PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwm)
  - [Laser](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#laser)
  - [Relay](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#relay)
- - [PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwm)
 
 ## 0-10V
 
@@ -37,19 +37,17 @@ Each spindle is assigned a range of tool numbers. You change spindles by issuing
   - Range: gpio or i2so
   - Default: NO_PIN
   - Details: This is used to signal reverse rotation if you have separate pins for forward and reverse.
--   <a name="pwm_hz">**pwm_hz: **
+- <a name="pwm_hz">**pwm_hz:**
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 1 to 20000000
   - Default: 5000
   - Details: This is the frequency of the PWM signal. The precision (number of bits) of the the PWM signal is based on the frequency. 20000000 will give you only 4 bits of precision. Each time you divide the pwm_freq by 2, you get another bit of precision.
 -   <a name="output_pin">**output_pin:**
-
   - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
   - Range: gpio
   - Default: NO_PIN
   - Details: This is the pin that the output PWM signal is put on. It turn off with M5. The [s0_with_disable](#s0_with_disable) value can effect this pin.
 -   <a name="enable_pin">**enable_pin:**
-
   - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
   - Range: gpio or i2so
   - Default: NO_PIN

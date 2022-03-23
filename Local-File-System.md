@@ -28,6 +28,10 @@ Send **$LocalFS/Run=\<filename\>**. This is used to run gcode files.
 
 Send **$LocalFS/Format**. This will reformat the LocalFS. If you are having trouble loading files when there should be enough space, try reformatting.
 
+### Deleting Files
+
+Send **$Localfs/Delete=\<filename\>**
+
 ### Getting the Size
 
 Send **$LocalFS/Size**. The results will look similar to the report below.

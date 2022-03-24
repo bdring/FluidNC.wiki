@@ -422,7 +422,48 @@ Laser:
   speed_map: 0=0.000% 255=100.000%
 ```
 
-### NoSpindle
+### PWM
+
+The M4 (spindle reverse on) command will only be accepted if a direction pin is assigned to an I/O pin. 
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/pwm_spindle.png" width="300">
+
+**[output_pin:](#output_pin)**
+
+**[direction_pin:](#output_pin)**
+
+**[enable_pin:](#output_pin)**
+
+**[pwm_hz:](#pwm_hz)**
+
+**[disable_with_s0:](#disable_with_s0)**
+
+**[s0_with_disable:](#s0_with_disable)**
+
+**[disable_with_s0:](#disable_with_s0)**
+
+**[spinup_ms:](#spinup_ms)**
+
+**[spindown_ms:](#spindown_ms)**
+
+**[tool_num:](#tool_num)**
+
+**[speed_map:](#speed_map)**
+
+
+```yaml
+pwm:
+  pwm_hz: 5000
+  direction_pin: NO_PIN
+  output_pin: gpio.14
+  enable_pin: NO_PIN
+  disable_with_s0: false
+  s0_with_disable: true
+  spinup_ms: 0
+  spindown_ms: 0
+  tool_num: 0
+  speed_map: 0=0.000% 10000=100.000%
+```
 
 This is automatically created if you did not specify a spindle in your config file.
 
@@ -462,26 +503,7 @@ relay:
   tool_num: 0
   speed_map: 0=0.000% 0=100.000% 1=100.000%
 ```
-
-### PWM
-
-The M4 (spindle reverse on) command will only be accepted if a direction pin is assigned to an I/O pin. 
-
-<img src="https://github.com/bdring/FluidNC/wiki/images/pwm_spindle.png" width="300">
-
-```yaml
-PWM:
-  pwm_hz: 5000
-  output_pin: gpio.2
-  enable_pin: gpio.22
-  direction_pin: NO_PIN
-  disable_with_s0: false
-  s0_with_disable: true
-  spinup_ms: 0
-  spindown_ms: 0
-  tool_num: 0
-  speed_map: 0=0% 10000=100%
-```
+### NoSpindle
 
 ### Using multiple spindles
 

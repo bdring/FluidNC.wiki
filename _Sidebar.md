@@ -1,3 +1,4 @@
+**[Wiki Search](https://github.com/bdring/fluidnc/search?q=Seach_FluidNC&type=Wikis)**
 - [Home](https://github.com/bdring/FluidNC/wiki)
 - [Uploading or Compiling](https://github.com/bdring/FluidNC/wiki/FluidNC-Compiling)
 - [FluidNC Hardware](https://github.com/bdring/FluidNC/wiki/Hardware-that-Runs-FluidNC)

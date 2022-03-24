@@ -134,7 +134,7 @@ besc:
 
 **Special Note** This could be used to control a hobby servo in an application like a pen plotter. If you wanted to use M3S255 to move then pen up and an M5 to move it down. Also see the RC servo feature under motors.
 
-### DAC
+## DAC
 
 The DAC uses the ESP32's build in DAC hardware. This can only be used on gpio.25 and gpio.26. It outputs a 0-3.3V analog voltage (not PWM). In most cases a PWM will be better. The DAC resolution is only 8bit (0-255) and a PWM can be up to 16bit (0-65535).
 
@@ -158,7 +158,7 @@ These spindles are controlled via a RS485 connection. They are a little more com
 
 Note: Most VFD can also be controlled by a 0-10V signal.
 
-### Huanyang (RS485)
+## Huanyang (RS485)
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/huanyang_std.png" width="300">
 
@@ -216,7 +216,7 @@ Huanyang:
 
 **Important notes** The VFD provides feedback to FluidNC. We use this to make sure the spindle is running at the right speed. If it is not running at the speed requested, it will shut down with an alarm after a few seconds. This could be due to many reasons. One reason is that the VFD has a max and min frequency setting. If you request a speed lower than the min it will run at the minimum. The same condition applies to the maximum. Therefore, if you request a speed above 0, but outside the range. The reported speed will not match your requested speed and will shut down. You will get a warning message at the serial console why this is happening. This issue can be fixed by using the correct type of [speed_map](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping).
 
-### YL620 (RS485)
+## YL620 (RS485)
 
 YL620 is a Chinese VFD made by Yalang.
 
@@ -266,7 +266,7 @@ YL620:
 
 **Important notes** The VFD provides feedback to FluidNC. We use this to make sure the spindle is running at the right speed. If it is not running at the speed requested, it will shut down with an alarm after a few seconds. This could be due to many reasons. One reason is that the VFD has a max and min frequency setting. If you request a speed lower than the min it will run at the minimum. The same condition applies to the maximum. Therefore, if you request a speed above 0, but outside the range. The reported speed will not match your requested speed and will shut down. You will get a warning message at the serial console why this is happening. This issue can be fixed by using the correct type of [speed_map](https://github.com/bdring/FluidNC/wiki/FluidNC-Spindle-Speed-Mapping).
 
-### H100 (RS485)
+## H100 (RS485)
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/h100_VFD.png" width="300">
 
@@ -287,7 +287,7 @@ A minimum speed is typical with VFD spindles because they lack power and can ove
 
 If you don't specify the speed_map, the firmware will automatically put in the default values based on the frequencies that are set in the VFD. Only specify a speed_map if you use a gearbox or other contraption.
 
-### P2 series inverters (RS485)
+## P2 series inverters (RS485)
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/h2a.png" width="300">
 
@@ -398,7 +398,40 @@ NowForever:
   speed_map: 0=0% 24000=100%
 ```
 
-### Laser
+
+## PWM
+
+The M4 (spindle reverse on) command will only be accepted if a direction pin is assigned to an I/O pin. 
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/pwm_spindle.png" width="300">
+
+ - **[output_pin:](#output_pin)**
+ - **[direction_pin:](#output_pin)**
+ - **[enable_pin:](#output_pin)**
+ - **[pwm_hz:](#pwm_hz)**
+ - **[disable_with_s0:](#disable_with_s0)**
+ - **[s0_with_disable:](#s0_with_disable)**
+ - **[disable_with_s0:](#disable_with_s0)**
+ - **[spinup_ms:](#spinup_ms)**
+ - **[spindown_ms:](#spindown_ms)**
+ - **[tool_num:](#tool_num)**
+ - **[speed_map:](#speed_map)**
+
+```yaml
+pwm:
+  pwm_hz: 5000
+  direction_pin: NO_PIN
+  output_pin: gpio.14
+  enable_pin: NO_PIN
+  disable_with_s0: false
+  s0_with_disable: true
+  spinup_ms: 0
+  spindown_ms: 0
+  tool_num: 0
+  speed_map: 0=0.000% 10000=100.000%
+```
+
+## Laser
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/laser.png" width="300">
 
@@ -422,74 +455,21 @@ Laser:
   speed_map: 0=0.000% 255=100.000%
 ```
 
-### PWM
-
-The M4 (spindle reverse on) command will only be accepted if a direction pin is assigned to an I/O pin. 
-
-<img src="https://github.com/bdring/FluidNC/wiki/images/pwm_spindle.png" width="300">
-
-**[output_pin:](#output_pin)**
-
-**[direction_pin:](#output_pin)**
-
-**[enable_pin:](#output_pin)**
-
-**[pwm_hz:](#pwm_hz)**
-
-**[disable_with_s0:](#disable_with_s0)**
-
-**[s0_with_disable:](#s0_with_disable)**
-
-**[disable_with_s0:](#disable_with_s0)**
-
-**[spinup_ms:](#spinup_ms)**
-
-**[spindown_ms:](#spindown_ms)**
-
-**[tool_num:](#tool_num)**
-
-**[speed_map:](#speed_map)**
-
-
-```yaml
-pwm:
-  pwm_hz: 5000
-  direction_pin: NO_PIN
-  output_pin: gpio.14
-  enable_pin: NO_PIN
-  disable_with_s0: false
-  s0_with_disable: true
-  spinup_ms: 0
-  spindown_ms: 0
-  tool_num: 0
-  speed_map: 0=0.000% 10000=100.000%
-```
-
-This is automatically created if you did not specify a spindle in your config file.
-
-### Relay
+## Relay
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/iot_relay.png" width="300">
 
 This is like a PWM signal except that the pin will be full on for any speed above 0 that you select. PWM signals can quickly destroy a relay.
 
-**[direction_pin:](#direction_pin)**
-
-**[output_pin:](#output_pin)**
-
-**[enable_pin:](#enable_pin)**
-
-**[disable_with_s0:](#disable_with_s0)**
-
-**[s0_with_disable:](#s0_with_disable)**
-
-**[spinup_ms:](#spinup_ms)**
-
-**[spindown_ms:](#spindown_ms)**
-
-**[tool_num:](#tool_num)**
-
-**[speed_map:](#speed_map)**
+ - **[direction_pin:](#direction_pin)**
+ - **[output_pin:](#output_pin)**
+ - **[enable_pin:](#enable_pin)**
+ - **[disable_with_s0:](#disable_with_s0)**
+ - **[s0_with_disable:](#s0_with_disable)**
+ - **[spinup_ms:](#spinup_ms)**
+ - **[spindown_ms:](#spindown_ms)**
+ - **[tool_num:](#tool_num)**
+ - **[speed_map:](#speed_map)**
 
 ```yaml
 relay:
@@ -503,7 +483,9 @@ relay:
   tool_num: 0
   speed_map: 0=0.000% 0=100.000% 1=100.000%
 ```
-### NoSpindle
+## NoSpindle
+
+This is a default spindle that is automatically created if you did not specify a spindle in your config file.
 
 ### Using multiple spindles
 
@@ -515,7 +497,7 @@ You switch between tools with the tool change gcode (M6). **M6 T2** would switch
 - You could use a separate coordinate system like G54 for one spindle and G55 for another.
 - You could create a little macro that zeros the machine based on the known offset, like move to zero, move the offset amount and rezero.
 
-### Troubleshooting
+## Troubleshooting
 
 - **I get Error 20 Unsupported command for M4** M4 will only work on spindles that support reversing or lasers. If there is a direction pin for the spindle type you are using it must be assigned a pin
 

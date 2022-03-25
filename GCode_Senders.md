@@ -2,7 +2,7 @@
 
 FluidNC is designed to have basic compatibility with Grbl senders using the USB/Serial connection. The compatibility is focused on running your machine and sending gcode.
 
-It is not compatible with Grbl on how you set up parameters and options. FluidNC has a vastly more flexible and comprehensive system. The Grbl $$ settings and compile time options were far too limiting.
+It is not compatible with Grbl on how you set up parameters and options. FluidNC has a vastly more flexible and comprehensive system. The Grbl $$ settings and compile time options were far too limiting, so we created the config file system.
 
 Most senders typically want to know when a successful serial port connection to the firmware has been established. This is typically done by looking for a specific message at startup. This message identifies the firmware and revision. Typically Grbl will reboot as soon as the connection is made and send the message as soon as the boot has completed. The message typically looks like this with your actual revision shown.
 
@@ -16,20 +16,26 @@ If you have issues or questions about these, please consider contacting those de
 
 ## Universal GCode Sender (aka UGS)
 
+<img src="https://github.com/bdring/FluidNC/wiki/images/senders/ugs.png" width="500">
+
 [Website](https://winder.github.io/ugs_website/)
 
 ## LaserGRBL
 
+<img src="https://github.com/bdring/FluidNC/wiki/images/senders/lasergrbl.jpg" width="500">
+
 * [Website](https://lasergrbl.com/)
 
 ## LaserWeb4
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/senders/LaserWebDec2016.png" width="600">
 
 * [Github](https://github.com/LaserWeb/LaserWeb4)
 * [Website](https://cncpro.yurl.ch/)
 
 ## Candle
 
-![](https://github.com/Denvi/Candle/raw/master/screenshots/screenshot_heightmap_original.png)
+<img src="https://github.com/Denvi/Candle/raw/master/screenshots/screenshot_heightmap_original.png" width="600">
 
 * [Website](https://github.com/Denvi/Candle)
 
@@ -37,7 +43,7 @@ If you have issues or questions about these, please consider contacting those de
 
 After connecting, click the reset button to sync Grbl_ESP32 and CNCJS
 
-<img src="https://cloud.githubusercontent.com/assets/447801/24392019/aa2d725e-13c4-11e7-9538-fd5f746a2130.png" width="400">
+<img src="https://cloud.githubusercontent.com/assets/447801/24392019/aa2d725e-13c4-11e7-9538-fd5f746a2130.png" width="600">
 
 * [Website](https://cnc.js.org/) 
 

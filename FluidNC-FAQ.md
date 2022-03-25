@@ -30,6 +30,10 @@ This also works for PWM signals. If you want an inverted PWM signal, flip the hi
 
 [See this wiki page](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins).
 
+### Why do I get this error: I2SO bus must be configured for this stepping type.
+
+If you use any I2SO pins you must have a valid i2so: section in your config file. This is a fatal error and will cause the ESP32 to reboot with a default configuration.
+
 ### Why am I loosing the USB connection
 
 The firmware and ESP32 CPU have virtually nothing to do with that. We can only suggest good wiring practices. [See this page for more](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage#troubleshooting)

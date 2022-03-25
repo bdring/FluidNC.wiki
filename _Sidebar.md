@@ -1,16 +1,22 @@
+**[Wiki Search](https://github.com/bdring/fluidnc/search?q=SearchWiki&type=Wikis)**
 - [Home](https://github.com/bdring/FluidNC/wiki)
 - [Uploading or Compiling](https://github.com/bdring/FluidNC/wiki/FluidNC-Compiling)
 - [FluidNC Hardware](https://github.com/bdring/FluidNC/wiki/Hardware-that-Runs-FluidNC)
 - Configuration
   - [Config File Spec](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview)
+  - [Config item reference](https://github.com/bdring/FluidNC/wiki/Config-Item-Reference)
   - Pins
     - [ESP32 Pin Reference](https://github.com/bdring/FluidNC/wiki/ESP32-Pin-Reference)
     - [Config file pin definition](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins)
   - [Global Keys](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys)
   - [Startup Keys](https://github.com/bdring/FluidNC/wiki/Start-Config-File-Group)
-  - [Axes/Motors](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
+  - [Axes](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
+    - [Axis Letter](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#axis-letter)
+      - [Homing](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#homing)
+      - [Motors](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#motors)
   - [Coolant](https://github.com/bdring/FluidNC/wiki/Coolant)
   - [Homing & Limit Switches](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing)
+  - [Machine Space and Homing](https://github.com/bdring/FluidNC/wiki/Machine-Space-and-Homing)
   - [Spindles](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup)
   - [SD Card](https://github.com/bdring/FluidNC/wiki/SD-Card)
   - [Probe](https://github.com/bdring/FluidNC/wiki/Probe)
@@ -21,7 +27,7 @@
 - Features
   - [Grbl Compatibility](https://github.com/bdring/FluidNC/wiki/Grbl-Compatibility)
   - [$ Commands](https://github.com/bdring/FluidNC/wiki/FluidNC-Commands-and-Settings)
-  - [USB/Serial Port](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage#troubleshooting)
+  - [USB/Serial Port](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage)
     - [Serial Teminals](https://github.com/bdring/FluidNC/wiki/Serial-Terminals)
   - [Wifi and Bluetooth](https://github.com/bdring/FluidNC/wiki/FluidNC-Wifi-and-Bluetooth-Setup)
   - [OLED Display](OLED-Display)

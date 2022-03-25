@@ -38,3 +38,14 @@ You can probe towards any point in any or multiple axes at once.
 
 The value in the PRB message is the exact point where the probe activates. The machine will then decelerate to a stop. The machine will no longer be at the probe point even if the probe is going slowly. The best way to set a work zero is to use the [**G10 L2 Px**](https://linuxcnc.org/docs/2.6/html/gcode/gcode.html#sec:G10-L2_) command with x being the coordinate system. P0 would be the current system. P1 through P6 would be used to specify [G54-G59](https://linuxcnc.org/docs/2.6/html/gcode/gcode.html#sec:G54-G59_3). To set the current work Z to 0 after getting **[PRB:151.000,149.000,-137.505:1]** send **G10 L2 P0 Z-137.505**, using the z value from the PRB message. If you have a plate or other offset, just add that to the PRB value.
 
+### Optional "P" parameter
+
+You can use an optional "P" parameter that specifies the thickness (or offset from 0) of the probe device, like a plate or puck.
+
+Upon successful probe the offset of the current system is zeroed with the P value applied. This will makes it much easier for displays and senders to deal with probing.
+
+Example: G38.2 G91 F80 Z-20 P8.00
+
+This will probe an incremental (G91) amount of -20 in Z. It will set the probe location to 8.00 on the Z axis in the current work coordinate system. 
+
+Note: You can only specify movement in one axis when you use the P parameter.

@@ -12,15 +12,63 @@ An IO pin can only be used once. You can use parallel or series wiring for multi
 
 These key are for the axis. Even if an axis more than one motor, it still homes towards one end and at a specific speed.
 
- - **cycle:** This puts the axis on a homing cycle. Homing cycles allow you to home one axis at a time or group a few axes into a single cycle. Active cycles start at 1. Anything lower than 1 will be an inactive cycle and no homing will occur with $H. Typically you would put the Z axis one cycle 1 and the other axes or higher cycles.
- - **allow_single_axis:** Default is true. Set to false to block the single axis homing command for the axis. This blocks the $H\<axis\> command for this axis. This should be set to false if you do not have limits switches. It can also be used to prevent users from homing single axes. A single axis home unlocks the machine even though other axes may not be homed. Soft limits are only accurate on homed axes and will not protect a machine that has not homed all axes.
- - **positive_direction:** This controls the direction the axis homes. If this true it will home in the positive direction. Positive means moving towards a higher position value. 
- - **mpos_mm** This sets the machine position after homing and switch pulloff.
- - **seek_mm_per_min:** This is usually a faster rate to do the initial seeking of the switch
- - **feed_mm_per_min** The speed the axis will move to the switch to set the location
- - **settle_ms:** The sets the amount of time the machine will pause between moves to allow the machine to settle. A few milliseconds is typically good. 
- - **seek_scaler:** This sets how far the machine will move to try to find the switch. It is multiplied by the **max_travel_mm:** of the axis. You typically want a number slightly higher than 1.
- - **feed_scaler:** This sets how far the machine will move to try to find the switch in the feed phase of homing. It is multiplied by the **pulloff_mm:** of the axis. You typically want a number slightly higher than 1.
+
+
+ - <a id="cycle">**cycle:**  
+   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-cycle)  
+   - Range: -1 to 6  
+   - Default: `-1`
+   - Interactions: multi-axis homing cannot be used with CoreXY, because 2 motors are used for each axis move.  
+   - Details: A setting of 1 or greater enables the axis for homing with `$H`. Anything lower than 1 will be an inactive cycle and no homing will occur for that axis.  
+			Homing cycles allow you to home axes sequentially or group a few axes into a single cycle for multi-axis homing. Assign the same number to multiple axes to home them in the same cycle.  
+			Typically you would put the Z axis on `cycle: 1` and the other axes on higher cycles.
+
+ - <a id="user-content-allow_single_axis">**allow_single_axis:**  
+   - Type: [Boolean](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-boolean)  
+   - Default: `true`  
+   - Details: Allows single axis homing for the axis (example: `$HX` to home the X axis).  
+			Set to false if you do not have limits switches, or to block the command. You might want to block it because a single axis home unlocks the machine even though other axes may not be homed. Soft limits are only accurate on homed axes and will not protect a machine that has not homed all axes.
+
+ - <a id="user-content-positive_direction">**positive_direction:**  
+ - Type: Boolean  
+  - Default: `true`  
+  - Details: Controls the direction in which the axis moves when homing. true will home in the positive direction, where positive means moving towards a higher position value.
+
+ - <a id="user-content-mpos_mm">**mpos_mm:**  
+  - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-float)  
+  - Range: ✪  
+  - Default: `0.000`  
+  - Details: Sets the machine position after homing and limit switch pulloff in millimeters. If you want the machine position to be zero at the limit switch, set this to zero. Keep in mind the homing direction and the **pulloff_mm** values when you choose this number.
+
+ - <a id="user-content-seek_mm_per_min">**seek_mm_per_min**  
+  - Type: Float  
+  - Range: greater than 0.000, workable values are generally 200.000 — 800.000  
+  - Default: `200.000`  
+  - Details: Usually a faster rate to do the initial seeking of the limit switch.
+
+		- <a id="user-content-seek_scaler">**seek_scaler**  
+			Type: Float  
+			Range: ✪, workable value is slightly higher than 1  
+			Default: `1.100`  
+			Details: Sets how far the machine will move to try to find the limit switch. It is multiplied by the [**max_travel_mm**](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#axis-letter-level-config) of the axis. For example, where **seek_scaler** is 1.100, and **max_travel_mm** is 500.000, the controller will give up after moving 550.000 mm.
+
+		- <a id="user-content-feed_mm_per_min">**feed_mm_per_min**  
+			Type: Float  
+			Range: ✪, workable values are generally 50.000 — 100.000  
+			Default: `50.000`  
+			Details: Usually a slower rate when in close proximity to the limit switch, to do the pulloff and second touch.
+
+		- <a id="user-content-feed_scaler">**feed_scaler**  
+			Type: Float  
+			Range: ✪, workable value is slightly higher than 1  
+			Default: `1.100`  
+			Details: Sets how far the machine will move to try to find the limit switch in the slower feed phase of homing. It is multiplied by the **pulloff_mm** of the axis. For example, where **feed_scaler** is 1.100, and **pulloff_mm** is 3.000, the controller will give up after moving 3.300 mm.
+
+		- <a id="user-content-settle_ms">**settle_ms**  
+			Type: [32-bit Unsigned Integer](https://en.wikipedia.org/wiki/4,294,967,295#In_computing)  
+			Range: ✪, workable values are generally 250 — 500  
+			Default: `250`  
+			Details: Sets the amount of time (in milliseconds) the machine will pause between moves to allow the machine to settle.
 
 
 ```yaml
@@ -63,7 +111,12 @@ These control whether you can move the axis past its endpoints. You can use none
 
 Hard limits use switches to stop the motion when you get to an end. It only works if you have switches at the both ends. If it hits a switch motion is immediately stopped, an alarm is given and accurate position is lost. You must rehome. Since they are controlled by switches this is defined at the same level as the switches.
 
-Soft limits are determined by the controller. If you send a command that would send it beyond the limits it blocks that command. It does a safe stop and position is not lost. It requires that you home the machine before using them, so the machine accurately knows where it is.
+Soft limits are determined by the range of motion. If you send a command that would send it beyond the range it blocks that command. It does a safe stop and position is not lost. It requires that you home the machine before using them, so the machine accurately knows where it is. The soft limit range of each axis is shown in the startup messages. These values are in machine coordinates, not work coordinates. Most gcode uses work coordinates. If you are getting unexpected soft limit errors, check your work offsets.
+
+
+```
+[MSG:INFO: Axis X (0.000,300.000)]
+``` 
 
 
 

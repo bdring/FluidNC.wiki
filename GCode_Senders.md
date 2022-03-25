@@ -14,6 +14,10 @@ We do not want any connection to arbitrarily reboot the firmware. This means som
 
 If you have issues or questions about these, please consider contacting those developers before contacting us.
 
+## GCode senders
+
+Below are some links to some gcode senders. They have not all been tested with FluidNC. If you want to add one to this list, let us know.
+
 ## Universal GCode Sender (aka UGS)
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/senders/ugs.png" width="500">
@@ -71,6 +75,11 @@ After connecting, click the reset button to sync Grbl_ESP32 and CNCJS
 
 ## Chilipeppr
 
-<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/chilipeppr.jpg" width="800">
+<img src="https://github.com/bdring/Grbl_Esp32/wiki/images/chilipeppr.jpg" width="600">
 
 - [Website](http://chilipeppr.com/jpadie)
+
+## OpenCNCPilot
+<img src="https://github.com/bdring/FluidNC/wiki/images/senders/opencncpilot.png" width="600">
+
+* [Github](https://github.com/martin2250/OpenCNCPilot)

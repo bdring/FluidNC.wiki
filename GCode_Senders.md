@@ -88,3 +88,14 @@ After connecting, click the reset button to sync Grbl_ESP32 and CNCJS
 
 * [Github](https://github.com/martin2250/OpenCNCPilot)
 
+## Grbl Panel
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/senders/Grbl-Panel-Example.jpg" width="600">
+
+[Website](https://github.com/gerritv/Grbl-Panel/wiki)
+
+## Ultimate CNC
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/senders/ultimate_cnc.png" width="600">
+
+[Website](https://ultimatecnc.softgon.net/en/home)

@@ -26,6 +26,7 @@
   - [Kinematics](https://github.com/bdring/FluidNC/wiki/Kinematics)
 - Features
   - [Grbl Compatibility](https://github.com/bdring/FluidNC/wiki/Grbl-Compatibility)
+  - [3rd Party GCode Senders](https://github.com/bdring/FluidNC/wiki/GCode_Senders)
   - [$ Commands](https://github.com/bdring/FluidNC/wiki/FluidNC-Commands-and-Settings)
   - [USB/Serial Port](https://github.com/bdring/FluidNC/wiki/Serial-Port-Usage)
     - [Serial Teminals](https://github.com/bdring/FluidNC/wiki/Serial-Terminals)

@@ -48,4 +48,6 @@ Example: G38.2 G91 F80 Z-20 P8.00
 
 This will probe an incremental (G91) amount of -20 in Z. It will set the probe location to 8.00 on the Z axis in the current work coordinate system. 
 
-Note: You can only specify movement in one axis when you use the P parameter.
+**Notes:** 
+ - After the probe touch, the status will show the axis location to be a little off from the probe location.  This is due to the deceleration after the probe touch. The probe location is accurate to the actual touch point. If you want to minimize the the over travel use a lower speed (best) or faster acceleration (in your config file). 
+ - You can only specify movement in one axis when you use the P parameter.

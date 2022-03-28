@@ -30,7 +30,7 @@ Blah, blah, blah basic config hierarchy dictionary.
 - [axes:]()
   - [shared_stepper_disable_pin:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#shared_stepper_disable_pin)
   - [shared_stepper_reset_pin:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#shared_stepper_reset_pin)
-     - [[x|y|z|a|b|c]:]()
+     - [[x|y|z|a|b|c]:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#axis-letter)
 		- [acceleration_mm_per_sec2:]()
 		- [max_rate_mm_per_min:]()
 		- [max_travel_mm:]()

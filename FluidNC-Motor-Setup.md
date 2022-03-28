@@ -12,7 +12,7 @@
 
 This is an important section for the motors. 
 
-- **engine:** 
+- <a name="engine">**engine:** 
   - Type: [Enumeration](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#Enumeration) (**RMT**| **TIMED**| **I2SO_STATIC** | **I2SO_STREAM**)
   - Default: RMT
   - Details: This is the determines the method the steps are generated in firmware. All of your step pins must be compatible with the stepping/engine type you use. The supported types are . 
@@ -22,31 +22,31 @@ This is an important section for the motors.
       - **I2SO_STREAM** is faster. **I2SO_STREAM** automatically switches to **I2SO_STATIC** when needed to react precisely to external inputs for things like probing and homing. **I2SO_STREAM** is generally best for most users.  
     - **TIMED** is not efficient and generally should not be used.  
 
-- **idle_ms:** 
+- <a name="idle_ms">**idle_ms:** 
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 0-255
   - Default: 250
   - Details: After all motion has stopped the motors will be disabled after this many milliseconds.  If this value is 0-254, the disable pin signals will activated that many milliseconds after the the last step is completed. 255 means the motors will stay enabled. Most people would typically use 255. Note: You can manually disable the motors at any time with the $MD command ✪ (Ref).
 
-- **pulse_us:** 
+- <a name="pulse_us">**pulse_us:** 
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 0-10
   - Default: 4
   - Details: This is the duration of the step pulse. Keep in mind that making a long pulse duration will limit the max speed ✪ (Ref).
 
-- **dir_delay_us:** 
+- <a name="dir_delay_mus">**dir_delay_us:** 
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 0 -10
   - Default: 0
   - Details: This is the delay needed between a direction change and a step pulse. Many drivers do not need a delay here.
 
-- **disable_delay_us:** 
+- <a name="disable_delay_ms">**disable_delay_us:** 
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 0-10
   - Default: 0
   - Details: Some motors need a delay from when they are enabled to when they can take the first step.
 
-- **segments:** 
+- <a name="segments">**segments:** 
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 6-20
   - Default: 6
@@ -82,14 +82,14 @@ The speed of the processor can also come into play if a lot of processor time is
 
 ## Axes
 
-- **shared_stepper_disable_pin**
+- <a name="shared_stepper_disable_pin">**shared_stepper_disable_pin**
 
   - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
   - Range: gpio or I2SO 
   - Default: NO_PIN
   - Details: This is a pin that is wired to multiple motor drivers (typically all). This toggles with the motor enable/disable feature. You can also assign pins at the individual motor level ✪ (Ref). 
 
-- **shared_stepper_reset_pin:** 
+- <a name="shared_stepper_reset_pin">**shared_stepper_reset_pin:** 
 
   - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
   - Range: gpio or I2SO

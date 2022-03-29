@@ -119,27 +119,27 @@ XYZ are traditionally linear axes and ABC are considered rotary axes. Some syste
 
 TLDR: OK to use as ABC as linear. It is best if you work in millimeters. Do not report in inches.
 
-  - **steps_per_mm:** 
+  - <a name="steps_per_mm">**steps_per_mm:** 
     - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
     - Range: 0.001 to 100000.000
     - Default: 80.000
     - Details: This is a float value for the resolution of the axis. These are steps from the perspective of the controller. If you have a microstepping driver, you should multiply the motor steps by that value. 
-  - **max_rate_mm_per_min:**
+  - <a name="max_rate_mm_per_min">**max_rate_mm_per_min:**
     - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
     - Range: 0.001 to 100000.000
     - Default: 1000.000
     - Details:
-  - **acceleration_mm_per_sec2:**
+  - <a name="acceleration_mm_per_sec2">**acceleration_mm_per_sec2:**
     - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
     - Range: 0.001 to 100000.000
     - Default: 25.000
     - Details:
-  - **max_travel_mm:** 
+  - <a name="max_travel_mm">**max_travel_mm:** 
     - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
     - Range: 0.1000 to 10000000.0
     - Default: 1000.000
     - Details: This value is the working range of the axis. It is measured from the position after the axis done pulling off the switch to the other end of travel. If you have a limit switch at the other end of travel and use hard limits, you should set the travel a little less, so the soft limit will take effect before the switch is touched.
-  - **soft_limits:** 
+  - <a name="soft_limits">**soft_limits:** 
     - Type: [Boolean](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#boolean)
     - Default: false
     - Details: Soft limits prevent commands that would cause the machine to exceed the travel. Jog commands will be constrained in this mode, so it is not possible to get a soft limit alarm while jogging. The jog will stop before the ends of travel.
@@ -206,14 +206,14 @@ These keys are for the homing at the axis letter level. Even if an axis has more
   - Default: 50.000
   - Details: Usually a slower rate when in close proximity to the limit switch, to do the pulloff and second touch.
 
-- **seek_scaler:**
+- <a name="seek_scaler">**seek_scaler:**
 
   - Type: Float
   - Range: 1.0 to 100.0
   - Default: 1.1
   - Details: Typically the seek distance will be the **max_travel** for the axis to find the switch before it fails. This is a multiplier to add a little extra to make sure it reaches the switch
 
-- **feed_scaler:**
+- <a name="feed_scaler">**feed_scaler:**
 
   - Type Float
   - Range: 1.0 to 100.0
@@ -253,30 +253,30 @@ axes:
 
 
 
- - **limit_neg_pin:** 
+ - <a name="limit_neg_pin">**limit_neg_pin:** 
    - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
    - Range: gpio
    - Default: NO_PIN
    - Details: This defines the pin for the limit switch at the negative end of travel. 
 
- - **limit_pos_pin:** 
+ - <a name="limit_pos_pin">**limit_pos_pin:** 
    - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
    - Range: gpio
    - Default: NO_PIN
    - Details: This defines the pin for the limit switch at the positive end of travel. 
 
- - **limit_all_pin:** 
+ - <a name="limit_all_pin">**limit_all_pin:** 
    - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
    - Range: gpio
    - Default: NO_PIN
    - Details: This pin is used when you want switches at both ends of travel wired to the same pin. 
 
- - **hard_limits:** 
+ - <a name="hard_limits">**hard_limits:** 
    - Type: [Boolean](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#boolean)
    - Default: false
    - Details: Set this to true when you want to use the switches defined above as hard limits. Hard limits immediately stops all motion when the switch is activated. Position is considered lost and you should rehome. 
 
- - **pulloff_mm:** 
+ - <a name="pulloff_mm">**pulloff_mm:** 
    - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
    - Range: 0.100 to 100000.000
    - Default: 1.000
@@ -324,22 +324,22 @@ See this page for [important information step pulse timing](https://github.com/b
 - **[step_pin](#step_pin)**:
 - **[direction_pin](#direction_pin)**:
 - **[disable_pin](#disable_pin)**:
-- **ms1_pin**:
+- <a name="ms1_pin">**ms1_pin**:
   - Type: Pin
   - Range: gpio or i2so
   - Default: NO_PIN
   - Details: This is used to set a voltage to the MS1 pin of the stepstick driver socket. You should specify the active state. This is the state that the pin will be set to. This is typically used to set the microstepping level. Most basic controllers do not route this pin to the controller and use a jumper instead. Example **ms3: i2so.3:high**
-- **ms2_pin**:
+- <a name="ms2_pin">**ms2_pin**:
   - Type: Pin
   - Range: gpio or i2so
   - Default: NO_PIN
   - Details: see above
-- **ms3_pin**:
+- <a name="ms3_pin">**ms3_pin**:
   - Type: Pin
   - Range: gpio or i2so
   - Default: NO_PIN
   - Details: See above.
-- **reset_pin**: A pin on many stepstick controllers. This pin is only used to set the state of the pin at turn on. It does not do any active features at this time. 
+- <a name="reset_pin">**reset_pin**: A pin on many stepstick controllers. This pin is only used to set the state of the pin at turn on. It does not do any active features at this time. 
 
 example
 
@@ -421,71 +421,71 @@ Links
 - **[step_pin](#step_pin)**
 - **[direction_pin](#direction_pin)**
 - **[disable_pin](#disable_pin)**
-- **cs_pin:**
+- <a name="cs_pin">**cs_pin:**
   - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin) (output)
   - Range: gpio or i2so
   - Default: NO_PIN
   - Details: Chip select pin. For independent mode each chip needs its own. For daisy chain mode, you should only define it on the motor with spi_index: 1
-- **spi_index:**
+- <a name="spi_index">**spi_index:**
   - Type:  [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin) (output)
   - Range: -1 to 127
   - Default: -1
   - Details: For independent mode all must be -1 (default). For daisy chain mode they must be unique (see above). Start with index 1 and increment by 1 for the next motor. They need to be define in the order the chips are daisy chained together.
-- **r_sense_ohms:**
+- <a name="r_sense_ohms">**r_sense_ohms:**
   - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
   - Range:  0.01 to 1.00
   - Default: 0.11
   - Details: This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plugin TMC2130 modules is usually 0.110 Ohm. For TMC5160 it is typically 0.075 Ohm.
-- **run_amps:**
+- <a name="run_amps">**run_amps:**
   - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
   - Range: 0.05 to 10.0
   - Default: 0.5
   - Details: This value sets the driver's output current when the driver is outputing steps. This range is set by the r_sense resistor on the driver.
-- **hold_amps:**
+- <a name="hold_amps">**hold_amps:**
   - Type:  [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
   - Range: 0.05 to 10.0
   - Default: 0.5
   - Details: This value sets the driver's output current when the driver is not outputing steps.
-- **microsteps:**
+- <a name="microsteps">**microsteps:**
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 1 to 256 (should be 1,2,4,8,16,32,64,128 or 256 )
   - Default: 16
   - Details: This sets the microstepping level. Valid values are 1,2,4,8,16,32,64,128 & 256
-- **stallguard:**
+- <a name="stallguard">**stallguard:**
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: -64 to 63
   - Default: 0
   - Details: See the TMC2130 datasheet regarding this.
-- **stallguard_debug:**
+- <a name="stallguard_debug">**stallguard_debug:**
   - Type: Boolean
   - Default: false
-  - Details: This turns on debuging information that can help you tune stallguard. It should not be left on during normal use.
-- **toff_disable:**
+  - Details: This turns on debugging information that can help you tune stallguard. It should not be left on during normal use.
+- <a name="toff_disable">**toff_disable:**
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 0 to 15
   - Default:
   - Details: See the TMC2130 datasheet regarding this.
-- **toff_stealthchop:**
+- <a name="toff_stealthchop">**toff_stealthchop:**
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range:  2 to 15
   - Default: 
   - Details: See the TMC2130 datasheet regarding this.
-- **toff_coolstep:**
+- <a name="toff_coolstep">**toff_coolstep:**
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range:  2 to 15
   - Default: 
   - Details: See the TMC2130 datasheet regarding this.
-- **run_mode:**
+- <a name="run_mode">**run_mode:**
   - Type:  [Enumeration](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#enum)
   - Range: StealthChop, CoolStep or Stallguard
   - Default: StealthChop
   - Details: This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
-- **homing_mode:**
+- <a name="homing_mode">**homing_mode:**
   - Type: [Enumeration](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#enum)
   - Range: StealthChop, CoolStep or Stallguard
   - Default: StealthChop, CoolStep or Stallguard
   - Details: This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
-- **use_enable:**
+- <a name="use_enable">**use_enable:**
   - Type: Boolean
   - Default: false
   - Details: This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
@@ -696,19 +696,19 @@ Like a normal axis, they operate in machine space. You can still place a work ze
 
 
 **Config file keys**
- - **output_pin:** 
+ - <a name="output_pin">**output_pin:** 
    - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin) (output)
    - Range: gpio
    - Details: This is the output pin for the PWM signal
- - **pwm_hz:**  
+ - <a name="pwm_hz">**pwm_hz:**  
    - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
    - Range: 50 to 200
    - Details: This is the output pin for the PWM signalThis is the frequency for the PWM in Hz (default 50)
- - **min_pulse_us:**  
+ - <a name="min_pulse_us">**min_pulse_us:**  
    - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
    - Range: 500 to 2500
    - Details: This is the output pin for the PWM signalThis is the pulse length at the lower end of the axis travel in microseconds (default 1000). 
- - **max_pulse_us:**  
+ - <a name="min_pulse_us">**min_pulse_us:**  
    - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
    - Range: 500 to 2500
    - Details: This is the output pin for the PWM signalThis is the pulse length at the upper end of the axis travel in microseconds (default 2000). 
@@ -807,17 +807,17 @@ This allows Dynamixel Servo motors to be used as axis motors. This document was 
 
 config values
 
-- **id:** 
+- <a name="id">**id:** 
   - Type:  Integer
   - Range: 
   - Details: Each must have a unique id
 - **uart:** (only define for the first motor)
   - **baud:** This should match the programmed baud of the servos. 1000000 is recommended. 
-- **count_min:** 
+- <a name="count_min">**count_min:** 
   - Type: Integer
   - Range: 
   - Details: This is the location on the servo for the lower end of the mpos range
-- **count_max:** 
+- <a name="count_max">**count_max:** 
   - Type: Integer
   - Range: 
   - Details:  This is the location on the servo for the upper end of the mpos range.

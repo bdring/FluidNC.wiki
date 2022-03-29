@@ -20,7 +20,7 @@ These are output controlled by M7, M8 and M9. They are traditionally called mist
 
 ```yaml
 coolant:
-  flood_pin: goio.14
+  flood_pin: gpio.14
   mist_pin: NO_PIN
   delay_ms: 0
 ```

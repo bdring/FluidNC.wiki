@@ -6,6 +6,8 @@ If machine space is confusing you while using the machine, just ignore it. It is
 
 With FluidNC you are free to setup the machine range any way you like. It can be any size and you can place that size anywhere you want in space. You can have it in all positive space, all negative space or partially in both.
 
+<img src="https://github.com/bdring/FluidNC/wiki/images/mpos_youtube.png" width="500">
+
 [Here is a good video explaining work coordinate systems](https://www.youtube.com/watch?v=fGtbkVJBXyE) (Uses Grbl, but is still valid for FluidNC)
 
 ## Config file values

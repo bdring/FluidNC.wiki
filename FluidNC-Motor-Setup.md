@@ -164,7 +164,7 @@ These keys are for the homing at the axis letter level. Even if an axis has more
 
 - <a id="cycle">**cycle:**  
 
-  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-cycle)  
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)  
   - Range: -1 to 6  
   - Default: -1
   - Interactions: multi-axis homing cannot be used with CoreXY, because 2 motors are used for each axis move.  
@@ -194,35 +194,35 @@ These keys are for the homing at the axis letter level. Even if an axis has more
 
 - <a id="seek_mm_per_min">**seek_mm_per_min**  
 
-  - Type: Float  
+  - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)  
   - Range: 1.000 to 100000.000
   - Default: 200.000
   - Details: Usually a faster rate to do the initial seeking of the limit switch.
 
 - <a id="feed_mm_per_min">**feed_mm_per_min**  
 
-  - Type: Float  
+  - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
   - Range: 1.000 to 100000.000
   - Default: 50.000
   - Details: Usually a slower rate when in close proximity to the limit switch, to do the pulloff and second touch.
 
 - <a name="settle_ms">**settle_ms**
 
-  - Type: Integer
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 0 to 1000
   - Default: 250
   - Details: Sets the amount of time (in milliseconds) the machine will pause between moves to allow the machine to settle.
 
 - <a name="seek_scaler">**seek_scaler:**
 
-  - Type: Float
+  - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
   - Range: 1.0 to 100.0
   - Default: 1.1
   - Details: Typically the seek distance will be the **max_travel** for the axis to find the switch before it fails. This is a multiplier to add a little extra to make sure it reaches the switch
 
 - <a name="feed_scaler">**feed_scaler:**
 
-  - Type Float
+  - Typ:e [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
   - Range: 1.0 to 100.0
   - Default: 1.1
   - Details: Details: Typically the feed distance will be the **pulloff_mm** for the motor to find the switch before it fails. This is a multiplier to add a little extra to make sure it reaches the switch.
@@ -815,17 +815,17 @@ This allows Dynamixel Servo motors to be used as axis motors. This document was 
 config values
 
 - <a name="id">**id:** 
-  - Type:  Integer
+  - Type:  [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 
   - Details: Each must have a unique id
 - **uart:** (only define for the first motor)
   - **baud:** This should match the programmed baud of the servos. 1000000 is recommended. 
 - <a name="count_min">**count_min:** 
-  - Type: Integer
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 
   - Details: This is the location on the servo for the lower end of the mpos range
 - <a name="count_max">**count_max:** 
-  - Type: Integer
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 
   - Details:  This is the location on the servo for the upper end of the mpos range.
 

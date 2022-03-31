@@ -206,6 +206,13 @@ These keys are for the homing at the axis letter level. Even if an axis has more
   - Default: 50.000
   - Details: Usually a slower rate when in close proximity to the limit switch, to do the pulloff and second touch.
 
+- <a name="settle_ms">**settle_ms**
+
+  - Type: Integer
+  - Range: 0 to 1000
+  - Default: 250
+  - Details: Sets the amount of time (in milliseconds) the machine will pause between moves to allow the machine to settle.
+
 - <a name="seek_scaler">**seek_scaler:**
 
   - Type: Float

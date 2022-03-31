@@ -15,7 +15,7 @@ These key are for the axis. Even if an axis more than one motor, it still homes 
 
 
  - <a id="cycle">**cycle:**  
-   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-cycle)  
+   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)  
    - Range: -1 to 6  
    - Default: `-1`
    - Interactions: multi-axis homing cannot be used with CoreXY, because 2 motors are used for each axis move.  
@@ -65,9 +65,9 @@ These key are for the axis. Even if an axis more than one motor, it still homes 
 			Details: Sets how far the machine will move to try to find the limit switch in the slower feed phase of homing. It is multiplied by the **pulloff_mm** of the axis. For example, where **feed_scaler** is 1.100, and **pulloff_mm** is 3.000, the controller will give up after moving 3.300 mm.
 
 		- <a id="user-content-settle_ms">**settle_ms**  
-			Type: [32-bit Unsigned Integer](https://en.wikipedia.org/wiki/4,294,967,295#In_computing)  
-			Range: ✪, workable values are generally 250 — 500  
-			Default: `250`  
+			Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)  
+			Range: 0 to 1000  
+			Default: 250  
 			Details: Sets the amount of time (in milliseconds) the machine will pause between moves to allow the machine to settle.
 
 

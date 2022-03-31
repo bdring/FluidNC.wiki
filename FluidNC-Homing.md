@@ -210,9 +210,7 @@ x:
 
 ### Ganged motors with one switch input.
 
-This configuration is not allowed in FluidNC. We use a stress free squaring method that requires separate switch inputs for each axis. With stress free squaring, if the axis starts out square, homing will never move it out of square.
-
-
+If you only have a switch on one side the axis will home, but not do any squaring. 
 
 ## Trouble Shooting
 

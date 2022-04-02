@@ -6,56 +6,6 @@ The setup of the limit switches in FluidNC is very flexible. This allows it  to 
 
 An IO pin can only be used once. You can use parallel or series wiring for multiple switches, but you can never assign the input to more than one item in your config file.
 
-### Homing Group Keys
-
-These key are for the axis. Even if an axis more than one motor, it still homes towards one end and at a specific speed.
-
-- **[cycle:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#cycle)**
-- **[allow_single_axis:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#allow_single_axis)**
-- **[positive_direction:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#positive_direction)**
-- **[mpos_mm:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#mpos_mm)**
-- **[seek_mm_per_min:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#seek_mm_per_min)**
-- **[seek_scaler:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#seek_scaler)**
-- **[feed_mm_per_min:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#feed_mm_per_min)**
-- **[feed_scaler:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#feed_scaler)**
-- **[settle_ms:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#settle_ms)**
-
-```yaml
-homing:
-      cycle: 2
-      allow_single_axis: true
-      positive_direction: false
-      mpos_mm: 150.000
-      feed_mm_per_min: 100.000
-      seek_mm_per_min: 200.000
-      settle_ms: 500
-      seek_scaler: 1.100
-      feed_scaler: 1.100
-```
-
-### Motor Keys for Homing
-
-These affect the specific motor doing the homing. It allows you to define different values for a 2 motor axes.
-
-<!-- 
-  linked these to the locations found in 'Config-Item-Reference' 
-  NOTE: the descriptions here are not consistent with the links. Which is the SSOT?
--->
-- [**limit_neg_pin:**](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#limit_neg_pin) This is the pin used for the limit switch in the negative direction of travel 
-- [**limit_pos_pin:**](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#limit_pos_pin) This is the pin used for the limit switch in the positive direction of travel 
-- [**limit_all_pin:**](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#limit_all_pin) Use this if you are using one switch input for more than one switch. The drawback to using switches at both ends on one input, is if a switch is activated before homing. It does not know which one, so it cannot pull off. You must do it manually.
-- [**hard_limits:**](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#hard_limits) This is used to apply hard limits to to all the switches on this motor. Hard limits force an alarm mode, with all motion stopped when a limit switch is touched. It is a rapid uncontrolled stop that will lose position. You should rehome the machine after a hard limit alarm.
-- [**pulloff_mm:**](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#pulloff_mm) This sets how far the motor will back off of the switch after touching. If you have a 2 motor axis and your switches are not accurately aligned, you can give each axis a slightly different value.
-
-```yaml
-motor0:
-      limit_neg_pin: NO_PIN
-      limit_pos_pin: NO_PIN
-      limit_all_pin: gpio.33:pu
-      hard_limits: true
-      pulloff_mm:1.000
-```
-
 ### Soft and Hard Limits
 
 These features control whether you can move the axis past its endpoints. You can use neither, either or both of these features.
@@ -71,7 +21,7 @@ Soft limits are determined by the range of motion. If you send a command that wo
 
 ### Testing
 
-You can view the real time switch status in a test mode by sending the `$limits` command. The status of the switches will be displayed on the serial console. Activate switches and you should see it in the reporting.  It uses lower case for motor0 and upper case for motor1. If you activate a **[limit_all_pin:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#limit_all_pin]** switch, it will report report for a positive and negative end. Send `!` to exit this mode and return to normal control mode.
+You can view the real time switch status in a test mode by sending the `$limits` command. The status of the switches will be displayed on the serial console. Activate switches and you should see it in the reporting.  It uses lower case for motor0 and upper case for motor1. If you activate a **[limit_all_pin:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#limit_all_pin)** switch, it will report report for a positive and negative end. Send `!` to exit this mode and return to normal control mode.
 
 It will look like this:
 

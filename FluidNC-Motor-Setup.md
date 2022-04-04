@@ -411,9 +411,9 @@ SPI controlled drivers use [SPI](https://en.wikipedia.org/wiki/Serial_Peripheral
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/SPI_normal.png" width="300"> daisy chain <img src="https://github.com/bdring/FluidNC/wiki/images/spi_daisy_chain.png" width="300">
 
-For independent mode each driver needs its own **cs:** pin. They do not use an **index:**, so each index should be set to -1.
+For independent mode each driver needs its own **[cs_pin:](#cs_pin)**. They do not use a **[spi_index:](#spi_index)**, so each **[spi_index:](#spi_index)** should be set to -1.
 
-In daisy chain mode they all use the same **cs:** pin, but each requires it's own **index:**. The index is a number from 1 to how many drivers you have. The index indicates the position of the driver on the SPI daisy chain. You must set the index based on the PCB design and axis letter order.
+In daisy chain mode they all use the same **[cs_pin:](#cs_pin)**, but each requires it's own **[spi_index:](#spi_index)**. The **[spi_index:](#spi_index)** is a number from 1 to how many drivers you have. The **[spi_index:](#spi_index)** indicates the position of the driver on the SPI daisy chain. You must set the index based on the PCB design and axis letter order.
 
 In a daisy chain arrangement, MOSI loops through all the motors, and then returns to the controller as MISO. To write to the second driver, you write to the first with the data for the second driver, then write dummy data to the first to push the first data to the second. Reading data has the same issue when you have to push the data through the drivers at the end of the chain. There the FluidNC needs to know about all drivers, even ones you are not using. You must define something for all drivers.
 

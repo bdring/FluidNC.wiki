@@ -497,8 +497,6 @@ Links
   - Default: false
   - Details: This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
 
-**Potentiometers** Many TMC2130 modules have potentiometers on them. The TMCStepper library we use sets TMC2130 chips in an *i_scale_analog" mode. This means the pot is used to scale that current value that is set digitally. You should turn these pots up to full or where they output 2.5V. This will allow you to use the full current range of the drivers.
-
 <img src="https://github.com/bdring/FluidNC/wiki/images/tmc2130_current.png" width="300">
 
 standard example

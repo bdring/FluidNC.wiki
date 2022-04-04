@@ -233,14 +233,15 @@ These keys are for the homing at the axis letter level. Even if an axis has more
   ```yaml
   axes:
     x:
-      cycle: 2
-      allow_single_axis: true
-      positive_direction: false
-      mpos_mm: 1.000
-      seek_mm_per_min: 200
-      feed_mm_per_min: 50
-      seek_scaler: 1.0
-      feed_scaler: 1.0    
+      homing:
+        cycle: 2
+        allow_single_axis: true
+        positive_direction: false
+        mpos_mm: 1.000
+        seek_mm_per_min: 200
+        feed_mm_per_min: 50
+        seek_scaler: 1.0
+        feed_scaler: 1.0    
   ```
 
 ## Motors

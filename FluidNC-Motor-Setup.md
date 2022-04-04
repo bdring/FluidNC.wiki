@@ -597,25 +597,49 @@ daisy chain example
 
 [Datasheet](https://www.trinamic.com/fileadmin/assets/Products/ICs_Documents/TMC5160A_Datasheet_Rev1.14.pdf)
 
+- **[step_pin](#step_pin)**
+- **[direction_pin](#direction_pin)**
+- **[disable_pin](#disable_pin)**
+- **[r_sense_ohms:](#r_sense_ohms)** For TMC5160 it is typically 0.075 Ohm.
+- **[run_amps:](#run_amps)**
+- **[hold_amps:](#hold_amps)**
+- **[microsteps:](#microsteps)**
+- **[toff_disable:](#toff_disable)**
+- **[toff_stealthchop:](#toff_stealthchop)**
+- **[use_enable:](#use_enable)**
+- **[cs_pin:](#cs_pin)**
+- **[spi_index:](#spi_index)**
+- **[run_mode:](#run_mode)**
+- **[homing_mode:](#homing_mode)**
+- **[stallguard:](#stallguard)**
+- **[stallguard_debug:](#stallguard_debug)**
+- **[toff_coolstep:](#toff_coolstep)**
+- **tpfd:**
+  - Type: Integer
+  - Range: 0 to 15
+  - Default: 4
+  - Details: Passive fast decay time for mid band resonance. See datasheet
+
 ```yaml
-  tmc_5160:
-    cs_pin: gpio.17
-    spi_index: -1
-    r_sense_ohms: 0.110
-    run_amps: 3.000
-    hold_amps: 0.750
-    microsteps: 32
-    stallguard: 0
-    stallguard_debug: false
-    toff_disable: 0
-    toff_stealthchop: 3
-    toff_coolstep: 3
-    run_mode: StealthChop
-    homing_mode: StealthChop
-    use_enable: false
-    step_pin: gpio.12
-    direction_pin: gpio.26
-    disable_pin: NO_PIN
+tmc_5160:
+      step_pin: gpio.12
+      direction_pin: gpio.14
+      disable_pin: NO_PIN
+      r_sense_ohms: 0.050
+      run_amps: 1.800
+      hold_amps: 1.250
+      microsteps: 8
+      toff_disable: 0
+      toff_stealthchop: 5
+      use_enable: true
+      cs_pin: gpio.17
+      spi_index: 1
+      run_mode: StallGuard
+      homing_mode: StallGuard
+      stallguard: 16
+      stallguard_debug: false
+      toff_coolstep: 3
+      tpfd: 4
 ```
 
 **Potentiometers** Many TMC5160 modules have potentiometers on them. The TMCStepper library we use sets TMC5160 chips in an *i_scale_analog" mode. This means the pot is used to scale that current value that is set digitally. You should turn these pots up to full or where they output 2.5V. This will allow you to use the full current range of the drivers.

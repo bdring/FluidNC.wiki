@@ -36,7 +36,7 @@ Blah, blah, blah basic config hierarchy dictionary.
 		- [max_travel_mm:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#max_travel_mm)
 		- [soft_limits:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#soft_limits)
 		- [steps_per_mm:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#steps_per_mm)
-		- **[homing:]()**
+		- **[homing:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#homing)**
 			- [allow_single_axis:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#allow_single_axis)
 			- [cycle:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#cycle)
 			- [debounce_ms:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#debounce_ms)

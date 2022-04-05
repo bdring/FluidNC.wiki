@@ -443,12 +443,12 @@ Links
   - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
   - Range:  0.01 to 1.00
   - Default: 0.11
-  - Details: This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plugin TMC2130 modules is usually 0.110 Ohm. For TMC5160 it is typically 0.075 Ohm.
+  - Details: This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plugin TMC2130 modules is usually 0.110 Ohm.
 - <a name="run_amps">**run_amps:**
   - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
   - Range: 0.05 to 10.0
   - Default: 0.5
-  - Details: This value sets the driver's output current when the driver is outputing steps. This range is set by the r_sense resistor on the driver.
+  - Details: This value sets the driver's output current when the driver is outputing steps.
 - <a name="hold_amps">**hold_amps:**
   - Type:  [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
   - Range: 0.05 to 10.0
@@ -458,12 +458,13 @@ Links
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 1 to 256 (should be 1,2,4,8,16,32,64,128 or 256 )
   - Default: 16
-  - Details: This sets the microstepping level. Valid values are 1,2,4,8,16,32,64,128 & 256
+  - Details: This sets the microstepping level.
 - <a name="stallguard">**stallguard:**
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: -64 to 63
   - Default: 0
-  - Details: See the TMC2130 datasheet regarding this.
+  - Details: Stallguard threshold level. A higher value makes stallGuard2 less sensitive and requires more torque to
+indicate a stall. See datasheet for more details.
 - <a name="stallguard_debug">**stallguard_debug:**
   - Type: Boolean
   - Default: false
@@ -471,18 +472,18 @@ Links
 - <a name="toff_disable">**toff_disable:**
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 0 to 15
-  - Default:
-  - Details: See the TMC2130 datasheet regarding this.
+  - Default: 0
+  - Details: TOFF off time and driver enable. A value of 0 disables the driver. See the TMC2130 datasheet regarding this.
 - <a name="toff_stealthchop">**toff_stealthchop:**
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range:  2 to 15
-  - Default: 
-  - Details: See the TMC2130 datasheet regarding this.
+  - Default: 5
+  - Details: TOFF in stealthchop mode. See the TMC2130 datasheet regarding this.
 - <a name="toff_coolstep">**toff_coolstep:**
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range:  2 to 15
-  - Default: 
-  - Details: See the TMC2130 datasheet regarding this.
+  - Default: 3
+  - Details: TOFF in Coolstep mode. See the TMC2130 datasheet regarding this.
 - <a name="run_mode">**run_mode:**
   - Type:  [Enumeration](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#enum)
   - Range: StealthChop, CoolStep or Stallguard
@@ -491,7 +492,7 @@ Links
 - <a name="homing_mode">**homing_mode:**
   - Type: [Enumeration](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#enum)
   - Range: StealthChop, CoolStep or Stallguard
-  - Default: StealthChop, CoolStep or Stallguard
+  - Default: StealthChop
   - Details: This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
 - <a name="use_enable">**use_enable:**
   - Type: Boolean

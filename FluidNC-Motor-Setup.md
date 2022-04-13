@@ -810,7 +810,9 @@ When active the PWM will come on at the pull_percent value. After pull_ms time, 
 
 The feature runs on a 50ms update timer. The solenoid should react within 50ms of the position. The pull_ms also used that 50ms update resolution. The PWM can be inverted using the :low attribute on the output pin. This inverts the signal in case you need it. It is not used to invert the direction logic. 
 
-The axis position still respects your speed and acceleration and other axis coordination. If you go from Z0 to Z5, it will activate as soon as it goes above 0. If you G0 from Z5 to Z0, it will not deactivate until it gets to Z0.  
+The axis position still respects your speed and acceleration and other axis coordination. If you go from Z0 to Z5, it will activate as soon as it goes above 0. If you G0 from Z5 to Z0, it will not deactivate until it gets to Z0.
+
+The solenoid will respect the **(idle_ms)(#idle_ms)** value. It will turn off in idle mode after that duration.
 
  - **[output_pin:](#output_pin)**
  - **[pwm_hz:](#pwm_hz)**

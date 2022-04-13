@@ -812,9 +812,44 @@ The feature runs on a 50ms update timer. The solenoid should react within 50ms o
 
 The axis position still respects your speed and acceleration and other axis coordination. If you go from Z0 to Z5, it will activate as soon as it goes above 0. If you G0 from Z5 to Z0, it will not deactivate until it gets to Z0.  
 
+ - **[output_pin:](#output_pin)**
+ - **[pwm_hz:](#pwm_hz)**
+ - <a name="off_percent">**off_percent:**
+   - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#Float)
+   - Range: 0 to 100
+   - Default: 0.0
+   - Details: This is the PWM duty when the solenoid is not active.
+ - <a name="pull_percent">**pull_percent:**
+   - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#Float)
+   - Range: 0 to 100
+   - Default: 100.0
+   - Details: This is the PWM duty during the initial pull.
+- <a name="hold_percent">**hold_percent:**
+   - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#Float)
+   - Range: 0 to 100
+   - Default: 75.0 
+   - Details: This is the PWM duty during the hold phase.
+ - <a name="pull_ms">**pull_ms:**
+   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#Integer)
+   - Range: 0 to 3000
+   - Default: 75.0
+   - Details: Is the duration of the initial pull phase.
+
 Example YAML
 
 ```yaml
+  z:
+    steps_per_mm: 100.000
+    max_rate_mm_per_min: 5000.000
+    acceleration_mm_per_sec2: 100.000
+    max_travel_mm: 5.000
+    soft_limits: false
+    homing:
+      cycle: 1
+      positive_direction: true
+      mpos_mm: 5.000
+        
+    motor0:
       solenoid:
         output_pin: gpio.26
         pwm_hz: 5000
@@ -823,6 +858,7 @@ Example YAML
         hold_percent: 20.000
         pull_ms: 1000
         direction_invert: false
+
 ```
 
 ## Dynamixel Servo (Protocol 2)

@@ -1,7 +1,12 @@
 
-<img src="https://github.com/bdring/FluidNC/wiki/images/ESP32-S3-pinout.png" width="900">
+<img src="https://github.com/bdring/FluidNC/wiki/images/ESP32-S3_DevKitC-1_pinlayout.jpg" width="900">
 
- - [Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
+#### Documentation
+ - [ESP32-S3-DevKitC-1 Product page](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html)
+ - [ESP32-S3-DevkitC-1 Schematic](https://dl.espressif.com/dl/SCH_ESP32-S3-DEVKITC-1_V1_20210312C.pdf)
+ - [Module Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
+
+### Pins
 
  - **gpio.0** See strapping pins below
  - **gpio.1**
@@ -22,8 +27,8 @@
  - **gpio.16**
  - **gpio.17**
  - **gpio.18**
- - **gpio.19**
- - **gpio.20**
+ - **gpio.19** (See do not use section)
+ - **gpio.20** (See do not use section)
  - **gpio.21**
  - **gpio.35**
  - **gpio.36**
@@ -42,6 +47,9 @@
 
  - **gpio.43** Used for USB/Serial U0TXD
  - **gpio.44** Used for USB Serial U0RXD
+ - **gpio.19** Used for native USB D-
+ - **gpio.20** Used for native USB D+
+
 
 ### Strapping Pins
 

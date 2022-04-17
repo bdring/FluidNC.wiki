@@ -812,8 +812,6 @@ The feature runs on a 50ms update timer. The solenoid should react within 50ms o
 
 The axis position still respects your speed and acceleration and other axis coordination. If you go from Z0 to Z5, it will activate as soon as it goes above 0. If you G0 from Z5 to Z0, it will not deactivate until it gets to Z0.
 
-The solenoid will respect the **[idle_ms](#idle_ms)** value. It will turn off in idle mode after that duration.
-
  - **[output_pin:](#output_pin)**
  - **[pwm_hz:](#pwm_hz)**
  - <a name="off_percent">**off_percent:**

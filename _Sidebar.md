@@ -37,6 +37,7 @@
       - [P2 Series RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#p2-series-inverters-rs485)
       - [NowForever RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#nowforever-rs485)
     - [PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwm)
+    - [HBridge](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#hbridge)
     - [Laser](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#laser)
     - [Relay](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#relay)
   - [SD Card](https://github.com/bdring/FluidNC/wiki/SD-Card)

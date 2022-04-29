@@ -21,7 +21,7 @@ If you would like to add to this list, please let me know via an [issue](https:/
 - **Project Supporter:** Yes
 - **For Sale:** [Yes](https://www.tindie.com/products/33366583/fluidnc-penlaser-cnc-controller/)
 - **Description:** 2 TMC2130 stepper drivers, RC Servo, multiple inputs and 5V outputs. Stallguard supported
-<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/FluidNC_Pen_laser.png" width="500">
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/FluidNC_Pen_laser.png" width="600">
 
 ***
 

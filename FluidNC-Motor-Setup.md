@@ -13,13 +13,13 @@
 This is an important section for the motors. 
 
 - <a name="engine">**engine:** 
-  - Type: [Enumeration](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#Enumeration) (**RMT**| **TIMED**| **I2SO_STATIC** | **I2SO_STREAM**)
+  - Type: [Enumeration](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#Enumeration) (**RMT**| **TIMED**| **I2S_STATIC** | **I2S_STREAM**)
   - Default: RMT
   - Details: This is the determines the method the steps are generated in firmware. All of your step pins must be compatible with the stepping/engine type you use. The supported types are . 
     - **RMT** This only works with native ESP32 gpio pins.
     - I2SO Types. These must be used with external I2SO hardware. If you use I2SO hardware you must have a valid I2SO definition in your config file.
-      - **I2SO_STATIC** This type is more tightly integrated with the timing of the motion engine
-      - **I2SO_STREAM** is faster. **I2SO_STREAM** automatically switches to **I2SO_STATIC** when needed to react precisely to external inputs for things like probing and homing. **I2SO_STREAM** is generally best for most users.  
+      - **I2S_STATIC** This type is more tightly integrated with the timing of the motion engine
+      - **I2S_STREAM** is faster. **I2S_STREAM** automatically switches to **I2S_STATIC** when needed to react precisely to external inputs for things like probing and homing. **I2S_STREAM** is generally best for most users.  
     - **TIMED** is not efficient and generally should not be used.  
 
 - <a name="idle_ms">**idle_ms:** 

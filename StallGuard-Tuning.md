@@ -14,7 +14,7 @@ At best it is accurate to about 1-2 full steps. Most basic switches will be more
 
 - Due to it not working well at low and and high speeds, it is not recommended for use with hard limits (full time limit detection). 
 - It has not been tested with dual motor axes. 
-- It will not work with CoreXY, because 2 motors are used for each axis move.
+- It is seriously not recommended for CoreXY, because 2 motors are used for each axis move. Hitting a hard stop is unlikely to only be detected by the correct motor.
 - It is not recommended for machine like routers that can have high loads on the axes.
 
 **Warning** Setting it up can be a long and frustrating process. Please do not expect a lot of help and support with it. It is not something that is easy to help with remotely.

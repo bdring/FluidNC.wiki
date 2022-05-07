@@ -222,10 +222,10 @@ These keys are for the homing at the axis letter level. Even if an axis has more
 
 - <a name="feed_scaler">**feed_scaler:**
 
-  - Typ:e [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
+  - Type [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
   - Range: 1.0 to 100.0
   - Default: 1.1
-  - Details: Details: Typically the feed distance will be the **pulloff_mm** for the motor to find the switch before it fails. This is a multiplier to add a little extra to make sure it reaches the switch.
+  - Details: Details: This sets the max distance it will travel back to the switch after the first pull off before it fails. This value is multiplied by the pulloff_mm distance. You typically want to travel a little more than the pulloff_mm distance to be sure the switch activates. If you are using switches with a lot of variability or sensorless homing you might a larger value here. 
 
 
   Example

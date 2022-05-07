@@ -71,4 +71,6 @@ Try adjusting **$/axes/x/motor0/tmc_2209/stallguard** up and down until you get 
 
 Try different homing speed values with the same process.
 
+If the second touch, after pull off, is not triggering try using a larger value of [feed_scaler:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#feed_scaler).
+
 Use the best combination of values you find.

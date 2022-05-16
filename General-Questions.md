@@ -23,7 +23,7 @@
 
 ## Firmware Crashing Questions
 
-- Send us the [backtrace](https://github.com/bdring/FluidNC/wiki/Using-Serial-Port-Monitors#crash-messages-backtrace).
+- Send us the [crash report](https://github.com/bdring/FluidNC/wiki/Using-Serial-Port-Monitors#crash-messages-backtrace).
 - If the firmware [appears to crash](https://github.com/bdring/FluidNC/wiki/Troubleshooting-Config-File-Problems#reboots) on startup and restarts with a default config, check the messages before the crash. It is very likely the config file had major errors and the firmware intentionally restarted with a default file. Use the error text to figure out what is wrong with your config file.
 
 ## Compiling the Firmware 

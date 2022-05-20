@@ -631,17 +631,16 @@ tmc_5160:
       step_pin: gpio.12
       direction_pin: gpio.14
       disable_pin: NO_PIN
+      cs_pin: gpio.17
       r_sense_ohms: 0.050
       run_amps: 1.800
       hold_amps: 1.250
       microsteps: 8
       toff_disable: 0
       toff_stealthchop: 5
-      use_enable: true
-      cs_pin: gpio.17
-      spi_index: 1
-      run_mode: StallGuard
-      homing_mode: StallGuard
+      use_enable: false
+      run_mode: CoolStep
+      homing_mode: CoolStep
       stallguard: 16
       stallguard_debug: false
       toff_coolstep: 3

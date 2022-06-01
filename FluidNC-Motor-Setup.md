@@ -277,7 +277,7 @@ axes:
    - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
    - Range: gpio
    - Default: NO_PIN
-   - Details: This pin is used when you want switches at both ends of travel wired to the same pin. If you specify a limit_all_pin:, you should not specify a limit_neg_pin: or a limit_pos_pin:.
+   - Details: This pin is used when you want switches at both ends of travel wired to the same pin. If you specify a limit_all_pin:, you should not specify a limit_neg_pin: or a limit_pos_pin:. A drawback to using this type is FluidNC does not know which end of travel is causing the trigger. It cannot determine which way to pulloff to clear the switch. You must clear switches manually before homing.
 
  - <a name="hard_limits">**hard_limits:** 
    - Type: [Boolean](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#boolean)

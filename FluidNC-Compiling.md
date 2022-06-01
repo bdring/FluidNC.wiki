@@ -72,6 +72,7 @@ You can also upload a file via the WebUI. Be sure to send **$Config/Filename=<yo
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/WebUI_upload.png" width="400">
 
+You can see all files that have been uploaded to the local file system with the **$LocalFS/List** command. This is a good way to check to see if the files have been uploaded.
 
 ## Versioning
 

@@ -49,8 +49,8 @@ This is an important section for the motors.
 - <a name="segments">**segments:** 
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 6-20
-  - Default: 6
-  - Details: This sets the number of segment buffers. You should leave this at the default of 6, unless you are trying to fine tune a special application.
+  - Default: 12
+  - Details: This sets the number of segment buffers. You should leave this at the default, unless you are trying to fine tune a special application.
 
 
 Example

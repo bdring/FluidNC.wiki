@@ -14,7 +14,7 @@ Commands are used for actions (like homing or disabling motors) or retrieve info
 | ------------------------- | -------- | ------------------------------------------------------------ |
 | $FakeLaserMode            | $32      | This command is used for Grbl laser compatibility, so senders can set this value. FluidNC is always in laser mode if a laser is configured and the active spindle |
 | $Startup/Show             | $SS      | This command allows you to see the startup messages at any time. If you did not have a serial port connected at boot time, this is an alternate way to see those messages. Works from WebUI or any interface. |
-| $Settings/Restore         | $RST     | This restores things to defaults values. <br />$RST=$ will restore settings<br />$RST=# Will restore the system offsets G%$, etc<br />$RST=* Restores everything above. |
+| $Settings/Restore         | $RST     | This restores things to defaults values. <br />$RST=$ will restore settings<br />$RST=# Will restore the system offsets G54, etc<br />$RST=* Restores everything above. |
 | $GCode/StartupLines       | $N       |                                                              |
 | $Build/Info               | $I       |                                                              |
 | $System/Sleep             | $SLP     |                                                              |

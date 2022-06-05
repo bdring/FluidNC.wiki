@@ -1,6 +1,6 @@
 ### Parking Feature
 
-Parking is a feature that is associated with the [safety door](https://github.com/bdring/FluidNC/wiki/Control#safety_door_pin) pin or the SafetyDoor realtime command (0x84). If you enable parking, the machine will move to a safe location on a specified axis. It is typically the Z axis. The parameters are currently in [config.h](https://github.com/bdring/FluidNC/blob/main/FluidNC/src/Config.h), so use must recompile if you change them. Below is the sequence.
+Parking is a feature that is associated with the [safety door](https://github.com/bdring/FluidNC/wiki/Control#safety_door_pin) pin or the SafetyDoor realtime command (0x84). If you use parking, the machine will move to a safe location on a specified axis. It is typically the Z axis. The parameters are currently in [config.h](https://github.com/bdring/FluidNC/blob/main/FluidNC/src/Config.h), so use must recompile if you change them. Below is the sequence.
 
 - Motion decelerates to a stop
 - It does an initial pullout of **PARKING_PULLOUT_INCREMENT** mm from the work at a rate of **PARKING_PULLOUT_RATE** mm/sec

@@ -73,6 +73,8 @@ and the escape character % must itself be escaped:
 
 - % - %25
 
+(This encoding is the same that as used on the web for URIs/URLs.)
+
 ### Ignored config file items
 
 If you get a message like **WARN: Ignored key \<keyname\>** it means that the name of the key is wrong or it is in the wrong place. It may be a valid key name, but if it is not under the right section with the proper indent level it will be ignored. Check the spelling, location and indent of the key in the message.

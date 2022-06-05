@@ -135,4 +135,19 @@ Check the signal strength of the target WiFi with `$Wifi/ListAPs`. It is in JSON
 
 SSIDs and password often use special characters. [See this FAQ note on character limitations](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ#special-character-issue).
 
+## Wifi Communication Methods
+
+### Telnet
+
+If you have **$Telnet/Enable=True**, you can communicate via telnet with the same protocol as serial. The default port is 23 and set by **$Telnet/Port**. If enabled, you should see it in your startup messages.
+
+```
+[MSG:INFO: Telnet Started on port 23]
+```
+
+### Websockets
+
+if you connect via a websocket (on $http/port +1, e.g. 81), you have a streaming connection to FluidNC that behaves just like serial.  You send newline-delimited lines just like you would over serial, and get back the same ok or error responses.  Flow control is the same as for serial, as documented on the plain old Grbl wiki.
+
+
 

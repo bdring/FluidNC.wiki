@@ -53,6 +53,8 @@ If you use HC at 3V3 supply:
 - The outputs will definitely drive stepsticks and other on-board stepper driver chips
 - The outputs will probably drive external stepper drivers but some might not meet worst case specs (or you could use external buffers)
 
+The I2S engine in the ESP32 can send either 16 bit frames or 32 bit frames.  If the total number of shift register bits matches the frame size, the bits will exactly fill the shift registers.  If there are more shift register bits than the frame size, the extra SR bits at the end will get old data from the previous frame.  If there are fewer SR bits than the frame size, the extra bits in the frame will be shifted out into nowhere. This means you should only use 2 or 4 chips.
+
 If you use HC at 5V supply
 
 - The ESP32 might drive it sometimes, but the noise margin, timing, and reliability will be degraded

@@ -62,6 +62,7 @@
   - [Fluidterm](https://github.com/bdring/FluidNC/wiki/Fluidterm-Usage)
   - [Jogging](https://github.com/bdring/FluidNC/wiki/Jogging-FluidNC)
   - [Speed & Feed Overrides](https://github.com/bdring/FluidNC/wiki/Overrides)
+  - [Safety Door and Parking](https://github.com/bdring/FluidNC/wiki/Parking-Feature)
 - Support
    - [FAQ](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ)
   - [Discord Server](https://discord.gg/vGhne3QmFZ)

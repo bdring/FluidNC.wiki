@@ -52,8 +52,8 @@ See the end of the doc for other types.
 ### Don't Use (or not recommended)
 
 - GPIO_NUM_0 - This is used for the bootloader (Usable, but for experts only)
-- GPIO_NUM_1 - Used for Serial Data
-- GPIO_NUM_3 - Used for Serial Data
+- GPIO_NUM_1 - Used for USB/Serial Data
+- GPIO_NUM_3 - Used for USB/Serial Data
 - GPIO_NUM_6 - Use for External Flash 
 - GPIO_NUM_7 - Use for External Flash
 - GPIO_NUM_8 - Use for External Flash

@@ -90,6 +90,10 @@ Rather than labeling things like output 1 or mist, consider using the actual IO 
 
 Consider labeling axes as motor numbers. You don't know if someone will use them XYZA or XYYZ
 
+### TMC2209 Modules
+
+Most stepstick format modules designed for UART use assume there is a separate UART for each module. They have a pull down resistor on the PDN_UART (Powerdown and UART) pin. If you put all modules on the same UART, you will probably need to remove the resistors. [See this thread](https://discord.com/channels/780079161460916227/983903116724404276).
+
 ### Layout Issue Hall of Shame
 
 - gpio.2 Pull up prevents programming of ESP32

@@ -13,13 +13,13 @@
 This is an important section for the motors. 
 
 - <a name="engine">**engine:** 
-  - Type: [Enumeration](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#Enumeration) (**RMT**| **TIMED**| **I2SO_STATIC** | **I2SO_STREAM**)
+  - Type: [Enumeration](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#Enumeration) (**RMT**| **TIMED**| **I2S_STATIC** | **I2S_STREAM**)
   - Default: RMT
   - Details: This is the determines the method the steps are generated in firmware. All of your step pins must be compatible with the stepping/engine type you use. The supported types are . 
     - **RMT** This only works with native ESP32 gpio pins.
     - I2SO Types. These must be used with external I2SO hardware. If you use I2SO hardware you must have a valid I2SO definition in your config file.
-      - **I2SO_STATIC** This type is more tightly integrated with the timing of the motion engine
-      - **I2SO_STREAM** is faster. **I2SO_STREAM** automatically switches to **I2SO_STATIC** when needed to react precisely to external inputs for things like probing and homing. **I2SO_STREAM** is generally best for most users.  
+      - **I2S_STATIC** This type is more tightly integrated with the timing of the motion engine
+      - **I2S_STREAM** is faster. **I2S_STREAM** automatically switches to **I2S_STATIC** when needed to react precisely to external inputs for things like probing and homing. **I2S_STREAM** is generally best for most users.  
     - **TIMED** is not efficient and generally should not be used.  
 
 - <a name="idle_ms">**idle_ms:** 
@@ -49,8 +49,8 @@ This is an important section for the motors.
 - <a name="segments">**segments:** 
   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
   - Range: 6-20
-  - Default: 6
-  - Details: This sets the number of segment buffers. You should leave this at the default of 6, unless you are trying to fine tune a special application.
+  - Default: 12
+  - Details: This sets the number of segment buffers. You should leave this at the default, unless you are trying to fine tune a special application.
 
 
 Example
@@ -222,10 +222,10 @@ These keys are for the homing at the axis letter level. Even if an axis has more
 
 - <a name="feed_scaler">**feed_scaler:**
 
-  - Typ:e [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
+  - Type [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#float)
   - Range: 1.0 to 100.0
   - Default: 1.1
-  - Details: Details: Typically the feed distance will be the **pulloff_mm** for the motor to find the switch before it fails. This is a multiplier to add a little extra to make sure it reaches the switch.
+  - Details: Details: This sets the max distance it will travel back to the switch after the first pull off before it fails. This value is multiplied by the pulloff_mm distance. You typically want to travel a little more than the pulloff_mm distance to be sure the switch activates. If you are using switches with a lot of variability or sensorless homing you might a larger value here. 
 
 
   Example
@@ -277,7 +277,7 @@ axes:
    - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
    - Range: gpio
    - Default: NO_PIN
-   - Details: This pin is used when you want switches at both ends of travel wired to the same pin. If you specify a limit_all_pin:, you should not specify a limit_neg_pin: or a limit_pos_pin:.
+   - Details: This pin is used when you want switches at both ends of travel wired to the same pin. If you specify a limit_all_pin:, you should not specify a limit_neg_pin: or a limit_pos_pin:. A drawback to using this type is FluidNC does not know which end of travel is causing the trigger. It cannot determine which way to pulloff to clear the switch. You must clear switches manually before homing.
 
  - <a name="hard_limits">**hard_limits:** 
    - Type: [Boolean](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#boolean)
@@ -631,17 +631,16 @@ tmc_5160:
       step_pin: gpio.12
       direction_pin: gpio.14
       disable_pin: NO_PIN
+      cs_pin: gpio.17
       r_sense_ohms: 0.050
       run_amps: 1.800
       hold_amps: 1.250
       microsteps: 8
       toff_disable: 0
       toff_stealthchop: 5
-      use_enable: true
-      cs_pin: gpio.17
-      spi_index: 1
-      run_mode: StallGuard
-      homing_mode: StallGuard
+      use_enable: false
+      run_mode: CoolStep
+      homing_mode: CoolStep
       stallguard: 16
       stallguard_debug: false
       toff_coolstep: 3
@@ -812,10 +811,11 @@ The feature runs on a 50ms update timer. The solenoid should react within 50ms o
 
 The axis position still respects your speed and acceleration and other axis coordination. If you go from Z0 to Z5, it will activate as soon as it goes above 0. If you G0 from Z5 to Z0, it will not deactivate until it gets to Z0.
 
-The solenoid will respect the **[idle_ms](#idle_ms)** value. It will turn off in idle mode after that duration.
-
  - **[output_pin:](#output_pin)**
- - **[pwm_hz:](#pwm_hz)**
+ - <a name="pwm_hz">**pwm_hz:**  
+   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+   - Range: 1000 to 100000
+   - Details: This is the frequency for the PWM in Hz (default 1000)
  - <a name="off_percent">**off_percent:**
    - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#Float)
    - Range: 0 to 100

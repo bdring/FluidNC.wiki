@@ -1,12 +1,24 @@
 # User Outputs
 
+ - <a name="analog0_pin">**analog0_pin:**
+   - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
+   - Range: gpio
+   - Default: NO_PIN
+   - Details: A PWM signal is output on this pin. It is controlled by the [M67 command](https://www.linuxcnc.org/docs/html/gcode/m-code.html#mcode:m67). **M67 E0 Q23.87** would turn on analog0 with a 23.87% percent duty cycle. **M67 E0 Q0** would turn off analog0.
 
-  - **analog0_pin:** This must be a pin capable of native PWM output. It is controlled by the M67. **M67 E0 Q23.87** would turn on analog0 with a 23.87% percent duty cycle. 
-  - **analog0_hz:** This is the PWM frequency for the associated analog output.
-  - **digital0_pin:** This must be a pin capable of digital output. It is controlled via M62, M63, M64 and M65 commands. Each requires a P term. 
-     - **M62 P0** Would turn digital0 pin on.
-     - **M63 P0** Would turn digital0 pin off
+- <a name="analog0_hz">**analog0_hz:** 
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#integer)
+  - Range: 1 to 20000000
+  - Default:
+  - Details: The frequency of the PWM signal.
 
+ - <a name="digital0_pin">**digital0_pin:**
+   - Type: [Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#pin)
+   - Range: gpio
+   - Default: NO_PIN
+   - Details: The output is on this pin. It is controlled via [M62, M63, M64 and M65 commands](https://www.linuxcnc.org/docs/html/gcode/m-code.html#mcode:m62-m65). **M62 P0** Would turn digital0 pin on. **M63 P0** Would turn digital0 pin off.
+
+Examples
 
 ```yaml
 user_outputs:

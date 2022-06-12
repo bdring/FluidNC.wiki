@@ -16,6 +16,7 @@ Each spindle is assigned a range of tool numbers. You change spindles by issuing
    - [P2 Series RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#p2-series-inverters-rs485)
    - [NowForever RS485](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#nowforever-rs485)
  - [PWM](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#pwm)
+ - [HBridge](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#hbridge)
  - [Laser](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#laser)
  - [Relay](https://github.com/bdring/FluidNC/wiki/Fluid-Spindle-Setup#relay)
 
@@ -428,6 +429,44 @@ pwm:
   spinup_ms: 0
   spindown_ms: 0
   tool_num: 0
+  speed_map: 0=0.000% 10000=100.000%
+```
+
+## HBridge
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/h-bridge.png" width="400">
+
+This is like a PWM spindle except that you have separate PWM signals for clockwise (CW) and counterclockwise (CCW) roation. This was specifically designed to directly control a H bridge circuit.
+
+ - **output_cw_pin:**
+    - Type: Pin
+    - Range: gpio
+    - Default: NO_PIN
+    - Details: This is the pin that the output PWM signal is put on for CW rotation. It turn off with M5.
+ - **output_ccw_pin:**
+    - Type: Pin
+    - Range: gpio
+    - Default: NO_PIN
+    - Details: This is the pin that the output PWM signal is put on for CCW rotation. It turn off with M5.
+ - **[enable_pin:](#output_pin)**
+ - **[pwm_hz:](#pwm_hz)**
+ - **[disable_with_s0:](#disable_with_s0)**
+ - **[disable_with_s0:](#disable_with_s0)**
+ - **[spinup_ms:](#spinup_ms)**
+ - **[spindown_ms:](#spindown_ms)**
+ - **[tool_num:](#tool_num)**
+ - **[speed_map:](#speed_map)**
+
+```yaml
+HBridge:
+  pwm_hz: 5000
+  output_cw_pin: gpio.4
+  output_ccw_pin: gpio.16
+  enable_pin: gpio.26
+  disable_with_s0: false
+  spinup_ms: 1000
+  spindown_ms: 1000
+  tool_num: 100
   speed_map: 0=0.000% 10000=100.000%
 ```
 

@@ -55,7 +55,7 @@
 
 Typically these can be used, but you need to make sure they are not in the wrong state during boot.
 
- - **gpio.0** Boot Mode. Weak pullup during reset. 0=Boot from Flash, 1=Download 
- - **gpio.3** JTAG Mode. Weak pull down during reset.
- - **gpio.45** SPI voltage. Weak pull down during reset. 0=3.3v 1=1.8v
- - **gpio.46** Boot mode. Weak pull down during reset.
+ - **gpio.0** Boot Mode. Weak pullup during reset. (Boot Mode 0=Boot from Flash, 1=Download) 
+ - **gpio.3** JTAG Mode. Weak pull down during reset. (JTAG Config)
+ - **gpio.45** SPI voltage. Weak pull down during reset. (SPI Voltage 0=3.3v 1=1.8v)
+ - **gpio.46** Boot mode. Weak pull down during reset. (Enabling/Disabling ROM Messages Print During Booting)

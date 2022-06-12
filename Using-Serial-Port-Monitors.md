@@ -26,5 +26,9 @@ Below is a list of the simplest ones we know of. If you are experienced with oth
 
 ### Crash Messages (Backtrace)
 
-If the firmware ever crashes it will dump a bunch of text to the serial port. This can tell the developers exactly where in the firmware the crash occurred. Please be ready to supply this data when requesting help.
+If the firmware ever crashes it will dump a bunch of text to the serial port. This can tell the developers exactly where in the firmware the crash occurred. Please be ready to supply this data when requesting help. It looks like this.
+
+```
+Backtrace: 0x4008a244:0x3ffb1bf0 0x4008a4c1:0x3ffb1c10 0x401accef:0x3ffb1c30 0x401ad6cc:0x3ffb1c50 0x401acbda:0x3ffb1c70
+```
 

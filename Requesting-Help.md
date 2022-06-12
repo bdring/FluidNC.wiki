@@ -1,6 +1,6 @@
 # Requesting help for FluidNC
 
-When you request help via Github issues or Discord we would like you to provide the following information.
+When you request help via [Github Issues](https://github.com/bdring/FluidNC/issues) or [Discord](https://discord.gg/MDsRDeNsTE) we would like you to provide the following information.
 
 ### Controller Type
 

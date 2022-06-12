@@ -72,6 +72,7 @@ You can also upload a file via the WebUI. Be sure to send **$Config/Filename=<yo
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/WebUI_upload.png" width="400">
 
+You can see all files that have been uploaded to the local file system with the **$LocalFS/List** command. This is a good way to check to see if the files have been uploaded.
 
 ## Versioning
 
@@ -84,3 +85,33 @@ Whatever `v3.x.x` is does not mean anything significant. `(Devt-a39e92c-dirty)` 
 ## Submitting Changes
 
 What have [pull request guidelines](https://github.com/bdring/FluidNC/wiki/Pull-Request-Guidelines) that must be followed.
+
+## Backtrace Decoding (Windows)
+
+If you get a crash you typically get a **backtrace** report printed on the serial port before it reboots with a default config. This lists the memory address where the crash occurred and all the calling functions on the stack. It looks like this.
+
+```
+Backtrace:0x400EE971:0x3FFB2540 0x400E40D1:0x3FFB26C0 0x40081B4A:0x3FFB26F0 0x400FCC78:0x3FFB2710 0x400E05F2:0x3FFB2730 0x401A823B:0x3FFB2750 0x400DAA6B:0x3FFB2770 0x400DA48A:0x3FFB2790 0x400DA6CE:0x3FFB27B0 0x400DDAE7:0x3FFB27E0 0x4010BF1E:0x3FFB2820
+```
+
+In the FluidNC release package, we include files called **wifi-firmware.elf** (Executable and Linkable Format) and **bt-firmware.elf** that can decode the addresses to functions, files and line numbers.
+
+You need a program called **addr2line** to do the decoding. This is installed with platformio and is the best way to get it.
+
+addr2line is located in...
+
+``` 
+..\Users\<user>\.platformio\packages\toolchain-gccmingw32/bin/
+```
+
+In the folder that contains the elf file, send this command line with \<user\> replaced with your username and \<addresses\> replaced with the backtrace addresses
+
+```
+C:\Users\<user>\.platformio\packages\toolchain-gccmingw32/bin/addr2line.exe -a <addresses> -e wifi-firmware.elf
+```
+
+In my case the command line would look like this.
+
+```
+C:\Users\barto\Downloads\fluidnc-v3.4.6-win64> C:\Users\barto\.platformio\packages\toolchain-gccmingw32/bin/addr2line.exe -a 0x400EE979:0x3FFB2540 0x400E40D1:0x3FFB26C0 0x40081B4A:0x3FFB26F0 0x400FCC80:0x3FFB2710 0x400E05F2:0x3FFB2730 0x401A8243:0x3FFB2750 0x400DAA6B:0x3FFB2770 0x400DA48A:0x3FFB2790 0x400DA6CE:0x3FFB27B0 0x400DDAE7:0x3FFB27E0 0x4010BF26:0x3FFB2820 -e wifi-firmware.elf
+```

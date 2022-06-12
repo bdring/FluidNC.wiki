@@ -53,6 +53,8 @@ If you use HC at 3V3 supply:
 - The outputs will definitely drive stepsticks and other on-board stepper driver chips
 - The outputs will probably drive external stepper drivers but some might not meet worst case specs (or you could use external buffers)
 
+The I2S engine in the ESP32 can send either 16 bit frames or 32 bit frames.  If the total number of shift register bits matches the frame size, the bits will exactly fill the shift registers.  If there are more shift register bits than the frame size, the extra SR bits at the end will get old data from the previous frame.  If there are fewer SR bits than the frame size, the extra bits in the frame will be shifted out into nowhere. This means you should only use 2 or 4 chips.
+
 If you use HC at 5V supply
 
 - The ESP32 might drive it sometimes, but the noise margin, timing, and reliability will be degraded
@@ -87,6 +89,10 @@ If you use switches that close to ground in a normally closed (N.C.) arrangement
 Rather than labeling things like output 1 or mist, consider using the actual IO pin number.
 
 Consider labeling axes as motor numbers. You don't know if someone will use them XYZA or XYYZ
+
+### TMC2209 Modules
+
+Most stepstick format modules designed for UART use assume there is a separate UART for each module. They have a pull down resistor on the PDN_UART (Powerdown and UART) pin. If you put all modules on the same UART, you will probably need to remove the resistors. [See this thread](https://discord.com/channels/780079161460916227/983903116724404276).
 
 ### Layout Issue Hall of Shame
 

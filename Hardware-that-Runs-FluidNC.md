@@ -15,6 +15,15 @@ If you would like to add to this list, please let me know via an [issue](https:/
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/6_Pack.png" width="500">
 
 ***
+### FluidNC Pen Laser Controller
+
+- **Open Source:** [Yes](https://oshwlab.com/bdring/tmc2130-2-axis)
+- **Project Supporter:** Yes
+- **For Sale:** [Yes](https://www.tindie.com/products/33366583/fluidnc-penlaser-cnc-controller/)
+- **Description:** 2 TMC2130 stepper drivers, RC Servo, multiple inputs and 5V outputs. Stallguard supported
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/FluidNC_Pen_laser.png" width="600">
+
+***
 
 ### TMC2209 4 Axis Controller
 
@@ -193,7 +202,7 @@ If you would like to add to this list, please let me know via an [issue](https:/
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/esp32duino_shield.png" width="300">
 
-- Why: The shield is not 100% compatible with the ESP32.
+- Why: The shield is not 100% compatible with the ESP32. We are tired of answering endless questions on this controller.
 
 ### ESP32 on a terminal block board.
 

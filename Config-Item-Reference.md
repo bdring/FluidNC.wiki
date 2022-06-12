@@ -1,6 +1,6 @@
 # Overview
 
-Blah, blah, blah basic config hierarchy dictionary.
+This is the config hierarchy dictionary. Click on the items to get more details.
 
 ## Example Config Files
 
@@ -27,6 +27,7 @@ Blah, blah, blah basic config hierarchy dictionary.
         - [pulse_us:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#pulse_us)
         - [dir_delay_us:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#dir_delay_us)
         - [disable_delay_us:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#disable_delay_us)
+        - [segments:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#segments)
 - **[axes:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#axes)**
   - [shared_stepper_disable_pin:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#shared_stepper_disable_pin)
   - [shared_stepper_reset_pin:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#shared_stepper_reset_pin)

@@ -15,13 +15,23 @@ If you would like to add to this list, please let me know via an [issue](https:/
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/6_Pack.png" width="500">
 
 ***
-### FluidNC Pen Laser Controller
+### FluidNC Pen Laser Controller (SPI)
 
 - **Open Source:** [Yes](https://oshwlab.com/bdring/tmc2130-2-axis)
 - **Project Supporter:** Yes
 - **For Sale:** [Yes](https://www.tindie.com/products/33366583/fluidnc-penlaser-cnc-controller/)
-- **Description:** 2 TMC2130 stepper drivers, RC Servo, multiple inputs and 5V outputs. Stallguard supported
+- **Description:** 2 TMC2130 or TMC5160 stepper drivers, RC Servo, multiple inputs and 5V outputs. Stallguard supported
 <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/FluidNC_Pen_laser.png" width="600">
+
+***
+### FluidNC Pen Laser Controller TMC2209
+
+- **Open Source:** [Yes](https://oshwlab.com/bdring/tmc2130-2-axis_copy_copy_copy)
+- **Project Supporter:** Yes
+- **For Sale:** [Yes](https://www.tindie.com/products/33366583/fluidnc-penlaser-cnc-controller-tmc2209/)
+- **Description:** 2 on board TMC2209 stepper drivers, RC Servo, multiple inputs and 5V outputs. Stallguard supported
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/fnc_pen_laser_2209.png" width="450">
 
 ***
 

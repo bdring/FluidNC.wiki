@@ -124,7 +124,7 @@ If you would like to add to this list, please let me know via an [issue](https:/
 
 ### MKS Tinybee
 
-- **Open Source:** Unknown
+- **Open Source:** No ([PDFs on Github](https://github.com/makerbase-mks/MKS-TinyBee/tree/main/hardware))
 - **Project Supporter:** No
 - **For Sale:** Ali Express
 - **Description:**

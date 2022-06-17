@@ -34,6 +34,11 @@ Be careful that the USB 5V is not overloaded. Consider a diode that allows the m
 
 The ESP32 can pull spikes of current when turning on the radios. Be sure to add some capacitance on the 5V or 3.3V near the ESP32.
 
+### 3.3V
+
+If you are using the 3.3V from the DevKit, be careful not to overload it. It comes from a 3.3V LDO. Only use a few milliamps for things like pullups. If you need more, you should use a separate source.
+
+
 ### GPIO Pins
 
 Be sure to check these [pin guidelines](https://github.com/bdring/FluidNC/wiki/ESP32-Pin-Reference) before starting. It is everything we know about the ESP32. There are other issues, so check ESP32 documentation too. Pay special attention to the turn on conditions of the pins. An external pullup on the wrong pin can prevent proper booting or damage the ESP32.

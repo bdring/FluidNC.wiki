@@ -9,7 +9,7 @@
     - [ESP32 Pin Reference](https://github.com/bdring/FluidNC/wiki/ESP32-Pin-Reference)
     - [Config file pin definition](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins)
   - [Global Keys](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys)
-  - [Startup Keys](https://github.com/bdring/FluidNC/wiki/Start-Config-File-Group)
+  - [Start:](https://github.com/bdring/FluidNC/wiki/Start-Config-File-Group)
   - [Axes](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup)
     - [Axis Letter](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#axis-letter)
       - [Homing](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#homing)

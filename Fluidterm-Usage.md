@@ -1,14 +1,14 @@
-This page is a work in progress.
-
 ### Overview
 
-Fluidterm is a very simple serial terminal that makes it a little easier to interact with FluidNC during setup and configuring. It is not a gcode sender or meant to be a good interface to control the machine.
+Fluidterm is a very simple serial terminal that makes it a little easier to interact with FluidNC during setup and configuring. It is not a gcode sender or meant to be a good interface to control the machine. It is included with the releases.
 
 ### Character Echo
 
 Fluidterm automatically puts FluidNC into character echo mode when started or resetting with **CTRL+R**. This is essential to use the [advanced terminal mode](https://github.com/bdring/FluidNC/wiki/Serial-Terminals#advanced-terminal-mode) of FluidNC.
 
-If you restart the controller using a method other than sending **CTRL+R**, like  the **$Bye** command, via a CPU reset button or after a crash, you will need to send a key to restart the echo. Otherwise you will not see the typed characters. The tab key works well for this. 
+If you restart the controller using a method other than sending **CTRL+R**, like  the **$Bye** command, via a CPU reset button or after a crash, you will need to send a key to restart the echo. Otherwise you will not see the typed characters. The tab key works well for this.
+
+When Fluidterm is closed the echo will turn off to return the feature to it's default state. You can also use CTRL+L to turn off the echo.
 
 ### Reseting the ESP32
 
@@ -26,4 +26,4 @@ You can upload files to the local file system or the SD card.
 
 ### Quitting
 
-Send **Ctrl+]** to quit 
+Send **Ctrl+Q** to quit 

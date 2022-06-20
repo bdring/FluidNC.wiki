@@ -58,7 +58,7 @@ There is a line near the top **deafault_envs = wifi** Change it per below.
 
 ## Configuring
 
-You need to create and upload a [config file](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview) to tailor the firmware to your machine. If you do not do this, you will see this message [MSG:ERR: Missing config file /config.yaml]. That says it cannot find the default file called config.yaml. If you have a working machine definition from Grbl_ESP32, you can use an automated method. [See this FAQ entry](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ#is-there-an-easy-way-convert-from-grbl_esp32).
+You need to create and upload a [config file](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview) to tailor the firmware to your machine. If you do not do this, you will see this message **[MSG:WARN: Cannot open config file:config.yaml]**. That says it cannot find the default file called config.yaml. If you have a working machine definition from Grbl_ESP32, you can use an automated method. [See this FAQ entry](https://github.com/bdring/FluidNC/wiki/FluidNC-FAQ#is-there-an-easy-way-convert-from-grbl_esp32).
 
 In this mode you can play with a virtual 3 axis machine. You can jog it and try a few things. You cannot do anything that requires feedback from a real machine like homing, probing or reading from an SD card.
 

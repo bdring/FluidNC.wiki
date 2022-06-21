@@ -84,3 +84,31 @@ You set the value by setting a value like this **$Config/Filename=test.yaml**. Y
 Settings have different types like integer, float, String and Enum. Enum is one of a list of values. You can see the valid type by sending something like **$Wifi/Mode=***. It will respond with **[MSG:INFO: Valid options: Off AP STA STA>AP]**.
 
 The list of settings depends whether your firmware was compiled for WiFi or Bluetooth. Below is a list of all settings.
+
+| Setting Name                           | Description                                                  |
+| -------------------------------------- | ------------------------------------------------------------ |
+| <a name="start_message">$Start/Message | This sets the start message. Some Grbl Gcode senders expect a very specific value and revision, so this allows you to set to whatever you want. <br /><br />Accepts these substitution sequences:<br />\V - expands to version info like: 3.4<br />\B - expands to build info like: v3.4.6 (Devt-827770e-dirty)<br />\R - expands to radio info like: wifi<br />\H - expands to: '$' for help<br /><br />The default value is: Grbl \V [FluidNC \B (\R) \H] for **Grbl 3.4 [FluidNC v3.4.8 (wifi) '$' for help]**<br />$Start/Message=Grbl 1.1g [\H] would give **Grbl 1.1g ['$' for help]** |
+| $Firmware/Build                        |                                                              |
+| $Report/Status                         |                                                              |
+| $Config/Filename                       |                                                              |
+| $Message/Level                         |                                                              |
+| $Notification/Type                     |                                                              |
+| $Notification/T1                       |                                                              |
+| $Notification/T2                       |                                                              |
+| $Notification/T3                       |                                                              |
+| $Telnet/Enable                         |                                                              |
+| $HTTP/Enable                           |                                                              |
+| $HTTP/Port                             |                                                              |
+| $WiFi/Mode                             |                                                              |
+| $Sta/SSID                              |                                                              |
+| $Sta/Password                          |                                                              |
+| $Sta/IPMode                            |                                                              |
+| $Sta/IP                                |                                                              |
+| $Sta/Gateway                           |                                                              |
+| $Sta/Netmask                           |                                                              |
+| $AP/SSID                               |                                                              |
+| $AP/Password                           |                                                              |
+| $AP/IP                                 |                                                              |
+| $AP/Channel                            |                                                              |
+| $Hostname                              |                                                              |
+

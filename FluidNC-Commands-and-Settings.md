@@ -21,6 +21,7 @@ Commands are used for actions (like homing or disabling motors) or retrieve info
 | $System/Sleep             | $SLP     |                                                              |
 | $Home                     | $H       | Homes all axes as set up in your config file. You can supply a parameter of axis letters or cycle numbers. $H=XY will home X and Y at the same time. $H=12 will run [cycle](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#cycle) 1 then cycle 2 |
 | $Home/X                   | $HX      | Home a single axis. This works for all XYZABC axes. This may be disabled via the allow_single_axis config value. |
+| <a name="motors_init"> $Motors/Init | $MI | This is used to reinitialize motors. It is primarily for SPI and UART types. If you forget to have power on at startup or change a setting like run current. You can send $MI to reinitialize the motors. | 
 | $Motor/Disable            | $MD      | Manually disables motors. This allows you to manually move them. You can also disable a single axis like $MD=X |
 | $GCode/Offsets            | $#       | This show all the offsets G54-G59 G28, G30, G92 and the last probe |
 | $Settings/Stats           | $V       |                                                              |

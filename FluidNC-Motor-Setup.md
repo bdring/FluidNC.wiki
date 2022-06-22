@@ -402,10 +402,14 @@ TB67S249FTG example config
 
 Trinamic drivers have many features that can be set by FluidNC. These drivers are typically completely powered by the motor voltage. Vcc pins are only used for I/O voltage reference. Therefore the motor voltage **must be on at all times** to use these. The ESP32 on the controller can often be powered by the USB connection, but the motors cannot. If the motor voltage is not present at turn and the ESP32 is powered by the USB, the drivers not respond. If the drivers are failing the startup tests, try clicking the ESP32 reset button when the main power is on.
 
+There is a command that allows you to run the motor driver initialization at any time. It is **$Motors/Init** or **$MI**. If you forget to turn on the main power, you can turn it on and then send the **$MI** command. A message will be sent regarding the the success or failure of that.
+
+Examples
+
 ```
-[MSG:ERR: X Axis driver test failed. Check motor power]
+[MSG:ERR: X Axis driver test failed. Check connection]
 [MSG:ERR: Y Axis driver test failed. Check motor power]
-[MSG:ERR: Z Axis driver test failed. Check motor power]
+[MSG:ERR: Z Axis driver test passed]
 ```
 
 We are not experts on these drivers. We use a third party open source library ([TMCStepper](https://github.com/teemuatlut/TMCStepper)) to control them. We do not know the best register settings for them. Many of them will be specific to your machine and motors. You will have to experiment. They are generally great drivers, but temperamental. Please don't expect the FluidNC developers to solve your issues with these motors.

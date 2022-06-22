@@ -400,9 +400,9 @@ TB67S249FTG example config
 
 # Trinamic Drivers
 
-Trinamic drivers have many features that can be set by FluidNC. These drivers are typically completely powered by the motor voltage. Vcc pins are only used for I/O voltage reference. Therefore the motor voltage **must be on at all times** to use these. The ESP32 on the controller can often be powered by the USB connection, but the motors cannot. If the motor voltage is not present at turn and the ESP32 is powered by the USB, the drivers not respond. If the drivers are failing the startup tests, try clicking the ESP32 reset button when the main power is on.
+Trinamic drivers have many features that can be set by FluidNC. These drivers are typically completely powered by the motor voltage. Vcc pins are only used for I/O voltage reference. Therefore, the motor voltage **must be on at all times** to use these. The ESP32 on the controller can often be powered by the USB connection, but the motors cannot. If the motor voltage is not present at turn and the ESP32 is powered by the USB, the drivers will not respond. If the drivers are failing the startup tests, try clicking the ESP32 reset button when the main power is on.
 
-There is a command that allows you to run the motor driver initialization at any time. It is **$Motors/Init** or **$MI**. If you forget to turn on the main power, you can turn it on and then send the **$MI** command. A message will be sent regarding the the success or failure of that. You can send that commands whenever you want to check the motor status (not in run mode)
+There is a command that allows you to run the motor driver initialization at any time. It is **$Motors/Init** or **$MI**. If you forget to turn on the main power, you can turn on the power and then send the **$MI** command. A message will be sent regarding the the success or failure of that. You can send that command whenever you want to check the motor status (not in run mode)
 
 Examples
 

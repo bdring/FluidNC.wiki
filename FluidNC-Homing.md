@@ -2,7 +2,7 @@
 
 ### Overview
 
-The setup of the limit switches in FluidNC is very flexible. This allows it  to be both feature rich and allows for very low input pin count. It supports basic axes as well as ganged axes with or without squaring. Some key are under the **[homing:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#homing)** group for the axis and some are under the **[motor<0 or 1>:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#motors)** group.
+The setup of the limit switches in FluidNC is very flexible. This allows it  to be both feature rich and allows for very low input pin count. It supports basic axes as well as ganged axes with or without squaring. Some keys are under the **[homing:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#homing)** group for the axis and some are under the **[motor<0 or 1>:](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#motors)** group.
 
 An IO pin can only be used once. You can use parallel or series wiring for multiple switches, but you can never assign the input to more than one item in your config file.
 
@@ -10,7 +10,7 @@ An IO pin can only be used once. You can use parallel or series wiring for multi
 
 These features control whether you can move the axis past its endpoints. You can use neither, either or both of these features.
 
-Hard limits use switches to stop the motion when you activate a limit switch. Ideally you have switches at the both ends. If it hits a switch motion is immediately stopped, an alarm is given and accurate position is assumed to be lost. You must rehome. Since this feature is controlled by switches this is defined at the same level as the switches. Hard limits alarms will not occur during homing.
+Hard limits use switches to stop the motion when you activate a limit switch. Ideally you have switches at both ends. If it hits a switch motion is immediately stopped, an alarm is given and accurate position is assumed to be lost. You must rehome. Since this feature is controlled by switches this is defined at the same level as the switches. Hard limits alarms will not occur during homing.
 
 Soft limits are determined by the range of motion. If you send a command that would send it beyond the range it blocks that command. It does a safe stop and position is not lost. You should home the machine, so the machine accurately knows where it is. The soft limit range of each axis is shown in the startup messages. These values are in machine coordinates, not work coordinates. Most gcode uses work coordinates. If you are getting unexpected soft limit errors, check your work offsets.
 
@@ -107,7 +107,16 @@ x:
 
 This configuration is not allowed in FluidNC. We use a stress free squaring method that requires separate switch inputs for each axis. With stress free squaring, if the axis starts out square, homing will never move it out of square.
 
+### Normally Open (N.O.) vs. Normally Closed (N.C.)
+
+You can use N.O. or N.C. switches. Both will require a pulling resistor for the open state. The closed state has lower impedance because the open state uses a resistor to set the voltage and the closed state is a direct connection. This means N.C. is less likely to falsely trigger due to noise during normal operation.
+
 ## Trouble Shooting
 
-If you get strange behavior, you might need pull up or pull down resistors. External ones in the 3k-10k range work well. You can also apply ESP32 ones to many pins in firmware with the **:pu** or **:pd** [pin attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes). It is a good practice to put these in your config file even if you have external ones, so people reading your file will know.
+ - <a name="floating_pins"> **floating pins** If you get strange behavior, you might need pull up or pull down resistors. External ones in the 3k-10k range work well. You can also apply ESP32 ones to many pins in firmware with the **:pu** or **:pd** [pin attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes). It is a good practice to put these in your config file even if you have external ones, so people reading your file will know.
+
+ - <a name="inverted_reporting"> **Inverted Reporting** If the switches are reporting backwards from what you want, you need to change the active state attribute of the switch (**:low** vs **:high**). If you don't have an active state attribute, it assumes **:high**
+
+   - like  **limit_neg_pin: gpio.32:low** vs. **limit_neg_pin: gpio.32:high**  
+
 

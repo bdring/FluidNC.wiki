@@ -115,7 +115,7 @@ You can use N.O. or N.C. switches. Both will require a pulling resistor for the 
 
  - <a name="floating_pins"> **floating pins** If you get strange behavior, you might need pull up or pull down resistors. External ones in the 3k-10k range work well. You can also apply ESP32 ones to many pins in firmware with the **:pu** or **:pd** [pin attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes). It is a good practice to put these in your config file even if you have external ones, so people reading your file will know.
 
- - <a name="inverted_reporting"> **Inverted Reporting** If the switches are reporting backwards from what you want, you need to change the active state attribute of the switch (**:low** vs **:high**). If you don't have an active state attribute, it assumes **:high**
+ - <a name="inverted_reporting"> **Inverted Reporting** If the switches are [reporting](https://github.com/bdring/FluidNC/wiki/FluidNC-Homing#testing)  backwards from what you want, you need to change the active state attribute of the switch (**:low** vs **:high**). If you don't have an active state attribute, it assumes **:high**
 
    - like  **limit_neg_pin: gpio.32:low** vs. **limit_neg_pin: gpio.32:high**  
 

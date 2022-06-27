@@ -3,7 +3,7 @@
 Here is some hardware that runs FluidNC. Some is open source and some is available for purchase. Some of them we have very little information on and just saw them in posts.
 
 If you would like to add to this list, please let me know via an [issue](https://github.com/bdring/FluidNC/issues).
- 
+
 ***
 ### 6 Pack Universal Controller
 
@@ -46,7 +46,19 @@ If you would like to add to this list, please let me know via an [issue](https:/
 
 ***
 
-### TMC2209 4 Axis Controller
+### 4X TMC2209 Controller V2p0
+
+- **Open Source:** Yes [OSHW Labs](https://oshwlab.com/bdring/tmc2130-2-axis_copy_copy)
+
+- **Project Supporter:** Yes
+
+- **For Sale:** Yes [Tindie](https://discord.com/channels/780079161460916227/786275241341091871/991021720477499402)
+
+- **Description:** (4) TMC2209 built in stepper drivers. (2) CNC I/O Module Sockets.
+
+  <img src="https://github.com/bdring/FluidNC/wiki/images/hardware/4x_2209_v2p0.png" width="450">
+
+### TMC2209 4 Axis Controller V1.0
 
 - **Open Source:** [Yes](https://github.com/bdring/TMC2209_4x_DK)
 - **Project Supporter:** Yes

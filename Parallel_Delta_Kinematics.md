@@ -1,4 +1,8 @@
-### Parallel Delta Kinematics
+### Parallel Delta Kinematics (reference only)
+
+
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/t3_delta.png" width="450">
 
 
 

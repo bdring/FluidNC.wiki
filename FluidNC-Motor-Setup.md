@@ -722,7 +722,7 @@ The Vcc on the stepstick modules is used as the I/O reference. It should be 3.3V
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/tmc2209_current.png" width="450">
 
-## RC Servo
+## <a name="rc_servo">RC Servo
 
 <img src="https://github.com/bdring/FluidNC/wiki/images/servo-samples.jpg" width="300">
 
@@ -733,6 +733,8 @@ The PWM frequency for analog servos is typically 50Hz. If you increase that it c
 FluidNC creates a virtual stepper motor for the axis. You give it the same motion parameters for speed, acceleration, etc. The servo will try to try map its range to the max_travel of the axis. If your servo is not rotating the correct direction with respect to the virtual axis, you can swap the min_pulse_us/max_pulse_us key values.
 
 Like a normal axis, they operate in machine space. You can still place a work zero wherever you like. Soft limits can be used. Homing works a little differently. They do not use switches because they always know where they are. If you put them on a homing cycle, they will immediately move to the end of travel in the direction in the direction specified in the homing: section. To give them enough time to get there. A time of **max_travel: / speed:** will be given.
+
+**Testing the RC Servo** In the startup messages you will see the range like **Axis Z (-5.000,0.000)**. Send **G53G0Z-5** and **G53G0Z0** to test that range.
 
 
 **Config file keys**

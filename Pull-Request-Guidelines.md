@@ -20,6 +20,8 @@ Versioning is applied when we do a release
 
 [See this doc for our coding style](https://github.com/bdring/FluidNC/blob/main/CodingStyle.md)
 
+Add your name to the top of the files. Include your @github and @discord user names so support questions can get to you.
+
 ### Important Code Guidelines.
 
 - **ISRs:** The ISRs have to be very fast. They block all processing, including RTOS tasks. The ESP32 has a [floating point bug](https://esp32.com/viewtopic.php?t=1292) related to ISRs and the FPU. Do not use floats in ISRs or anything that could be called by an ISR. Doubles can be used. They bypass the FPU, but require a lot of time to process.  
@@ -34,10 +36,8 @@ If your PR is not targeted at our next release, it will have to wait. When it is
 
 The devs do all their discussion on Discord. We have some dev only channels where only devs can post. We restrict it to keep the chatter down. If you need access to post, please request it on a public channel of Discord.
 
-### Trello Board
-
-We use a Trello board to track features, bugs. This allows us to put them into stages and track the progress. Only approved developers have access to Trello. If you have successfully implemented a few changes to FluidNC, request access. 
-
 ### The Wiki
+
+If you are creating a new item that can be configured, you must also supply information for the wiki.
 
 There is no good way to issue pull requests against the wiki. If you have a suggested change to the wiki, please create a new issue. Issues are formatted with markdown, just like the wiki. Put your changes and any images in that issue. We will edit the wiki with those changes.

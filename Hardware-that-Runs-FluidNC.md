@@ -125,7 +125,7 @@ If you would like to add to this list, please let me know via an [issue](https:/
 
 ### Makerbase MKS DLC32
 
-- **Open Source:** No
+- **Open Source:** No ([PDFs on Github](https://github.com/makerbase-mks/MKS-DLC32))
 - **Project Supporter:** No. We have no relationship with Makerbase.  It appears it ships with a modified version of Grbl_ESP32. They have not shared those modifications. FluidNC users have reported success loading FluidNC.
 - **For Sale:** Ali Express
 - **Description:** It is typically sold with a display. FluidNC does not support the display.

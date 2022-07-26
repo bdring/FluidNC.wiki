@@ -1,6 +1,6 @@
 # Requesting help for FluidNC
 
-When you request help via [Github Issues](https://github.com/bdring/FluidNC/issues) or [Discord](https://discord.gg/MDsRDeNsTE) we would like you to provide the following information.
+When you request help via [Github Issues](https://github.com/bdring/FluidNC/issues/new?assignees=&labels=triage&template=problem.yml&title=Problem%3A+) or [Discord](https://discord.gg/MDsRDeNsTE) we would like you to provide the following information.
 
 ### Controller Type
 

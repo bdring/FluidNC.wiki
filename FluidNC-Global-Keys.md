@@ -58,7 +58,7 @@ These are keys (not section names) at the top level. Is does not matter where yo
   - Type: Unsigned Integer
   - Range: 10 - 120
   - Default: 16
-  - Details: This sets the number of blocks used in the planner. You should level it at the default unless you are tuning for a special application.
+  - Details: This sets the number of blocks used in the planner. You should leave it at the default unless you are tuning for a special application.
 
 
 

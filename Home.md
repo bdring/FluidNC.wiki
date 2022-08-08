@@ -1,5 +1,9 @@
 <img src="https://github.com/bdring/FluidNC/wiki/images/logos/FluidNC.svg" width="600">
 
+# Official Wiki Has Moved!
+
+The official FluidNC wiki has moved to [wiki.fluidnc.com](http://wiki.fluidnc.com/). This wiki is no longer maintained and will be archived soon.
+
 ## Introduction
 
 **FluidNC** is a CNC firmware optimized for use with the powerful and flexible ESP32 controller. It is the next generation of firmware from the creators of Grbl_ESP32. It has a lot of improvements over Grbl_ESP32 as listed below.

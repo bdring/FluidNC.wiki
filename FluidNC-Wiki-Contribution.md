@@ -1,5 +1,7 @@
 # Wiki Contribution
 
+**Note:** The wiki is being moved here. This wiki will be archived soon. If you want to [contribute to the new wiki](http://wiki.fluidnc.com/e/en/wiki_contributions), we can great a user for you.
+
 The wiki is the repository for all documentation. We can always use help improving it.
 
 ### Cloning the wiki

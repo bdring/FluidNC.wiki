@@ -32,7 +32,7 @@ Below are all the settings.
 
 Other settings
 
-- **$System/Hostname**
+- **Hostname**
 - **$Http/Enable**
 - **$Http/Port**
 - **$Telnet/Enable**
